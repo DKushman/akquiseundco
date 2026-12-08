@@ -1,0 +1,64 @@
+---
+import Btn from '../Btn.astro';
+import { industries } from '../../data/site';
+import { withBase } from '../../lib/url';
+---
+<section class="ind cv" aria-labelledby="ind-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ind-title" class="ind__t rv"><span class="rvi">Telefonakquise für jede Branche</span></h2>
+      <p class="ind__p rv"><span class="rvi">Professionelles B2B in der DACH-Region – Expertise auch in Ihrer Branche: Wir sprechen die Sprache unserer Kunden.</span></p>
+    </div>
+    <ul class="list" role="list">
+      {industries.map((b) => (
+        <li>
+          <a class="row" href={withBase(b.href)}>
+            <span class="nm">{b.label}</span>
+            <span class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div><Btn href="/kontakt/">Angebot anfordern</Btn></div>
+  </div>
+</section>
+
+<style>
+  .ind { padding: 104px var(--gutter) 112px; }
+  .wrap { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 14px; }
+  .ind__t { font-size: clamp(34px, 2vw + 16px, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+  .ind__p { max-width: 560px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .list { padding: 0; border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nm {
+    font-size: clamp(30px, 2.8vw + 12px, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #8F8CA6;
+    transition: color .3s ease, transform .4s var(--ease-out);
+  }
+  .ar {
+    flex: none;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--accent);
+    background: var(--tint);
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity .3s ease, transform .4s var(--ease-out);
+  }
+  .row:hover .nm, .row:focus-visible .nm { color: var(--ink); transform: translateX(12px); }
+  .row:hover .ar, .row:focus-visible .ar { opacity: 1; transform: none; }
+  .row:focus-visible { outline-offset: -2px; }
+
+  @media (max-width: 899.98px) {
+    .ind { padding: 72px var(--edge); }
+    .ar { opacity: 1; transform: none; width: 40px; height: 40px; }
+  }
+</style>

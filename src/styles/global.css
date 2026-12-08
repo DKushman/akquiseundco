@@ -1,0 +1,160 @@
+/* ---------- Fonts (lokal, Latin-Subset, nur benötigte Schnitte) ---------- */
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/poppins-400.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/poppins-500.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/poppins-600.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/poppins-700.woff2') format('woff2'); }
+/* Fallback mit angepassten Metriken: kein Layout-Sprung, wenn Poppins nachlädt */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 110.93%;
+  ascent-override: 94.65%;
+  descent-override: 31.55%;
+  line-gap-override: 9.01%;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --accent: #534D9B;
+  --ink: #2B2750;
+  --text: #111111;
+  --muted: #4A4766;
+  --muted-2: #5A5770;
+  --soft: #6F6C85;
+  --tint: #EEEDF6;
+  --tint-2: #F6F5FB;
+  --line: #ECEAF2;
+  --footer: #17152A;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-reveal: cubic-bezier(.2, .7, .2, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* Feste Seitenbreite: alle Inhalte (Header, Sektionen, Footer) teilen dieselben Kanten.
+     --edge ist der seitliche Innenabstand einer vollbreiten Sektion bis zur Inhaltskante. */
+  --page-max: 1440px;
+  --pad-x: clamp(14px, 1.7vw, 28px);
+  --edge: max(var(--pad-x), calc((100% - var(--page-max)) / 2 + var(--pad-x)));
+  --gutter: var(--edge);
+  --inset: var(--edge);
+  --radius: 24px;
+  --header-h: 88px;
+
+  color-scheme: light;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, figure, blockquote, ul, ol { margin: 0; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: #FFFFFF; }
+
+.nobr { white-space: nowrap; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: 16px; top: 16px; z-index: 100; padding: 10px 16px; border-radius: 8px;
+  background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 500;
+  transform: translateY(-200%); transition: transform .2s var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Abschnitte unterhalb des Folds erst rendern, wenn sie in die Nähe kommen */
+.cv { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* ---------- Zeilen-Reveal: Zeilen steigen aus eigenen Masken auf ----------
+   Ohne JS (kein .js auf <html>) und bei reduzierter Bewegung bleibt alles sichtbar. */
+.js .rv .rvi { display: block; }
+.js .rv:not(.is-split) { clip-path: inset(0 -100vw); }
+.js .rv:not(.is-split) .rvi { transform: translateY(105%); }
+.js .rv .ln { display: block; clip-path: inset(-0.1em -100vw); }
+.js .rv .lni {
+  display: block;
+  transform: translateY(110%);
+  transition: transform .9s var(--ease-reveal);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 85ms);
+}
+.js .rv.is-in .lni { transform: none; }
+/* Block-Modus (data-rv-block): das ganze Element steigt aus einer Maske auf */
+.js .rv[data-rv-block] .rvi { transition: transform .9s var(--ease-reveal) var(--d, 0ms); }
+.js .rv[data-rv-block].is-in .rvi { transform: none; }
+.js .rv[data-rv-block]:not(.is-done) { clip-path: inset(-14px -100vw 0 -100vw); }
+.js .rv[data-rv-block].is-done { clip-path: none; }
+/* nach dem Einblenden die Masken entfernen (z. B. für Hover-Icons über dem Text) */
+.js .rv.is-done .ln { clip-path: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rv:not(.is-split), .js .rv .ln { clip-path: none !important; }
+  .js .rv .rvi, .js .rv .lni { transform: none !important; transition: none !important; }
+}
+
+/* ---------- Memo-Button: Balken füllen den Button beim Hover ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn .mbs { position: absolute; inset: 0; z-index: -1; display: flex; align-items: stretch; pointer-events: none; }
+.btn .mb {
+  flex: 1 1 0;
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+  transition: transform var(--t) var(--ease-inout) var(--d);
+}
+.btn .lbl { transition: color .3s ease .15s; }
+@media (hover: hover) {
+  .btn:hover .mb { transform: scaleY(1); }
+}
+.btn:focus-visible .mb { transform: scaleY(1); }
+
+.btn--solid { background: var(--accent); color: #FFFFFF; }
+.btn--solid .mb { background: var(--ink); }
+
+.btn--outline { border: 1.5px solid var(--accent); color: var(--accent); }
+.btn--outline .mb { background: var(--accent); }
+@media (hover: hover) { .btn--outline:hover .lbl { color: #FFFFFF; } }
+.btn--outline:focus-visible .lbl { color: #FFFFFF; }
+
+.btn--light { border: 1px solid rgba(255, 255, 255, .8); color: #FFFFFF; }
+.btn--light .mb { background: #FFFFFF; }
+@media (hover: hover) { .btn--light:hover .lbl { color: #16141F; } }
+.btn--light:focus-visible .lbl { color: #16141F; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn .mb { transition-duration: .01ms; transition-delay: 0s; }
+}
+
+/* ---------- Gemeinsame Bausteine ---------- */
+.eyebrow { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--accent); }
+.h2 { font-size: clamp(32px, 2.2vw + 14px, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+.lead { font-size: 16px; line-height: 1.65; color: var(--muted); }

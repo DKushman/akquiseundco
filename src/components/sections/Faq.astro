@@ -1,0 +1,132 @@
+---
+import { faqs } from '../../data/site';
+import { withBase } from '../../lib/url';
+const bars = [[6,-0.12],[15,-0.19],[19,-0.48],[27,-0.96],[19,-0.27],[9,-0.33],[13,-0.13],[19,-1.11],[26,-0.97],[22,-0.23],[10,-0.75],[12,-1.03],[23,-0.1],[25,-0.81],[21,-0.21],[13,-0.11],[10,-1.04],[19,-0.36],[27,-0.69],[25,-1.02],[15,-0.5],[7,-0.52],[15,-0.37],[25,-0.05],[19,-0.75],[16,-0.64],[8,-0.41],[16,-0.23],[21,-0.24],[25,-0.33],[18,-0.9],[10,-0.67],[13,-0.12],[17,-0.27]];
+---
+<section class="faq-sec cv" id="faq" aria-labelledby="faq-title">
+  <div class="grid">
+    <div class="side">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" class="faq__t rv"><span class="rvi">Häufig gestellte Fragen</span></h2>
+      <p class="faq__p rv"><span class="rvi">Schneller, persönlicher und kostenfreier Kundensupport – wir beraten Sie gern.</span></p>
+      <div class="memo">
+        <div class="player" aria-hidden="true">
+          <span class="play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" focusable="false"><path d="M7 4l13 8-13 8z"/></svg></span>
+          <span class="pbars">{bars.map(([h, d], i) => <span class:list={['pbar', { on: i < 14 }]} style={`--h:${h}px;--a:${d}s`} />)}</span>
+          <span class="ptime">00:24</span>
+        </div>
+        <p class="ask">Ihre Frage ist nicht dabei? <a href={withBase('/kontakt/')}>Rufen Sie uns an <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+
+    <div class="list" data-faq>
+      {faqs.map((f, i) => (
+        <details class="faq" name="faq" open={i === 0}>
+          <summary>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{f.q}</h3>
+            <span class="pl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="ans-wrap"><p class="ans rv"><span class="rvi">{f.a}</span></p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-sec { padding: 112px var(--gutter) 120px; }
+  @media (min-width: 900px) {
+    .faq-sec { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; padding-block: 72px; }
+    .grid { flex: 1; }
+  }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 40px; align-items: start; }
+  .side { grid-column: span 5; position: sticky; top: calc(var(--header-h) + 24px); display: flex; flex-direction: column; gap: 18px; }
+  .faq__t { font-size: clamp(36px, 2.6vw + 16px, 56px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+  .faq__p { max-width: 440px; font-size: 17px; line-height: 1.65; color: var(--muted); }
+  .memo { margin-top: 14px; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
+  .player { display: flex; align-items: center; gap: 12px; }
+  .play { flex: none; width: 36px; height: 36px; border-radius: 999px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .pbars { flex: 1; display: flex; align-items: center; gap: 3px; height: 30px; overflow: hidden; }
+  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #D6D3EA; animation: faq-bob 1.2s ease-in-out var(--a) infinite; }
+  .pbar.on { background: var(--accent); }
+  @keyframes faq-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+  .ptime { flex: none; font-size: 12px; font-weight: 500; color: #6B6880; font-variant-numeric: tabular-nums; }
+  .ask { font-size: 12px; line-height: 1.5; color: var(--accent); }
+  .ask a { font-weight: 600; color: var(--accent); }
+  .ask a:hover { color: var(--ink); }
+
+  .list { grid-column: 7 / span 6; }
+  .faq { border-top: 1px solid var(--line); }
+  .faq:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; gap: 24px; min-height: 72px; padding-block: 10px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .num { flex: none; width: 28px; font-size: 14px; font-weight: 500; color: #6F6C85; }
+  .faq h3 { flex: 1; font-size: clamp(18px, .7vw + 13px, 23px); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--ink); }
+  .pl { flex: none; display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; color: var(--accent); transition: transform .35s var(--ease-bounce), background-color .25s ease; }
+  .faq[open] .pl, .faq.is-opening .pl { transform: rotate(45deg); background: var(--tint); }
+  .faq.is-closing .pl { transform: none; background: transparent; }
+  .ans-wrap { overflow: hidden; }
+  .faq summary:hover .pl { background: var(--tint); }
+  .ans { padding: 0 64px 28px 52px; font-size: 17px; line-height: 1.65; color: var(--muted); }
+
+  @media (max-width: 899.98px) {
+    .faq-sec { padding: 72px var(--edge); }
+    .grid { grid-template-columns: 1fr; }
+    .side, .list { grid-column: auto; position: static; }
+    .ans { padding: 0 0 24px; }
+    .faq summary { gap: 14px; }
+    .faq h3 { font-size: 17px; }
+    .faq summary { min-height: 68px; }
+    .ans { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pbar { animation: none; } }
+</style>
+
+<script>
+  /**
+   * Akkordeon mit weicher Höhen-Animation (Web Animations API).
+   * <details>/<summary> bleibt die Grundlage: ohne JS funktioniert alles nativ.
+   * Es ist immer nur eine Frage geöffnet.
+   */
+  const list = document.querySelector<HTMLElement>('[data-faq]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (list && !reduce) {
+    const items = Array.from(list.querySelectorAll<HTMLDetailsElement>('details.faq'));
+    const running = new WeakMap<HTMLDetailsElement, Animation>();
+    const EASE = 'cubic-bezier(.2, .8, .2, 1)';
+
+    const close = (d: HTMLDetailsElement) => {
+      const wrap = d.querySelector<HTMLElement>('.ans-wrap');
+      if (!wrap || !d.open) return;
+      running.get(d)?.cancel();
+      d.classList.add('is-closing');
+      const a = wrap.animate([{ height: `${wrap.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: EASE });
+      running.set(d, a);
+      a.onfinish = () => { d.open = false; d.classList.remove('is-closing'); running.delete(d); };
+    };
+
+    const open = (d: HTMLDetailsElement) => {
+      const wrap = d.querySelector<HTMLElement>('.ans-wrap');
+      if (!wrap) return;
+      running.get(d)?.cancel();
+      d.classList.remove('is-closing');
+      d.open = true;
+      d.classList.add('is-opening');
+      const h = wrap.offsetHeight;
+      const a = wrap.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 440, easing: EASE });
+      running.set(d, a);
+      a.onfinish = () => { d.classList.remove('is-opening'); running.delete(d); };
+    };
+
+    for (const d of items) {
+      d.removeAttribute('name'); // Exklusivität übernimmt das Skript (sonst schließt der Browser ohne Animation)
+      d.querySelector('summary')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (d.open && !d.classList.contains('is-closing')) { close(d); return; }
+        items.forEach((o) => { if (o !== d) close(o); });
+        open(d);
+      });
+    }
+  }
+</script>

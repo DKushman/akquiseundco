@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/akquise-logo-weiss.png';
+import { footerNav, legalNav, site } from '../data/site';
+import { withBase } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="ftr__in">
+    <a href={withBase('/')} class="ftr__logo">
+      <Image src={logoWhite} alt="Akquise Spezialisten & Services – zur Startseite" width={280} densities={[1, 1.43]} class="ftr__img" />
+    </a>
+
+    <div class="ftr__cols">
+      {footerNav.map((col, i) => (
+        <nav class="ftr__col" aria-labelledby={`ftr-t${i}`}>
+          <p class="ftr__t" id={`ftr-t${i}`}>{col.title}</p>
+          <ul role="list">
+            {col.links.map((l) => <li><a class="fl" href={withBase(l.href)}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+      <div class="ftr__col">
+        <p class="ftr__t">Kontakt</p>
+        <address class="ftr__addr">
+          <ul role="list">
+            <li><a class="fl" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>{site.phone ? <a class="fl" href={`tel:${site.phone}`}>{site.phoneDisplay}</a> : <span class="fl">{site.phoneDisplay}</span>}</li>
+            {site.linkedin && <li><a class="fl" href={site.linkedin} rel="noopener">LinkedIn</a></li>}
+            <li><a class="fl" href={withBase('/kontakt/')}>Kontaktformular</a></li>
+          </ul>
+          <p class="ftr__post">{site.legalName}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="ftr__legal">
+      <p>© {year} {site.name}. Alle Rechte vorbehalten.</p>
+      <nav aria-label="Rechtliches">
+        <ul role="list">
+          {legalNav.map((l) => <li><a class="fl" href={withBase(l.href)}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    position: relative;
+    z-index: 0;
+    overflow: clip;
+    padding: 88px var(--gutter) 32px;
+    background: var(--footer);
+    color: #FFFFFF;
+  }
+  .ftr__in { display: flex; flex-direction: column; gap: 56px; }
+  .ftr__logo { align-self: flex-start; }
+  .ftr__img { width: 280px; height: auto; }
+
+  .ftr__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+  .ftr__col { display: flex; flex-direction: column; gap: 14px; }
+  .ftr__t { font-size: 14px; font-weight: 600; line-height: 1.4; color: #FFFFFF; }
+  .ftr__col ul { display: flex; flex-direction: column; gap: 10px; }
+  .ftr__addr { font-style: normal; display: flex; flex-direction: column; gap: 16px; }
+  .ftr__post { font-size: 13px; line-height: 1.6; color: #93929B; }
+
+  /* Volle Deckkraft: Graustufen als feste Farben, keine Transparenz */
+  .fl { font-size: 14px; line-height: 1.5; color: #A7A6AE; transition: color .2s ease; }
+  a.fl:hover, a.fl:focus-visible { color: #FFFFFF; }
+  .ftr :focus-visible { outline-color: #FFFFFF; }
+
+  .ftr__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid #34324A;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #8B8A94;
+  }
+  .ftr__legal ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .ftr__legal .fl { font-size: 11px; color: #8B8A94; }
+  .ftr__legal a.fl:hover { color: #FFFFFF; }
+
+  /* Desktop: Footer bleibt hinter der letzten Sektion stehen und wird aufgedeckt.
+     Die Mitscroll-Bewegung setzt scripts/footer.ts (nur transform, Deckkraft immer 100 %). */
+  @media (min-width: 900px) and (min-height: 760px) {
+    .ftr { position: sticky; bottom: 0; }
+    .ftr__in, .ftr__cols, .ftr__legal { will-change: transform; }
+    .ftr__in { transform-origin: 50% 0; }
+  }
+
+  /* Mobil: ganz normal im Seitenfluss, kein Effekt */
+  @media (max-width: 899.98px) {
+    .ftr { padding: 64px var(--edge) 28px; }
+    .ftr__in { gap: 44px; }
+    .ftr__img { width: 220px; }
+    .ftr__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fl { display: inline-block; padding-block: 4px; }
+  }
+  @media (max-width: 420px) {
+    .ftr__cols { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import { Picture } from 'astro:assets';
+import Btn from '../Btn.astro';
+import photo from '../../assets/handschlag.jpg';
+import { serviceGroups } from '../../data/site';
+---
+<section class="svc cv" id="leistungen" aria-labelledby="svc-title">
+  <div class="svc__stage">
+    <div class="svc__media" data-parallax="0.1">
+    <Picture
+      src={photo}
+      formats={['avif', 'webp']}
+      alt="Handschlag nach erfolgreicher Terminvereinbarung"
+      widths={[480, 800, 1200, 1600, 2000]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+      class="svc__photo"
+    />
+    </div>
+    <div class="svc__shade" aria-hidden="true"></div>
+    <div class="svc__panel">
+      <span class="svc__num" aria-hidden="true">1</span>
+      <h2 id="svc-title" class="svc__t rv"><span class="rvi">SalesSupport as a Service – Telefonakquise &amp; Kundenkommunikation</span></h2>
+      <p class="svc__p rv"><span class="rvi">Wir verleihen Ihrem Unternehmen unsere Stimme und übernehmen viele weitere Aufgaben, wie Recherche, Landingpages, Mailings und mehr. Als Kommunikationsagentur identifizieren und qualifizieren wir Interessenten – den Abschluss führen Sie.</span></p>
+      <div class="svc__acc">
+        {serviceGroups.map((g, i) => (
+          <details class="acc" name="svc" open={i === 0}>
+            <summary>
+              <h3>{g.title}</h3>
+              <span class="acc__plus" aria-hidden="true">+</span>
+            </summary>
+            <ul role="list">
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </details>
+        ))}
+      </div>
+      <p class="svc__price rv"><span class="rvi">Ab 19,99 € pro Stunde zzgl. MwSt. Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot.</span></p>
+      <div class="svc__btns">
+        <Btn href="/kontakt/">Angebot anfordern</Btn>
+        <Btn href="/dienstleistungen/" variant="light">Alle Dienstleistungen</Btn>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Bild über die volle Breite, Text bleibt an der Inhaltskante */
+  .svc { padding: 0; }
+  .svc__stage {
+    position: relative;
+    padding-right: var(--edge);
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: #16141F;
+    color: #FFFFFF;
+  }
+  .svc__media { position: absolute; inset: 0; overflow: hidden; }
+  .svc__media :global(picture) { display: contents; }
+  .svc__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+  .svc__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 16, 24, 0) 22%, rgba(17, 16, 24, .55) 48%, rgba(17, 16, 24, .9) 66%); }
+  .svc__panel {
+    position: relative;
+    width: min(580px, 44%);
+    padding: 72px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  .svc__num { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; font-size: 13px; }
+  .svc__t { font-size: clamp(28px, 1.2vw + 18px, 36px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+  .svc__p { font-size: 15px; line-height: 1.65; color: #C9C8CD; }
+  .svc__price { font-size: 14px; line-height: 1.6; color: #BDBCC2; }
+  .svc__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Akkordeon: kompakt, immer nur eine Gruppe offen,
+     fester Platz → beim Öffnen verschiebt sich nichts ---------- */
+  .svc__acc { position: relative; margin-top: 4px; }
+  .acc { border-top: 1px solid rgba(255, 255, 255, .2); }
+  .acc:last-child { border-bottom: 1px solid rgba(255, 255, 255, .2); }
+  .acc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+    transition: color .2s ease;
+  }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary:hover { color: #D9D5F5; }
+  .acc h3 { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .acc__plus { font-size: 20px; font-weight: 300; line-height: 1; transition: transform .3s ease; }
+  .acc[open] .acc__plus { transform: rotate(45deg); }
+  .acc ul { padding: 0 0 12px; display: flex; flex-direction: column; gap: 5px; }
+  .acc li { font-size: 13px; line-height: 1.45; color: #BDBCC2; }
+  .acc[open] ul { animation: svc-acc .35s var(--ease-out) both; }
+  @keyframes svc-acc { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 900px) {
+    /* ganze Sektion = eine Bildschirmhöhe */
+    .svc { min-height: 100vh; min-height: 100dvh; display: flex; }
+    .svc__stage { flex: 1; min-height: 640px; }
+    .svc__panel { margin-right: clamp(0px, 3vw, 56px); }
+    /* Platz für die längste geöffnete Gruppe reservieren (wird per Skript exakt gemessen) */
+    .svc__acc { min-height: var(--acc-h, 318px); }
+  }
+
+  /* Parallax auf dem Bild: scripts/parallax.ts (Desktop) */
+  @media (min-width: 900px) { .svc__photo { will-change: transform; } }
+
+  @media (max-width: 899.98px) {
+    .svc__stage { display: block; padding-right: 0; }
+    .svc__media { position: relative; height: 340px; }
+    .svc__shade { display: none; }
+    .svc__panel { width: 100%; margin: 0; padding: 40px var(--edge) 56px; background: #16141F; }
+  }
+  @media (prefers-reduced-motion: reduce) { .acc[open] ul { animation: none; } }
+</style>
+
+<script>
+  // Höhe der längsten geöffneten Akkordeon-Gruppe messen und reservieren → kein Layout-Sprung
+  const acc = document.querySelector<HTMLElement>('.svc__acc');
+  if (acc) {
+    const measure = () => {
+      const groups = Array.from(acc.querySelectorAll('details'));
+      const head = groups.reduce((h, d) => h + (d.querySelector('summary')?.offsetHeight ?? 0) + 1, 1);
+      // Listen geschlossener Gruppen sind nicht gerendert: Kopien unsichtbar messen
+      const probe = document.createElement('div');
+      for (const a of Array.from(groups[0].attributes)) if (a.name.startsWith('data-astro')) probe.setAttribute(a.name, '');
+      probe.className = 'acc';
+      probe.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;border:0';
+      acc.appendChild(probe);
+      let list = 0;
+      for (const d of groups) {
+        const ul = d.querySelector('ul');
+        if (!ul) continue;
+        const c = ul.cloneNode(true) as HTMLElement;
+        probe.replaceChildren(c);
+        list = Math.max(list, c.offsetHeight);
+      }
+      probe.remove();
+      acc.style.setProperty('--acc-h', `${Math.ceil(head + list)}px`);
+    };
+    // gemessen wird, sobald die Sektion in die Nähe kommt (content-visibility rendert sie dann)
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      measure();
+      document.fonts?.ready.then(measure); // Zeilenumbrüche erst mit Poppins final
+    }, { rootMargin: '100% 0px' });
+    io.observe(acc);
+    let w = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; measure(); } }, { passive: true });
+  }
+</script>

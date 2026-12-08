@@ -1,0 +1,56 @@
+---
+import { withBase } from '../lib/url';
+---
+<a class="fab" href={withBase('/kontakt/')} aria-label="Kontakt aufnehmen">
+  <span class="fab__tip" aria-hidden="true">Kontakt aufnehmen</span>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<style>
+  .fab {
+    position: fixed;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 50;
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(83, 77, 155, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px) scale(.8);
+    transition: opacity .3s ease, transform .45s var(--ease-bounce), visibility 0s linear .45s, background-color .25s ease;
+  }
+  :global(.is-past-hero) .fab { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  :global(html:not(.js)) .fab { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) {
+    :global(.is-past-hero) .fab:hover { transform: scale(1.08); background: var(--ink); }
+  }
+  .fab:focus-visible { outline-offset: 4px; }
+  .fab__tip {
+    position: absolute;
+    right: 72px;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+  .fab:hover .fab__tip, .fab:focus-visible .fab__tip { opacity: 1; transform: none; }
+  @media (max-width: 899.98px) {
+    .fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 56px; height: 56px; }
+    .fab__tip { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fab { transition-duration: .01ms; } }
+</style>

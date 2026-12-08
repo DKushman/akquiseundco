@@ -1,0 +1,169 @@
+---
+import { quotes } from '../../data/site';
+const base = [12, 18, 10, 16, 14, 20, 11];
+---
+<section class="ref cv" id="referenzen" aria-labelledby="ref-title">
+  <div class="inner" data-ref>
+    <div class="head">
+      <p class="eyebrow">Referenzen</p>
+      <h2 id="ref-title" class="ref__t rv"><span class="rvi">Unsere Referenzen: Das sagen unsere Kunden</span></h2>
+      <p class="ref__p rv"><span class="rvi">Überzeugen Sie sich von unseren Referenzen – Stimmen von Unternehmen, für die wir telefonieren.</span></p>
+    </div>
+
+    <!-- Wischbar per CSS Scroll-Snap; Pfeile und Memo-Anzeige sind Zusatz -->
+    <ul class="track" role="list" data-track tabindex="0" aria-label="Kundenstimmen">
+      {quotes.map((q) => (
+        <li class="qcard">
+          <figure>
+            <div class="qtop">
+              <span class="qmark" aria-hidden="true">“</span>
+              <blockquote><p class="rv"><span class="rvi">{q.quote}</span></p></blockquote>
+            </div>
+            <figcaption>
+              <span class="ini" aria-hidden="true">{q.ini}</span>
+              <span class="who"><cite>{q.name}</cite><span class="role">{q.role}</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ctrl">
+      <button type="button" class="arw" data-step="-1" aria-label="Vorherige Referenz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="dots" role="group" aria-label="Referenz auswählen">
+        {quotes.map((_, j) => (
+          <button type="button" class="dotbtn" data-go={j} aria-label={`Referenz ${j + 1} von ${quotes.length}`} style={`--b:${base[j % 7] / 26}`}><span class="mbar"></span></button>
+        ))}
+      </div>
+      <button type="button" class="arw" data-step="1" aria-label="Nächste Referenz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ref { padding: 0 var(--gutter); background: linear-gradient(180deg, #FFFFFF 0%, #E3E0F3 50%, #FFFFFF 100%); }
+  .inner { padding: 136px 0; display: flex; flex-direction: column; align-items: center; gap: 56px; }
+  .head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .ref__t { max-width: 820px; font-size: clamp(34px, 2vw + 16px, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+  .ref__p { max-width: 520px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+
+  .track {
+    --per: 3;
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: 16px;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .qcard {
+    position: relative;
+    flex: 0 0 calc((100% - 20px * (var(--per) - 1)) / var(--per));
+    min-height: 320px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    padding: 32px 30px 28px;
+    display: flex;
+    scroll-snap-align: start;
+  }
+  .qcard::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 32px rgba(43, 39, 80, .08); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+  .qcard:hover::after { opacity: 1; }
+  figure { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .qtop { display: flex; flex-direction: column; gap: 14px; }
+  .qmark { height: 30px; font-size: 64px; font-weight: 600; line-height: .6; color: var(--accent); }
+  blockquote p { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+  figcaption { display: flex; align-items: center; gap: 12px; }
+  .ini { flex: none; display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 13px; font-weight: 600; }
+  .who { display: flex; flex-direction: column; gap: 1px; font-size: 14px; line-height: 1.4; }
+  cite { font-style: normal; font-weight: 600; color: var(--ink); }
+  .role { font-size: 13px; color: #6F6C82; }
+
+  .ctrl { display: flex; align-items: center; gap: 16px; }
+  .arw {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    background: #FFFFFF;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .arw:hover { background: var(--accent); color: #FFFFFF; }
+  .dots { display: flex; align-items: center; gap: 0; height: 44px; }
+  .dotbtn { width: 24px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  /* Memo-Balken: Höhe über scaleY statt height (Compositor) */
+  .mbar {
+    display: block;
+    width: 5px;
+    height: 32px;
+    border-radius: 3px;
+    background: #CFCBE3;
+    transform: scaleY(var(--b));
+    transition: transform .35s var(--ease-bounce), background-color .25s ease;
+  }
+  .dotbtn.is-on .mbar { background: var(--accent); transform: scaleY(var(--on, .85)); }
+
+  @media (max-width: 899.98px) {
+    .ref { padding: 0 var(--edge); }
+    .inner { padding: 88px 0; gap: 40px; }
+    .track { --per: 1.1; }
+    .qcard { min-height: 0; padding: 28px 24px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .mbar { transition: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ref]');
+  const track = root?.querySelector<HTMLElement>('[data-track]');
+  if (root && track) {
+    const cards = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('.dotbtn'));
+    const visible = new Set<number>();
+
+    const goTo = (i: number) => {
+      const max = cards.length - 1;
+      const k = i < 0 ? max : i > max ? 0 : i;
+      track.scrollTo({ left: cards[k].offsetLeft - track.offsetLeft });
+    };
+    const first = () => (visible.size ? Math.min(...visible) : 0);
+
+    // Sichtbare Karten → aktive Memo-Balken (kein Scroll-Listener)
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const i = cards.indexOf(e.target as HTMLElement);
+        if (e.isIntersecting) visible.add(i); else visible.delete(i);
+      }
+      const on = [...visible].sort((a, b) => a - b);
+      dots.forEach((d, j) => {
+        const pos = on.indexOf(j);
+        d.classList.toggle('is-on', pos >= 0);
+        d.style.setProperty('--on', String(pos >= 0 ? (26 + pos * 3) / 32 : 0));
+        if (pos >= 0) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }, { root: track, threshold: 0.6 });
+    cards.forEach((c) => io.observe(c));
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-step], [data-go]');
+      if (!b) return;
+      if (b.dataset.go) goTo(Number(b.dataset.go));
+      else {
+        const step = Number(b.dataset.step);
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        if (step > 0 && atEnd) goTo(0);
+        else goTo(first() + step);
+      }
+    });
+  }
+</script>

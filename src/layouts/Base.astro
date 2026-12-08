@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Fab from '../components/Fab.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** zusätzliche JSON-LD-Objekte für diese Seite */
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+}
+const { title, description, schema = [], ogImage = '/og-image.jpg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(withBase(ogImage), Astro.site).href;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#534D9B" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Fonts: der Schnitt der H1 zuerst -->
+    <link rel="preload" href={withBase('/fonts/poppins-500.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/poppins-400.woff2')} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Akquise & Co" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- JS-Klasse sofort setzen, damit Reveal-Startzustände ohne Flackern greifen -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
+
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <!-- Messpunkte für den Scroll-Zustand (Header, Kontakt-Button) – IntersectionObserver statt Scroll-Listener -->
+    <div class="sentinel" data-sentinel="is-scrolled" style="height:24px" aria-hidden="true"></div>
+    <div class="sentinel" data-sentinel="is-past-hero" style="height:240px" aria-hidden="true"></div>
+    <Header />
+    <div class="page">
+      <main id="main">
+        <slot />
+      </main>
+    </div>
+    <Footer />
+    <Fab />
+
+    <style is:global>
+      .sentinel { position: absolute; top: 0; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
+      /* Inhalt liegt weiß über dem Footer und deckt ihn beim Scrollen auf */
+      .page { position: relative; z-index: 1; background: #FFFFFF; }
+      /* Desktop: die Seite liegt wie ein Blatt über dem Footer – runde Unterkante und Schatten */
+      @media (min-width: 900px) and (min-height: 760px) {
+        .page { border-radius: 0 0 32px 32px; box-shadow: 0 28px 60px rgba(23, 21, 42, .35); }
+      }
+      /* Lenis */
+      html.lenis, html.lenis body { height: auto; }
+      .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+      .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-smooth iframe { pointer-events: none; }
+    </style>
+
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      import { initSmooth } from '../scripts/smooth';
+      import { initFooter } from '../scripts/footer';
+      import { initParallax } from '../scripts/parallax';
+
+      // Scroll-Zustände per IntersectionObserver (kein Scroll-Listener)
+      const root = document.documentElement;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const cls = (e.target as HTMLElement).dataset.sentinel;
+          if (cls) root.classList.toggle(cls, !e.isIntersecting);
+        }
+      });
+      document.querySelectorAll('[data-sentinel]').forEach((el) => io.observe(el));
+
+      initReveal();
+      initSmooth().then(
+        (lenis) => { initFooter(lenis); initParallax(lenis); },
+        () => { initFooter(null); initParallax(null); },
+      );
+    </script>
+  </body>
+</html>

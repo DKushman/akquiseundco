@@ -1,0 +1,219 @@
+---
+import { phases } from '../../data/site';
+import { withBase } from '../../lib/url';
+
+const pad = (k: number) => String(k).padStart(2, '0');
+/** Mini-Player: 44 Balken pro Phase, die ersten 18 in der Phasenfarbe (wie im Design) */
+const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
+  h: 6 + Math.round(18 * Math.abs(Math.sin(k * 0.7 + i * 1.3)) * (0.5 + 0.5 * Math.abs(Math.cos(k * 0.23)))),
+  on: k < 18,
+  d: -((k * 37) % 12) / 10,
+}));
+---
+<section class="call-sec cv" aria-labelledby="call-title">
+  <div class="frame">
+    <div class="cols head">
+      <h2 id="call-title" class="call-sec__t rv"><span class="rvi">So klingt gute Kaltakquise: unser Gesprächsleitfaden in 8 Phasen</span></h2>
+      <p class="call-sec__p rv"><span class="rvi">Telefonakquise an Geschäftskunden folgt bei uns einem klaren Ablauf – vom Vorzimmer bis zum Termin. Wählen Sie eine Phase und hören Sie mit.</span></p>
+    </div>
+
+    <div class="cols body" data-phases>
+      <div class="side">
+        <ol class="phase-list" role="list">
+          {phases.map((p, i) => (
+            <li>
+              <h3>
+                <button type="button" class="ph" style={`--c:${p.color}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`phase-${i}`} data-i={i}>
+                  <span class="ph__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="ph__num">{pad(i + 1)}</span>
+                  <span class="ph__title">{p.title}</span>
+                </button>
+              </h3>
+            </li>
+          ))}
+        </ol>
+        <div class="arrows">
+          <button type="button" class="arw" data-step="-1" aria-label="Vorherige Phase"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="arw" data-step="1" aria-label="Nächste Phase"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="stagecard">
+        <a href={withBase('/kaltakquise-leitfaden/')} class="more" aria-label="Zum ausführlichen Kaltakquise-Leitfaden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        {phases.map((p, i) => (
+          <div class="panel" id={`phase-${i}`} hidden={i !== 0} style={`--c:${p.color}`}>
+            <div class="memo-wrap">
+              <div class="memo">
+                <div class="memo__lines">
+                  {p.lines.map((l) => <p><span class="tag">[{l.tag}]</span> {l.text}</p>)}
+                </div>
+                <div class="player" aria-hidden="true">
+                  <span class="play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" focusable="false"><path d="M7 4l13 8-13 8z"/></svg></span>
+                  <span class="pbars" data-pbars={i}>{i === 0 && bars(0).map((b) => <span class:list={['pbar', { on: b.on }]} style={`--h:${b.h}px;--a:${b.d}s`} />)}</span>
+                  <span class="ptime">00:{pad(6 + i * 6)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <p class="caption__t">{pad(i + 1)} · {p.title}</p>
+              <p class="caption__p">{p.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .call-sec { padding: 0 var(--gutter); }
+  .frame { border-inline: 1px solid var(--line); padding: 96px 56px 104px; display: flex; flex-direction: column; gap: 56px; }
+  .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+  .cols > * { min-width: 0; }
+  /* Desktop: Rahmen füllt eine Bildschirmhöhe, Inhalt vertikal mittig */
+  @media (min-width: 900px) {
+    .frame { min-height: 100vh; min-height: 100dvh; justify-content: center; }
+  }
+  .head { row-gap: 20px; align-items: end; }
+  .call-sec__t { grid-column: span 7; font-size: clamp(30px, 2vw + 12px, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+  .call-sec__p { grid-column: 8 / span 5; font-size: 15px; line-height: 1.65; color: var(--muted); }
+  .body { row-gap: 32px; }
+
+  .side { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .phase-list { display: flex; flex-direction: column; gap: 4px; padding: 0; }
+  .phase-list h3 { font-size: 18px; font-weight: 500; }
+  .ph {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    color: #75728A;
+    transition: color .25s ease;
+  }
+  .ph:hover, .ph[aria-expanded='true'] { color: var(--ink); }
+  .ph__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #E2DFEE;
+    background: #FFFFFF;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  .ph__icon span { width: 2px; border-radius: 1px; background: #B8B5CA; transition: background-color .25s ease; }
+  .ph__icon span:nth-child(1) { height: 6px; }
+  .ph__icon span:nth-child(2) { height: 12px; }
+  .ph__icon span:nth-child(3) { height: 8px; }
+  .ph[aria-expanded='true'] .ph__icon { background: var(--c); border-color: var(--c); }
+  .ph[aria-expanded='true'] .ph__icon span { background: #FFFFFF; }
+  .ph__num { font-size: 12px; font-weight: 500; }
+  .ph__title { font-size: 18px; font-weight: 500; }
+
+  .arrows { display: flex; gap: 8px; }
+  .arw {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #E2DFEE;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color .2s ease;
+  }
+  .arw:hover { background: #ECEAF5; }
+
+  .stagecard {
+    grid-column: 5 / span 8;
+    position: relative;
+    min-height: 460px;
+    border-radius: 20px;
+    background: var(--tint-2);
+    border: 1px solid var(--line);
+    padding: 28px 32px;
+    display: flex;
+  }
+  .more { position: absolute; right: 18px; top: 18px; z-index: 1; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ink); border-radius: 999px; }
+  .more:hover { background: #ECEAF5; }
+  .panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .panel[hidden] { display: none; }
+  .memo-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding-top: 24px; animation: lf-fade .45s var(--ease-out) both; }
+  .caption { display: flex; flex-direction: column; gap: 6px; animation: lf-fade .45s var(--ease-out) both; }
+  @keyframes lf-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .memo {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(43, 39, 80, .06);
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .memo__lines { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: #2F2C40; }
+  /* Phasenfarbe abgedunkelt, damit der kleine Text AA-Kontrast hat */
+  .tag { font-weight: 500; color: color-mix(in srgb, var(--c) 60%, #1A1830); }
+  .player { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
+  .play { flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .pbars { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; height: 28px; overflow: hidden; }
+  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #D9D6E6; animation: lf-bob 1.2s ease-in-out var(--a) infinite; }
+  .pbar.on { background: var(--c); }
+  @keyframes lf-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+  .ptime { flex: none; font-size: 12px; font-weight: 500; color: #6B6880; font-variant-numeric: tabular-nums; }
+  .caption__t { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .caption__p { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--muted-2); }
+
+  @media (max-width: 899.98px) {
+    .call-sec { padding: 0 var(--edge); }
+    .frame { border-inline: 0; padding: 72px 0 80px; gap: 40px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .cols > * { grid-column: auto; }
+    .call-sec__t, .call-sec__p, .side, .stagecard { grid-column: auto; }
+    .stagecard { min-height: 0; padding: 20px 16px; }
+    .memo-wrap { padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pbar, .memo-wrap, .caption { animation: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-phases]');
+  if (root) {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('.ph'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.panel'));
+    let cur = 0;
+    // Die Balken des Mini-Players gibt es nur einmal im DOM: sie wandern ins aktive Panel
+    const bars = Array.from(root.querySelectorAll<HTMLElement>('.pbar'));
+    const height = (k: number, i: number) => 6 + Math.round(18 * Math.abs(Math.sin(k * 0.7 + i * 1.3)) * (0.5 + 0.5 * Math.abs(Math.cos(k * 0.23))));
+    const select = (i: number) => {
+      cur = (i + btns.length) % btns.length;
+      btns.forEach((b, k) => b.setAttribute('aria-expanded', String(k === cur)));
+      panels.forEach((p, k) => { p.hidden = k !== cur; });
+      const target = panels[cur].querySelector('[data-pbars]');
+      if (target && bars.length) {
+        bars.forEach((b, k) => b.style.setProperty('--h', `${height(k, cur)}px`));
+        target.append(...bars);
+      }
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLElement>('.ph, .arw');
+      if (!t) return;
+      if (t.classList.contains('ph')) select(Number(t.dataset.i));
+      else select(cur + Number(t.dataset.step));
+    });
+  }
+</script>

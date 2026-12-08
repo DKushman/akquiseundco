@@ -1,0 +1,326 @@
+---
+import Btn from '../Btn.astro';
+import { heroWave } from '../../data/wave';
+import { phases } from '../../data/site';
+
+// Die Welle läuft endlos: zwei identische Durchläufe nebeneinander
+const loops = [0, 1];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__in">
+    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:150ms"><span class="rvi">Telefonakquise &amp; Terminvereinbarung für B2B</span></h1>
+
+    <div class="hero__stage fade-up">
+      <figure class="wave" data-wave>
+        <figcaption class="visually-hidden">Memo-Welle eines Akquise-Gesprächs in acht Phasen: {phases.map((p) => p.title).join(', ')}.</figcaption>
+        <div class="wave__mask" aria-hidden="true">
+          <div class="wave__track">
+            {loops.map(() => (
+              <div class="wave__loop">
+                {heroWave.map((bars, k) => (
+                  <span class="seg" data-part={k} style={`--c:${phases[k].color}`}>
+                    {bars.map(([h, d, t]) => <span class="bar" style={`--h:${h}px;--a:${d}s;--b:${t}s`} />)}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <!-- linke Hälfte = schon gesprochen: dieselbe Welle in Grau darüber -->
+          <div class="wave__past">
+            <div class="wave__track">
+              {loops.map(() => (
+                <div class="wave__loop">
+                  {heroWave.map((bars, k) => (
+                    <span class="seg seg--g" data-part={k}>
+                      {bars.map(([h]) => <span class="bar" style={`--h:${h}px`} />)}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <span class="wave__line"></span>
+          <span class="wave__dot"></span>
+        </div>
+
+        <p class="call" aria-hidden="true">
+          <span class="call__live"></span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span>
+        </p>
+
+        <div class="tip" aria-hidden="true" data-tip>
+          <span class="tip__head"><span class="tip__sw"></span><span class="tip__num" data-tip-num>07</span></span>
+          <span class="tip__label" data-tip-label>{phases[6].title}</span>
+          <span class="tip__sub" data-tip-sub>{phases[6].sub}</span>
+        </div>
+      </figure>
+    </div>
+
+    <p class="hero__lead rv" data-rv-now style="--d:650ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
+    <Btn href="/kontakt/" class="hero__cta fade-up">Angebot in 24 Stunden</Btn>
+    <p class="hero__meta rv" data-rv-now style="--d:800ms"><span class="rvi">ab 19,99 €/h · DACH</span></p>
+  </div>
+</section>
+
+<script type="application/json" id="phase-data" set:html={JSON.stringify(phases.map((p) => [p.title, p.sub, p.color]))}></script>
+
+<style>
+  .hero {
+    min-height: 680px;
+    min-height: max(680px, 100vh);
+    min-height: max(680px, 100svh);
+    display: flex;
+    padding: var(--header-h) var(--edge) 0;
+    background: linear-gradient(180deg, #DAD6F0 0%, #DAD6F0 50%, #FFFFFF 100%);
+    color: var(--text);
+  }
+  .hero__in {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(24px, 4vh, 56px) 0 clamp(40px, 6vh, 72px);
+    animation: panel-in 900ms var(--ease-out) both;
+  }
+  .hero__h1 {
+    max-width: 1180px;
+    font-size: clamp(32px, 5.2vw + 6px, 80px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  /* Bühne für die Welle: nur so hoch wie nötig */
+  .hero__stage {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: clamp(28px, 5vh, 52px) 0 clamp(20px, 3.5vh, 36px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Text, Button und Preiszeile mit mehr Luft unter der Welle */
+  .hero__lead { max-width: 520px; margin-top: clamp(28px, 7vh, 88px); font-size: 18px; line-height: 1.55; color: #3F3F46; }
+  .hero__lead strong { font-weight: 600; color: var(--ink); }
+  .hero__cta { margin-top: 24px; }
+  .hero__meta { margin-top: 12px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--muted-2); }
+
+  .fade-up { animation: fade-up 800ms var(--ease-out) both; }
+  /* Verzögerungen nach der Kurzschreibweise, sonst setzt sie die Kurzschreibweise zurück */
+  .hero__stage.fade-up { animation-name: stage-in; animation-duration: 1000ms; animation-delay: 450ms; }
+  .hero__cta.fade-up { animation-delay: 950ms; }
+  @keyframes panel-in { from { opacity: 0; transform: scale(.96) translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes stage-in { from { opacity: 0; transform: translateY(32px) scale(.9); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Memo-Welle ---------- */
+  .wave { position: relative; width: 100%; max-width: 560px; height: 140px; margin: 0; cursor: crosshair; }
+  .wave__mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .wave__track { position: absolute; left: 0; top: 10px; display: flex; animation: wave-scroll 10s linear infinite; }
+  .wave__loop { flex: none; display: flex; align-items: center; }
+  .seg {
+    flex: none;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 4px;
+    border-radius: 12px;
+    transition: opacity .35s ease, background-color .35s ease, box-shadow .35s ease;
+  }
+  .bar {
+    display: block;
+    flex: none;
+    width: 4px;
+    height: var(--h);
+    border-radius: 2px;
+    background: var(--c);
+    animation: hero-bob var(--b) ease-in-out var(--a) infinite;
+  }
+  .wave__past { position: absolute; left: 0; top: 0; width: 50%; height: 140px; overflow: hidden; pointer-events: none; }
+  /* gesprochener Teil: graue Balken in voller Höhe, ohne eigene Animation – deckt die
+     farbigen Balken darunter ab und halbiert die Zahl laufender Animationen */
+  .seg--g .bar { background: #C9C6DC; animation: none; }
+  .wave__line { position: absolute; left: 50%; top: 14px; bottom: 14px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .wave__dot { position: absolute; left: 50%; top: 9px; width: 8px; height: 8px; margin-left: -4px; border-radius: 999px; background: var(--ink); }
+
+  /* Hover über einer Phase: Rest abdunkeln, Phase hinterlegen */
+  .wave.has-active .seg:not(.is-on) { opacity: .22; }
+  .seg.is-on:not(.seg--g) {
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  .wave:hover .wave__track,
+  .wave:hover .bar,
+  .wave:hover .dg__s,
+  .wave:hover .call__live::after { animation-play-state: paused; }
+  /* Balken erst nach dem Intro wippen lassen (entlastet den Main-Thread beim Laden) */
+  :global(.js) .wave:not(.is-live) .bar { animation-play-state: paused; }
+  /* außerhalb des Viewports pausieren */
+  .wave.is-off .wave__track,
+  .wave.is-off .bar,
+  .wave.is-off .dg__s,
+  .wave.is-off .call__live::after { animation-play-state: paused; }
+
+  @keyframes hero-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+  @keyframes wave-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Live-Anruf neben der Linie */
+  .call {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 9px 0 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid rgba(43, 39, 80, .08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .call__live { position: relative; width: 6px; height: 6px; border-radius: 999px; background: #EC6A5C; }
+  /* Puls als Pseudo-Element mit transform/opacity statt box-shadow */
+  .call__live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #EC6A5C;
+    animation: hero-live 1.6s ease-out infinite;
+  }
+  @keyframes hero-live { from { transform: scale(1); opacity: .55; } to { transform: scale(3.3); opacity: 0; } }
+  /* Gesprächsdauer ohne JS: Ziffernstreifen, die per steps() weiterspringen (nur transform) */
+  .call__time { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1; }
+  .dg { display: inline-block; height: 1em; overflow: hidden; }
+  .dg__s { display: block; animation: hero-digit var(--t) steps(var(--n)) infinite; }
+  @keyframes hero-digit { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+
+  /* Glas-Tooltip, folgt dem Cursor */
+  .tip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    --c: #534D9B;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 16px 12px 14px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c) 16%, rgba(255, 255, 255, .62));
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .9);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+    color: color-mix(in srgb, var(--c) 78%, #000000);
+    text-align: left;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(var(--x, 0px), var(--y, 0px)) scale(.85);
+    transform-origin: 0 100%;
+    transition: transform .28s cubic-bezier(.22, 1.2, .36, 1), opacity .2s ease, background-color .3s ease;
+  }
+  .wave.has-active .tip { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)); }
+  .tip__head { display: flex; align-items: center; gap: 6px; }
+  .tip__sw { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .tip__num { font-size: 11px; font-weight: 500; line-height: 1; opacity: .7; }
+  .tip__label { font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .tip__sub { font-size: 12px; line-height: 1.35; opacity: .75; }
+
+  @media (max-width: 899.98px) {
+    .hero__stage { padding: 40px 0 28px; }
+    .hero__lead { font-size: 17px; }
+  }
+  @media (hover: none) { .wave { cursor: default; } }
+  /* Mobil: statt 192 einzeln wippender Balken wippen die 8 Phasen-Gruppen –
+     deutlich weniger laufende Animationen, die Welle bleibt lebendig */
+  @media (max-width: 899.98px) {
+    .bar { animation: none; }
+    .seg:not(.seg--g) { animation: hero-bob-seg 1.25s ease-in-out infinite; }
+    .seg:not(.seg--g):nth-child(2n) { animation-duration: 1.05s; animation-delay: -.4s; }
+    .seg:not(.seg--g):nth-child(3n) { animation-duration: 1.4s; animation-delay: -.8s; }
+    .wave:hover .seg, .wave.is-off .seg, :global(.js) .wave:not(.is-live) .seg { animation-play-state: paused; }
+  }
+  @keyframes hero-bob-seg { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .call__live::after { animation: none; }
+  }
+</style>
+
+<script>
+  const wave = document.querySelector<HTMLElement>('[data-wave]');
+  const tip = wave?.querySelector<HTMLElement>('[data-tip]');
+  const data = JSON.parse(document.getElementById('phase-data')?.textContent ?? '[]') as [string, string, string][];
+
+  if (wave && tip) {
+    const parts = Array.from(wave.querySelectorAll<HTMLElement>('.seg'));
+    let active = -1;
+    let hovering = false;
+
+    // Balken-Animation erst starten, wenn das Intro durch ist
+    window.setTimeout(() => wave.classList.add('is-live'), 1600);
+
+    // Animationen außerhalb des Viewports pausieren
+    new IntersectionObserver(([e]) => wave.classList.toggle('is-off', !e.isIntersecting)).observe(wave);
+
+    const setActive = (k: number) => {
+      if (k === active) return;
+      active = k;
+      wave.classList.toggle('has-active', k >= 0);
+      for (const p of parts) p.classList.toggle('is-on', Number(p.dataset.part) === k);
+      if (k < 0) return;
+      const [label, sub, color] = data[k];
+      tip.style.setProperty('--c', color);
+      tip.querySelector('[data-tip-num]')!.textContent = `0${k + 1}`;
+      tip.querySelector('[data-tip-label]')!.textContent = label;
+      tip.querySelector('[data-tip-sub]')!.textContent = sub;
+    };
+
+    // Tooltip-Position nur einmal pro Frame schreiben; Box wird gecacht
+    let box: DOMRect | null = null;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    const frame = () => {
+      raf = 0;
+      if (!box) return;
+      tip.style.setProperty('--x', `${px - box.left + 16}px`);
+      tip.style.setProperty('--y', `${py - box.top - 96}px`);
+    };
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      wave.addEventListener('pointerenter', () => { box = wave.getBoundingClientRect(); hovering = true; });
+      wave.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const seg = (e.target as Element).closest<HTMLElement>('.seg');
+        setActive(seg ? Number(seg.dataset.part) : -1);
+        px = e.clientX;
+        py = e.clientY;
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, { passive: true });
+      wave.addEventListener('pointerleave', () => { hovering = false; box = null; setActive(-1); });
+      window.addEventListener('scroll', () => { if (hovering) box = wave.getBoundingClientRect(); }, { passive: true });
+    }
+  }
+</script>

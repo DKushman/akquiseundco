@@ -1,0 +1,65 @@
+---
+---
+<section class="pos cv" id="ueber-uns" aria-labelledby="pos-title">
+  <div class="inner">
+    <h2 id="pos-title" class="pos__t rv"><span class="rvi">Wir verleihen Ihrem Unternehmen unsere <span class="nobr"><mark class="hl">Stimme<span class="sym" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></mark>.</span></span></h2>
+    <div class="pos__text">
+      <p class="rv"><span class="rvi">Wir sind eine Kommunikationsagentur und keine Leadagentur. Wir identifizieren und qualifizieren Interessenten – den Abschluss führen Sie.</span></p>
+      <p class="rv"><span class="rvi">Durch optimales Preis-Leistungs-Verhältnis Ihr persönlicher Spezialist in der DACH-Region – mit <span class="nobr"><mark class="hl">deutscher Qualität<span class="sym" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span></mark>.</span></span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pos { padding: 32px var(--inset); }
+  .inner {
+    margin: 0 auto;
+    padding: 120px 56px 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 56px;
+    color: var(--accent);
+  }
+  .pos__t { max-width: 980px; font-size: clamp(46px, 5.4vw + 10px, 88px); font-weight: 500; line-height: 1.04; letter-spacing: -0.045em; }
+  .pos__text { max-width: 760px; display: flex; flex-direction: column; gap: 28px; font-size: clamp(19px, .8vw + 12px, 24px); font-weight: 400; line-height: 1.5; letter-spacing: -0.01em; color: #6A64AE; }
+
+  .hl {
+    position: relative;
+    display: inline-block;
+    padding: 0 .18em;
+    border-radius: .22em;
+    background: var(--tint);
+    color: var(--accent);
+    cursor: default;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  .hl:hover { background: var(--accent); color: #FFFFFF; }
+  .sym {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--accent);
+    box-shadow: 0 10px 24px rgba(83, 77, 155, .30);
+    opacity: 0;
+    transform: translateY(10px) scale(.7) rotate(-8deg);
+    transition: opacity .25s ease, transform .45s var(--ease-bounce);
+    pointer-events: none;
+  }
+  .sym::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: var(--accent); transform: rotate(45deg); border-radius: 2px; }
+  .hl:hover .sym { opacity: 1; transform: none; }
+
+  @media (max-width: 899.98px) {
+    .pos { padding: 12px var(--edge); }
+    .inner { padding: 88px 0; gap: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sym { transition: opacity .2s ease; } }
+</style>

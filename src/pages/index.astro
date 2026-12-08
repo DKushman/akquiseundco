@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Trust from '../components/sections/Trust.astro';
+import Leistungen from '../components/sections/Leistungen.astro';
+import Leitfaden from '../components/sections/Leitfaden.astro';
+import Schritte from '../components/sections/Schritte.astro';
+import Preise from '../components/sections/Preise.astro';
+import Branchen from '../components/sections/Branchen.astro';
+import Positionierung from '../components/sections/Positionierung.astro';
+import Referenzen from '../components/sections/Referenzen.astro';
+import Faq from '../components/sections/Faq.astro';
+import Ratgeber from '../components/sections/Ratgeber.astro';
+import Cta from '../components/sections/Cta.astro';
+import { faqs, site } from '../data/site';
+
+const title = 'Telefonakquise & Terminvereinbarung für B2B | Akquise & Co';
+const description = 'B2B-Telefonakquise aus Berlin für die DACH-Region: Wir recherchieren Wunschkunden, sprechen Entscheider an und vereinbaren Termine. Ab 19,90 € pro Stunde, Angebot in 24 Stunden.';
+
+const orgId = `${site.url}/#organization`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        '@id': orgId,
+        name: site.name,
+        legalName: site.legalName,
+        url: `${site.url}/`,
+        logo: `${site.url}/logo.png`,
+        email: site.email,
+        ...(site.phone ? { telephone: site.phone } : {}),
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: site.address.street,
+          postalCode: site.address.zip,
+          addressLocality: site.address.city,
+          addressCountry: site.address.country,
+        },
+        areaServed: [
+          { '@type': 'Country', name: 'Deutschland' },
+          { '@type': 'Country', name: 'Österreich' },
+          { '@type': 'Country', name: 'Schweiz' },
+        ],
+        knowsLanguage: 'de',
+        makesOffer: {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: 'Telefonakquise und Terminvereinbarung für B2B', serviceType: 'Telefonakquise' },
+          priceSpecification: { '@type': 'UnitPriceSpecification', price: 19.9, priceCurrency: 'EUR', unitText: 'Stunde', valueAddedTaxIncluded: false },
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: `${site.url}/`,
+        name: site.name,
+        inLanguage: 'de-DE',
+        publisher: { '@id': orgId },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${site.url}/#webpage`,
+        url: `${site.url}/`,
+        name: title,
+        description,
+        inLanguage: 'de-DE',
+        isPartOf: { '@id': `${site.url}/#website` },
+        about: { '@id': orgId },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${site.url}/#faq`,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <Hero />
+  <Trust />
+  <Leistungen />
+  <Leitfaden />
+  <Schritte />
+  <Preise />
+  <Branchen />
+  <Positionierung />
+  <Referenzen />
+  <Faq />
+  <Ratgeber />
+  <Cta />
+</Base>

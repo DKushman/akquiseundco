@@ -1,0 +1,156 @@
+---
+import Btn from '../Btn.astro';
+import { guides } from '../../data/site';
+---
+<section class="gsec cv" aria-labelledby="guide-title" data-guides>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="guide-title" class="g__t rv"><span class="rvi">Ratgeber<br /><span class="g__sub">Wissen rund um Kaltakquise.</span></span></h2>
+      <div class="sqs">
+        <button type="button" class="sq" data-step="-1" aria-label="Vorheriger Artikel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="sq" data-step="1" aria-label="Nächster Artikel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="panels" role="tablist" aria-label="Ratgeber-Artikel">
+      {guides.map((g, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="panel"
+          id={`gtab-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`gpanel-${i}`}
+          tabindex={i === 0 ? 0 : -1}
+          style={`--c:${g.color}`}
+          data-i={i}
+        >
+          <span class="cat">{g.cat}</span>
+          <span class="ph-img" aria-hidden="true">{g.img}</span>
+        </button>
+      ))}
+    </div>
+
+    {guides.map((g, i) => (
+      <div class="art" role="tabpanel" id={`gpanel-${i}`} aria-labelledby={`gtab-${i}`} hidden={i !== 0}>
+      <article class="art__in">
+        <div class="art__text">
+          <h3 class="art__t">{g.title}</h3> <p class="art__p">{g.teaser}</p>
+        </div>
+        <Btn href={`/ratgeber/${g.slug}/`} variant="outline" class="art__btn">Artikel lesen <span class="visually-hidden">: {g.title}</span><span aria-hidden="true">›</span></Btn>
+      </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .gsec { padding: 112px var(--gutter) 120px; }
+  .wrap { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .g__t { font-size: clamp(32px, 2vw + 16px, 44px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+  .g__sub { color: #8A86B8; }
+  .sqs { display: flex; gap: 12px; }
+  .sq {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .sq:hover { background: var(--accent); color: #FFFFFF; }
+
+  .panels { display: flex; gap: 16px; height: 520px; contain: layout; }
+  .panel {
+    flex: 1 1 0;
+    min-width: 28px;
+    border: 0;
+    border-radius: 12px;
+    padding: 22px;
+    background: var(--c);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    overflow: hidden;
+    transition: flex-grow .7s var(--ease-inout), filter .3s ease;
+  }
+  .panel[aria-selected='true'] { flex-grow: 12; }
+  .panel:hover { filter: brightness(1.06); }
+  .panel:focus-visible { outline-offset: 3px; }
+  .cat, .ph-img { opacity: 0; white-space: nowrap; transition: opacity .4s ease .25s; }
+  .panel[aria-selected='true'] .cat, .panel[aria-selected='true'] .ph-img { opacity: 1; }
+  .panel:not([aria-selected='true']) .cat, .panel:not([aria-selected='true']) .ph-img { transition-delay: 0s; }
+  .cat, .ph-img { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(17, 16, 24, .3); font-size: 12px; font-weight: 500; color: #FFFFFF; }
+
+  .art { animation: rg-fade .5s var(--ease-out) both; }
+  .art__in { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .art[hidden] { display: none; }
+  @keyframes rg-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .art__text { max-width: 780px; font-size: clamp(20px, 1vw + 12px, 26px); font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; color: var(--ink); }
+  .art__t, .art__p { display: inline; font: inherit; }
+  .art__p { color: #6F6AA6; }
+  :global(.art__btn) { flex: none; }
+
+  @media (max-width: 819.98px) {
+    .gsec { padding: 72px 0; }
+    .wrap { gap: 32px; }
+    .head, .art { padding: 0 var(--edge); }
+    .sqs { display: none; }
+    .panels {
+      height: auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 0 var(--edge);
+      scroll-padding-inline: var(--edge);
+      contain: none;
+    }
+    .panels::-webkit-scrollbar { display: none; }
+    .panel, .panel[aria-selected='true'] { flex: 0 0 80%; height: 360px; scroll-snap-align: start; }
+    .cat, .ph-img { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel, .art { transition: none; animation: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-guides]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    let cur = 0;
+    const select = (i: number, focus = false) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === cur;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, k) => { p.hidden = k !== cur; });
+      if (focus) tabs[cur].focus();
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLElement>('[role="tab"], [data-step]');
+      if (!t) return;
+      if (t.dataset.step) select(cur + Number(t.dataset.step));
+      else select(Number(t.dataset.i));
+    });
+    // Pfeiltasten in der Tab-Liste (WAI-ARIA Tabs)
+    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); select(cur + (k === 'ArrowRight' ? 1 : -1), true); }
+      if (k === 'Home') { e.preventDefault(); select(0, true); }
+      if (k === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+    });
+  }
+</script>

@@ -1,0 +1,97 @@
+---
+const logos = Array.from({ length: 7 }, (_, i) => `Kundenlogo ${i + 1}`);
+const stats = [
+  { value: '19,99 €', label: 'pro Stunde, zzgl. MwSt.', icon: 'euro' },
+  { value: '24 h', label: 'bis zum Angebot', icon: 'clock' },
+  { value: '15', label: 'Garantien', icon: 'shield' },
+  { value: 'DACH', label: 'Einsatzgebiet', icon: 'globe' },
+];
+---
+<section class="logos" aria-labelledby="logos-title">
+  <h2 id="logos-title" class="logos__t rv"><span class="rvi">Vertrauen von [XX]+ Unternehmen aus Produktion, Handel, Energie und Finanzen</span></h2>
+  <div class="logos__mask">
+    <!-- Platzhalter: hier kommen die echten Kundenlogos als <img> mit alt-Text hinein -->
+    <ul class="logos__track" role="list">
+      {logos.map((l) => <li class="logo-ph">{l}</li>)}
+      {logos.map((l) => <li class="logo-ph" aria-hidden="true">{l}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="stats" aria-labelledby="stats-title">
+  <div class="stats__in">
+    <h2 id="stats-title" class="stats__t rv"><span class="rvi">Vertrau uns – wir machen das nicht zum ersten Mal.</span></h2>
+    <p class="stats__p rv"><span class="rvi">Als Kommunikationsagentur für B2B-Telefonakquise übernehmen wir Recherche, Erstkontakt und Terminierung – du führst die Abschlussgespräche.</span></p>
+    <dl class="stats__grid">
+      {stats.map((s, i) => (
+        <div class="stat">
+          <dt class="stat__label rv" data-rv-block style={`--d:${i * 120 + 180}ms`}><span class="rvi">{s.label}</span></dt>
+          <dd class="stat__value rv" data-rv-block style={`--d:${i * 120}ms`}><span class="rvi stat__in">
+            {s.icon === 'euro' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#E4E1F5"/><circle cx="24" cy="24" r="16" stroke="#534D9B" stroke-width="2"/><path d="M29 17.5a8 8 0 1 0 0 13" stroke="#534D9B" stroke-width="2" stroke-linecap="round"/><path d="M15 22h10M15 26.5h10" stroke="#534D9B" stroke-width="2" stroke-linecap="round"/><path d="M40 10l2-2M42 15h2M36 6l1-2" stroke="#534D9B" stroke-width="1.6" stroke-linecap="round"/></svg>}
+            {s.icon === 'clock' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="25" r="16" fill="#E4E1F5"/><circle cx="24" cy="25" r="16" stroke="#534D9B" stroke-width="2"/><path d="M24 16v9l6 4" stroke="#534D9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5h8M24 5v4" stroke="#534D9B" stroke-width="2" stroke-linecap="round"/><path d="M39 11l2-2" stroke="#534D9B" stroke-width="2" stroke-linecap="round"/></svg>}
+            {s.icon === 'shield' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path d="M24 6l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V11z" fill="#E4E1F5" stroke="#534D9B" stroke-width="2" stroke-linejoin="round"/><path d="M18 24l4.5 4.5L31 20" stroke="#534D9B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+            {s.icon === 'globe' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#E4E1F5"/><circle cx="24" cy="24" r="16" stroke="#534D9B" stroke-width="2"/><ellipse cx="24" cy="24" rx="7" ry="16" stroke="#534D9B" stroke-width="1.8"/><path d="M8.5 19h31M8.5 29h31" stroke="#534D9B" stroke-width="1.8"/><path d="M5 30c6 6 32 6 38-6" stroke="#534D9B" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/></svg>}
+            <span>{s.value}</span>
+          </span></dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .logos { padding: 64px var(--edge) 72px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .logos__t { max-width: 420px; padding: 0 24px; text-align: center; font-size: 16px; font-weight: 500; line-height: 1.45; color: #1F1D2E; }
+  .logos__mask {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+  .logos__track { display: flex; width: max-content; padding: 0; list-style: none; animation: marquee 32s linear infinite; }
+  .logos:hover .logos__track { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .logo-ph {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 168px;
+    height: 40px;
+    margin-right: 72px;
+    border-radius: 6px;
+    background: #ECEAF5;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #646080;
+  }
+
+  .stats { padding: 80px var(--edge) 104px; }
+  .stats__in { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .stats__t { font-size: clamp(32px, 2.2vw + 14px, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+  .stats__p { max-width: 640px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .stats__grid { width: 100%; margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  /* Zahl optisch oben, Beschreibung darunter – im Quelltext steht der Begriff (dt) vor dem Wert (dd) */
+  .stat { display: flex; flex-direction: column-reverse; align-items: center; gap: 14px; }
+  .stat__value { margin: 0; display: flex; align-items: center; gap: 16px; font-size: clamp(36px, 4.6vw - 6px, 68px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--ink); white-space: nowrap; }
+  .stat__value svg { flex: none; width: clamp(40px, 4vw - 4px, 72px); height: auto; }
+  /* Inhalt der Zahl (Icon + Wert) als eine Zeile, damit sie zusammen aus der Maske steigt */
+  .stat__in { display: flex !important; align-items: center; gap: inherit; }
+  .stat__label { font-size: 17px; font-weight: 500; color: var(--muted); }
+
+  @media (max-width: 999.98px) {
+    .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 16px; }
+  }
+  @media (max-width: 899.98px) {
+    .stats { padding: 64px var(--edge) 80px; }
+    .stats__grid { gap: 40px 16px; }
+    .stat__value { font-size: 40px; gap: 12px; }
+    .stat__in { flex-direction: column; }
+    .stat__value svg { width: 48px; }
+    .stat__label { font-size: 15px; }
+    .logo-ph { width: 140px; margin-right: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .logos__track { animation: none; } }
+</style>
