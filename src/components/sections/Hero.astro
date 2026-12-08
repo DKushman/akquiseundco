@@ -49,11 +49,12 @@ const loops = [0, 1];
           <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span>
         </p>
 
-        <div class="tip" aria-hidden="true" data-tip>
-          <span class="tip__head"><span class="tip__sw"></span><span class="tip__num" data-tip-num>07</span></span>
-          <span class="tip__label" data-tip-label>{phases[6].title}</span>
-          <span class="tip__sub" data-tip-sub>{phases[6].sub}</span>
-        </div>
+        <!-- aktuelle Gesprächsphase unter der Linie: Namen-Streifen in einer Maske (nur transform) -->
+        <span class="part" aria-hidden="true">
+          <span class="part__s">
+            {[...phases, phases[0]].map((ph) => <span class="part__l" style={`--c:${ph.color}`}>{ph.title}</span>)}
+          </span>
+        </span>
       </figure>
     </div>
 
@@ -62,8 +63,6 @@ const loops = [0, 1];
     <p class="hero__meta rv" data-rv-now style="--d:800ms"><span class="rvi">ab 19,99 €/h · DACH</span></p>
   </div>
 </section>
-
-<script type="application/json" id="phase-data" set:html={JSON.stringify(phases.map((p) => [p.title, p.sub, p.color]))}></script>
 
 <style>
   .hero {
@@ -117,7 +116,9 @@ const loops = [0, 1];
   @keyframes stage-in { from { opacity: 0; transform: translateY(32px) scale(.9); } to { opacity: 1; transform: none; } }
 
   /* ---------- Memo-Welle ---------- */
-  .wave { position: relative; width: 100%; max-width: 560px; height: 140px; margin: 0; cursor: crosshair; }
+  .wave { position: relative; width: 100%; max-width: 560px; height: 140px; margin: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  /* Ziehen: Memo vor- und zurückspulen */
+  .wave.is-drag { cursor: grabbing; }
   .wave__mask {
     position: absolute;
     inset: 0;
@@ -153,24 +154,31 @@ const loops = [0, 1];
   .wave__line { position: absolute; left: 50%; top: 14px; bottom: 14px; width: 2px; margin-left: -1px; background: var(--ink); }
   .wave__dot { position: absolute; left: 50%; top: 9px; width: 8px; height: 8px; margin-left: -4px; border-radius: 999px; background: var(--ink); }
 
-  /* Hover über einer Phase: Rest abdunkeln, Phase hinterlegen */
-  .wave.has-active .seg:not(.is-on) { opacity: .22; }
-  .seg.is-on:not(.seg--g) {
-    background: color-mix(in srgb, var(--c) 12%, transparent);
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 12%, transparent);
-  }
-  .wave:hover .wave__track,
-  .wave:hover .bar,
-  .wave:hover .dg__s,
-  .wave:hover .call__live::after { animation-play-state: paused; }
   /* Balken erst nach dem Intro wippen lassen (entlastet den Main-Thread beim Laden) */
   :global(.js) .wave:not(.is-live) .bar { animation-play-state: paused; }
   /* außerhalb des Viewports pausieren */
-  .wave.is-off .wave__track,
   .wave.is-off .bar,
-  .wave.is-off .dg__s,
   .wave.is-off .call__live::after { animation-play-state: paused; }
 
+  @keyframes hero-part {
+    0% { transform: translateY(0); }
+    9.3% { transform: translateY(0.0000%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    12.5% { transform: translateY(-11.1111%); }
+    21.8% { transform: translateY(-11.1111%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    25.0% { transform: translateY(-22.2222%); }
+    34.3% { transform: translateY(-22.2222%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    37.5% { transform: translateY(-33.3333%); }
+    46.8% { transform: translateY(-33.3333%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    50.0% { transform: translateY(-44.4444%); }
+    59.3% { transform: translateY(-44.4444%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    62.5% { transform: translateY(-55.5556%); }
+    71.8% { transform: translateY(-55.5556%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    75.0% { transform: translateY(-66.6667%); }
+    84.3% { transform: translateY(-66.6667%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    87.5% { transform: translateY(-77.7778%); }
+    96.8% { transform: translateY(-77.7778%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+    100.0% { transform: translateY(-88.8889%); }
+  }
   @keyframes hero-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
   @keyframes wave-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -214,44 +222,44 @@ const loops = [0, 1];
   .dg__s { display: block; animation: hero-digit var(--t) steps(var(--n)) infinite; }
   @keyframes hero-digit { from { transform: translateY(0); } to { transform: translateY(-100%); } }
 
-  /* Glas-Tooltip, folgt dem Cursor */
-  .tip {
+  /* ---------- Aktuelle Phase unter der Linie ----------
+     Ein Streifen mit allen 8 Phasen (+ erste noch einmal für den nahtlosen Loop) läuft
+     synchron zur Welle per CSS-Animation nach oben; die Maske zeigt immer genau einen Namen.
+     Der neue Name steigt von unten in die Maske, der alte verschwindet nach oben.
+     --off (vom Skript gesetzt) gleicht aus, wo die Linie in der Welle steht. */
+  .part {
     position: absolute;
-    left: 0;
-    top: 0;
-    --c: #534D9B;
+    left: 50%;
+    top: calc(100% - 4px);
+    height: 18px;
+    overflow: hidden;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .part__s {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 12px 16px 12px 14px;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--c) 16%, rgba(255, 255, 255, .62));
-    border: 1px solid rgba(255, 255, 255, .85);
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .9);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    backdrop-filter: blur(14px) saturate(1.6);
-    color: color-mix(in srgb, var(--c) 78%, #000000);
-    text-align: left;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(var(--x, 0px), var(--y, 0px)) scale(.85);
-    transform-origin: 0 100%;
-    transition: transform .28s cubic-bezier(.22, 1.2, .36, 1), opacity .2s ease, background-color .3s ease;
+    align-items: center;
+    animation: hero-part 10s linear infinite;
+    animation-delay: calc(var(--off, 3486ms) * -1);
   }
-  .wave.has-active .tip { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)); }
-  .tip__head { display: flex; align-items: center; gap: 6px; }
-  .tip__sw { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-  .tip__num { font-size: 11px; font-weight: 500; line-height: 1; opacity: .7; }
-  .tip__label { font-size: 14px; font-weight: 600; line-height: 1.2; }
-  .tip__sub { font-size: 12px; line-height: 1.35; opacity: .75; }
-
+  .part__l {
+    display: block;
+    height: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--c) 72%, #1A1830);
+  }
+  .wave.is-off .part__s { animation-play-state: paused; }
   @media (max-width: 899.98px) {
     .hero__stage { padding: 40px 0 28px; }
     .hero__lead { font-size: 17px; }
   }
   @media (hover: none) { .wave { cursor: default; } }
+  @media (prefers-reduced-motion: reduce) { .wave { cursor: default; } }
   /* Mobil: statt 192 einzeln wippender Balken wippen die 8 Phasen-Gruppen –
      deutlich weniger laufende Animationen, die Welle bleibt lebendig */
   @media (max-width: 899.98px) {
@@ -259,68 +267,95 @@ const loops = [0, 1];
     .seg:not(.seg--g) { animation: hero-bob-seg 1.25s ease-in-out infinite; }
     .seg:not(.seg--g):nth-child(2n) { animation-duration: 1.05s; animation-delay: -.4s; }
     .seg:not(.seg--g):nth-child(3n) { animation-duration: 1.4s; animation-delay: -.8s; }
-    .wave:hover .seg, .wave.is-off .seg, :global(.js) .wave:not(.is-live) .seg { animation-play-state: paused; }
+    .wave.is-off .seg, :global(.js) .wave:not(.is-live) .seg { animation-play-state: paused; }
   }
   @keyframes hero-bob-seg { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .call__live::after { animation: none; }
+    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .part__s, .call__live::after { animation: none; }
   }
 </style>
 
 <script>
   const wave = document.querySelector<HTMLElement>('[data-wave]');
-  const tip = wave?.querySelector<HTMLElement>('[data-tip]');
-  const data = JSON.parse(document.getElementById('phase-data')?.textContent ?? '[]') as [string, string, string][];
 
-  if (wave && tip) {
-    const parts = Array.from(wave.querySelectorAll<HTMLElement>('.seg'));
-    let active = -1;
-    let hovering = false;
+  if (wave) {
+    let dragging = false;
+    let off = false;
 
     // Balken-Animation erst starten, wenn das Intro durch ist
     window.setTimeout(() => wave.classList.add('is-live'), 1600);
 
-    // Animationen außerhalb des Viewports pausieren
-    new IntersectionObserver(([e]) => wave.classList.toggle('is-off', !e.isIntersecting)).observe(wave);
+    // ---------- Laufband, Gesprächsdauer und Phasen-Name: eine gemeinsame Zeit ----------
+    // Alles sind CSS-Animationen (Compositor). Das Skript pausiert nur bzw. setzt beim Ziehen
+    // ihre currentTime – Welle, Zeit und Phase passen dadurch immer exakt zusammen.
+    const LOOP_MS = 10000; // ein Durchlauf der Welle (wave-scroll)
+    const anims = Array.from(wave.querySelectorAll<HTMLElement>('.wave__track, .dg__s, .part__s')).flatMap((el) => el.getAnimations());
+    const master = anims[0];
+    const loop = wave.querySelector<HTMLElement>('.wave__loop');
+    const strip = wave.querySelector<HTMLElement>('.part__s');
 
-    const setActive = (k: number) => {
-      if (k === active) return;
-      active = k;
-      wave.classList.toggle('has-active', k >= 0);
-      for (const p of parts) p.classList.toggle('is-on', Number(p.dataset.part) === k);
-      if (k < 0) return;
-      const [label, sub, color] = data[k];
-      tip.style.setProperty('--c', color);
-      tip.querySelector('[data-tip-num]')!.textContent = `0${k + 1}`;
-      tip.querySelector('[data-tip-label]')!.textContent = label;
-      tip.querySelector('[data-tip-sub]')!.textContent = sub;
+    const apply = () => {
+      const stop = dragging || off || document.hidden;
+      for (const a of anims) {
+        if (stop && a.playState === 'running') a.pause();
+        else if (!stop && a.playState === 'paused') a.play();
+      }
     };
+    document.addEventListener('visibilitychange', apply);
 
-    // Tooltip-Position nur einmal pro Frame schreiben; Box wird gecacht
-    let box: DOMRect | null = null;
-    let raf = 0;
-    let px = 0;
-    let py = 0;
-    const frame = () => {
-      raf = 0;
-      if (!box) return;
-      tip.style.setProperty('--x', `${px - box.left + 16}px`);
-      tip.style.setProperty('--y', `${py - box.top - 96}px`);
-    };
+    new IntersectionObserver(([e]) => {
+      off = !e.isIntersecting;
+      wave.classList.toggle('is-off', off);
+      apply();
+    }).observe(wave);
 
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      wave.addEventListener('pointerenter', () => { box = wave.getBoundingClientRect(); hovering = true; });
+    // Versatz des Phasen-Streifens: welche Stelle der Welle liegt gerade unter der Linie?
+    // (−160 ms: der 320-ms-Wechsel ist genau dann halb durch, wenn die Phasengrenze die Linie kreuzt)
+    if (loop && strip) {
+      const setOff = () => {
+        const ms = (wave.clientWidth / 2 / (loop.offsetWidth || 1)) * LOOP_MS - 160;
+        strip.style.setProperty('--off', `${Math.round(ms)}ms`);
+      };
+      new ResizeObserver(setOff).observe(wave);
+    }
+
+    // ---------- Ziehen: vor- und zurückspulen ----------
+    if (master && loop) {
+      let x0 = 0;
+      let t0 = 0;
+      let loopW = 1;
+      let pending = 0;
+      let nextT = 0;
+      const seek = () => {
+        pending = 0;
+        for (const a of anims) a.currentTime = nextT;
+      };
+      wave.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        x0 = e.clientX;
+        t0 = Number(master.currentTime) || 0;
+        loopW = loop.offsetWidth || 1;
+        wave.setPointerCapture(e.pointerId);
+        wave.classList.add('is-drag');
+        apply();
+      });
       wave.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const seg = (e.target as Element).closest<HTMLElement>('.seg');
-        setActive(seg ? Number(seg.dataset.part) : -1);
-        px = e.clientX;
-        py = e.clientY;
-        if (!raf) raf = requestAnimationFrame(frame);
-      }, { passive: true });
-      wave.addEventListener('pointerleave', () => { hovering = false; box = null; setActive(-1); });
-      window.addEventListener('scroll', () => { if (hovering) box = wave.getBoundingClientRect(); }, { passive: true });
+        if (!dragging) return;
+        // nach links ziehen = vorspulen, nach rechts = zurück; nie vor 00:00
+        nextT = Math.max(0, t0 - ((e.clientX - x0) / loopW) * LOOP_MS);
+        if (!pending) pending = requestAnimationFrame(seek);
+      });
+      const end = (e: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        if (wave.hasPointerCapture(e.pointerId)) wave.releasePointerCapture(e.pointerId);
+        wave.classList.remove('is-drag');
+        apply();
+      };
+      wave.addEventListener('pointerup', end);
+      wave.addEventListener('pointercancel', end);
     }
   }
 </script>
