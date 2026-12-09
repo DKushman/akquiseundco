@@ -1,0 +1,54 @@
+---
+/**
+ * Erster Abschnitt unter dem Fold auf Unterseiten: links Überschrift + Text,
+ * rechts eine zweispaltige Liste mit Haken (z. B. Leistungen).
+ */
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  text?: string[];
+  note?: string;
+  items: string[];
+  more?: string;
+}
+const { id, eyebrow, title, text = [], note, items, more } = Astro.props;
+const hid = `${id ?? 'intro'}-title`;
+---
+<section class="pintro cv" id={id} aria-labelledby={hid}>
+  <div class="pintro__l">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={hid} class="pintro__t rv"><span class="rvi">{title}</span></h2>
+    {text.map((t) => <p class="pintro__p rv"><span class="rvi">{t}</span></p>)}
+    {note && <p class="pintro__note">{note}</p>}
+  </div>
+  <ul class="pintro__list" role="list">
+    {items.map((it) => (
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>{it}</span></li>
+    ))}
+    {more && <li class="more"><span>{more}</span></li>}
+  </ul>
+</section>
+
+<style>
+  .pintro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px; padding: 120px var(--edge); align-items: start; }
+  .pintro__l { grid-column: span 5; display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--header-h) + 24px); }
+  .pintro__t { font-size: var(--h2-size); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); }
+  .pintro__p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .pintro__note { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 10px 16px; border-radius: 14px; background: var(--tint); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--text); }
+
+  .pintro__list { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .pintro__list li { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--text); }
+  .pintro__list svg { flex: none; margin-top: 2px; color: var(--accent); }
+  .pintro__list .more { color: var(--soft); padding-left: 28px; }
+
+  @media (max-width: 1099.98px) {
+    .pintro__l { grid-column: 1 / -1; position: static; }
+    .pintro__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899.98px) {
+    .pintro { padding: 72px var(--edge); row-gap: 32px; }
+    .pintro__list { grid-template-columns: 1fr; }
+    .pintro__list li { font-size: 14px; padding: 14px 0; }
+  }
+</style>

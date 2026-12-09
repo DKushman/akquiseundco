@@ -1,24 +1,25 @@
 ---
 import Btn from '../Btn.astro';
 import { heroWave } from '../../data/wave';
-import { phases } from '../../data/site';
+
+const pills = ['ab 19,99 €/h zzgl. MwSt.', 'Kein Abo', 'Deutschland, Österreich, Schweiz'];
 
 // Die Welle läuft endlos: zwei identische Durchläufe nebeneinander
 const loops = [0, 1];
 ---
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero__card">
+  <div class="hero__bg" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span class={`lq lq--${n}`}><i></i></span>)}<span class="hero__grain"></span></div>
   <div class="hero__in">
-    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:150ms"><span class="rvi">Telefonakquise &amp; Terminvereinbarung für B2B</span></h1>
-
     <div class="hero__stage fade-up">
       <figure class="wave" data-wave>
-        <figcaption class="visually-hidden">Memo-Welle eines Akquise-Gesprächs in acht Phasen: {phases.map((p) => p.title).join(', ')}.</figcaption>
+        <figcaption class="visually-hidden">Sprachmemo eines laufenden Akquise-Gesprächs.</figcaption>
         <div class="wave__mask" aria-hidden="true">
           <div class="wave__track">
             {loops.map(() => (
               <div class="wave__loop">
-                {heroWave.map((bars, k) => (
-                  <span class="seg" data-part={k} style={`--c:${phases[k].color}`}>
+                {heroWave.map((bars) => (
+                  <span class="seg">
                     {bars.map(([h, d, t]) => <span class="bar" style={`--h:${h}px;--a:${d}s;--b:${t}s`} />)}
                   </span>
                 ))}
@@ -30,8 +31,8 @@ const loops = [0, 1];
             <div class="wave__track">
               {loops.map(() => (
                 <div class="wave__loop">
-                  {heroWave.map((bars, k) => (
-                    <span class="seg seg--g" data-part={k}>
+                  {heroWave.map((bars) => (
+                    <span class="seg seg--g">
                       {bars.map(([h]) => <span class="bar" style={`--h:${h}px`} />)}
                     </span>
                   ))}
@@ -40,7 +41,6 @@ const loops = [0, 1];
             </div>
           </div>
           <span class="wave__line"></span>
-          <span class="wave__dot"></span>
         </div>
 
         <p class="call" aria-hidden="true">
@@ -49,30 +49,70 @@ const loops = [0, 1];
           <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span>
         </p>
 
-        <!-- aktuelle Gesprächsphase unter der Linie: Namen-Streifen in einer Maske (nur transform) -->
-        <span class="part" aria-hidden="true">
-          <span class="part__s">
-            {[...phases, phases[0]].map((ph) => <span class="part__l" style={`--c:${ph.color}`}>{ph.title}</span>)}
-          </span>
-        </span>
       </figure>
     </div>
+    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:150ms"><span class="rvi">Telefonakquise &amp; Terminvereinbarung für B2B</span></h1>
 
-    <p class="hero__lead rv" data-rv-now style="--d:650ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
-    <Btn href="/kontakt/" class="hero__cta fade-up">Angebot in 24 Stunden</Btn>
-    <p class="hero__meta rv" data-rv-now style="--d:800ms"><span class="rvi">ab 19,99 €/h · DACH</span></p>
+    <p class="hero__lead rv" data-rv-now style="--d:500ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
+    <Btn href="/kontakt/" variant="white" class="hero__cta fade-up">Angebot in 24 Stunden</Btn>
+    <ul class="hero__pills fade-up" role="list">
+      {pills.map((p) => (
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>{p}</li>
+      ))}
+    </ul>
+  </div>
   </div>
 </section>
 
 <style>
-  .hero {
-    min-height: 680px;
-    min-height: max(680px, 100vh);
-    min-height: max(680px, 100svh);
+  /* Abgerundete Bühne: oben links fast schwarz → kräftiges Violett → unten rechts Lavendel/Weiß */
+  .hero { padding: var(--hero-pad); --hero-pad: clamp(8px, 1vw, 14px); background: #000000; }
+  .hero__card {
+    position: relative;
+    isolation: isolate;
+    min-height: 640px;
+    min-height: max(640px, calc(100vh - 2 * var(--hero-pad)));
+    min-height: max(640px, calc(100svh - 2 * var(--hero-pad)));
     display: flex;
     padding: var(--header-h) var(--edge) 0;
-    background: linear-gradient(180deg, #DAD6F0 0%, #DAD6F0 50%, #FFFFFF 100%);
-    color: var(--text);
+    border-radius: 28px;
+    overflow: hidden;
+    color: #FFFFFF;
+    background-color: #06020C;
+    background-image: linear-gradient(160deg, #05020A 0%, #08031A 40%, #170650 62%, #2A0B9A 100%);
+  }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  /* Wellen: große, weiche Farbflächen von unten rechts, die langsam treiben – nur transform (Compositor) */
+  /* ---------- Liquid-Hintergrund ----------
+     Fünf weiche, elliptische Farbflächen. Außen (.lq) treibt jede langsam hin und her,
+     innen (i) dreht sich die Ellipse – zusammen wirkt das wie Flüssigkeit, die ineinanderfließt.
+     Nur transform (Compositor), keine Filter, kein Blur. */
+  .lq { position: absolute; will-change: transform; animation: lq-drift 14s ease-in-out infinite alternate; }
+  .lq i { position: absolute; inset: 0; background: radial-gradient(50% 32% at 50% 50%, var(--lq) 0%, var(--lq2) 30%, color-mix(in srgb, var(--lq) 22%, transparent) 56%, transparent 78%); will-change: transform; animation: lq-spin 26s linear infinite; }
+  /* Haupt-Violett, quer durch die Mitte nach rechts unten */
+  .lq--1 { left: 28%; top: 42%; width: 96%; height: 96%; --lq: #5A17F4; --lq2: rgba(90, 23, 244, .7); --x1: -10%; --y1: 6%; --x2: 8%; --y2: -9%; }
+  /* helles Violett oben rechts */
+  .lq--2 { left: 52%; top: 12%; width: 66%; height: 74%; --lq: #7A3DFF; --lq2: rgba(110, 50, 255, .55); --x1: 8%; --y1: -6%; --x2: -12%; --y2: 10%; animation-duration: 11s; }
+  .lq--2 i { animation-duration: 19s; animation-direction: reverse; }
+  /* tiefes Indigo links unten */
+  .lq--4 { left: -24%; top: 50%; width: 80%; height: 80%; --lq: #4A14E0; --lq2: rgba(60, 16, 200, .6); --x1: -6%; --y1: 8%; --x2: 14%; --y2: -6%; animation-duration: 12s; }
+  .lq--4 i { animation-duration: 23s; }
+  /* zweites Violett unten Mitte – gibt die Wellenbewegung unter den Pillen */
+  .lq--5 { left: 10%; top: 68%; width: 70%; height: 60%; --lq: #6224FF; --lq2: rgba(98, 36, 255, .5); --x1: 12%; --y1: 4%; --x2: -10%; --y2: -5%; animation-duration: 9s; }
+  .lq--5 i { animation-duration: 17s; animation-direction: reverse; }
+  /* Lavendel/Weiß unten rechts */
+  .lq--3 { left: 58%; top: 58%; width: 72%; height: 76%; --lq: #FFF6FD; --lq2: rgba(226, 210, 253, .85); --x1: 6%; --y1: 6%; --x2: -6%; --y2: -4%; animation-duration: 16s; }
+  .lq--3 i { background: radial-gradient(42% 28% at 50% 50%, var(--lq) 0%, var(--lq2) 34%, rgba(170, 140, 252, .35) 58%, transparent 80%); animation-duration: 30s; }
+  @keyframes lq-drift { from { transform: translate3d(var(--x1), var(--y1), 0); } to { transform: translate3d(var(--x2), var(--y2), 0); } }
+  @keyframes lq-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.14); } 100% { transform: rotate(360deg) scale(1); } }
+  .hero__card.is-off .lq, .hero__card.is-off .lq i { animation-play-state: paused; }
+  /* Filmkorn gegen Banding und den „glatten“ Verlauf (statisch, gekachelt) */
+  .hero__grain {
+    position: absolute;
+    inset: 0;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
   .hero__in {
     flex: 1;
@@ -83,6 +123,7 @@ const loops = [0, 1];
     text-align: center;
     padding: clamp(24px, 4vh, 56px) 0 clamp(40px, 6vh, 72px);
     animation: panel-in 900ms var(--ease-out) both;
+    position: relative;
   }
   .hero__h1 {
     max-width: 1180px;
@@ -92,67 +133,88 @@ const loops = [0, 1];
     letter-spacing: -0.045em;
     text-wrap: balance;
   }
-  /* Bühne für die Welle: nur so hoch wie nötig */
-  .hero__stage {
-    flex: 0 0 auto;
-    width: 100%;
-    padding: clamp(28px, 5vh, 52px) 0 clamp(20px, 3.5vh, 36px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  /* Memo als kompakte Pille über der H1 */
+  .hero__stage { flex: 0 0 auto; width: 100%; display: flex; justify-content: center; margin-bottom: clamp(20px, 3.2vh, 32px); }
   /* Text, Button und Preiszeile mit mehr Luft unter der Welle */
-  .hero__lead { max-width: 520px; margin-top: clamp(28px, 7vh, 88px); font-size: 18px; line-height: 1.55; color: #3F3F46; }
-  .hero__lead strong { font-weight: 600; color: var(--ink); }
-  .hero__cta { margin-top: 24px; }
-  .hero__meta { margin-top: 12px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--muted-2); }
+  .hero__lead { max-width: 540px; margin-top: clamp(20px, 3vh, 28px); font-size: 18px; line-height: 1.55; color: #D9D5F3; }
+  .hero__lead strong { font-weight: 600; color: #FFFFFF; }
+  .hero__cta { margin-top: 28px; }
+  :global(.hero__cta) { box-shadow: 0 12px 32px rgba(10, 8, 22, .25); }
+  .hero__pills { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; list-style: none; }
+  .hero__pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(43, 39, 80, .38);
+    border: 1px solid rgba(255, 255, 255, .14);
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
 
   .fade-up { animation: fade-up 800ms var(--ease-out) both; }
   /* Verzögerungen nach der Kurzschreibweise, sonst setzt sie die Kurzschreibweise zurück */
-  .hero__stage.fade-up { animation-name: stage-in; animation-duration: 1000ms; animation-delay: 450ms; }
-  .hero__cta.fade-up { animation-delay: 950ms; }
+  .hero__stage.fade-up { animation-delay: 60ms; }
+  .hero__cta.fade-up { animation-delay: 750ms; }
+  .hero__pills.fade-up { animation-delay: 950ms; }
   @keyframes panel-in { from { opacity: 0; transform: scale(.96) translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  @keyframes stage-in { from { opacity: 0; transform: translateY(32px) scale(.9); } to { opacity: 1; transform: none; } }
 
   /* ---------- Memo-Welle ---------- */
-  .wave { position: relative; width: 100%; max-width: 560px; height: 140px; margin: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .wave {
+    --l: 104px;
+    --r: 18px;
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+    height: 52px;
+    margin: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
   /* Ziehen: Memo vor- und zurückspulen */
   .wave.is-drag { cursor: grabbing; }
   .wave__mask {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: var(--l);
+    right: var(--r);
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   }
-  .wave__track { position: absolute; left: 0; top: 10px; display: flex; animation: wave-scroll 10s linear infinite; }
+  .wave__track { position: absolute; left: 0; top: 6px; display: flex; animation: wave-scroll 10s linear infinite; }
   .wave__loop { flex: none; display: flex; align-items: center; }
   .seg {
     flex: none;
-    height: 120px;
+    height: 40px;
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding-right: 4px;
-    border-radius: 12px;
-    transition: opacity .35s ease, background-color .35s ease, box-shadow .35s ease;
+    gap: 2px;
+    padding-right: 2px;
   }
   .bar {
     display: block;
     flex: none;
-    width: 4px;
-    height: var(--h);
-    border-radius: 2px;
-    background: var(--c);
+    width: 2px;
+    height: calc(var(--h) * .5);
+    border-radius: 1px;
+    background: rgba(255, 255, 255, .92);
     animation: hero-bob var(--b) ease-in-out var(--a) infinite;
   }
-  .wave__past { position: absolute; left: 0; top: 0; width: 50%; height: 140px; overflow: hidden; pointer-events: none; }
-  /* gesprochener Teil: graue Balken in voller Höhe, ohne eigene Animation – deckt die
-     farbigen Balken darunter ab und halbiert die Zahl laufender Animationen */
-  .seg--g .bar { background: #C9C6DC; animation: none; }
-  .wave__line { position: absolute; left: 50%; top: 14px; bottom: 14px; width: 2px; margin-left: -1px; background: var(--ink); }
-  .wave__dot { position: absolute; left: 50%; top: 9px; width: 8px; height: 8px; margin-left: -4px; border-radius: 999px; background: var(--ink); }
+  .wave__past { position: absolute; left: 0; top: 0; width: 50%; height: 100%; overflow: hidden; pointer-events: none; }
+  /* gesprochener Teil: graue Balken ohne eigene Animation – deckt die farbigen Balken darunter ab */
+  .seg--g .bar { background: rgba(255, 255, 255, .3); animation: none; }
+  .wave__line { position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px; margin-left: -1px; border-radius: 1px; background: #FFFFFF; }
 
   /* Balken erst nach dem Intro wippen lassen (entlastet den Main-Thread beim Laden) */
   :global(.js) .wave:not(.is-live) .bar { animation-play-state: paused; }
@@ -160,48 +222,26 @@ const loops = [0, 1];
   .wave.is-off .bar,
   .wave.is-off .call__live::after { animation-play-state: paused; }
 
-  @keyframes hero-part {
-    0% { transform: translateY(0); }
-    9.3% { transform: translateY(0.0000%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    12.5% { transform: translateY(-11.1111%); }
-    21.8% { transform: translateY(-11.1111%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    25.0% { transform: translateY(-22.2222%); }
-    34.3% { transform: translateY(-22.2222%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    37.5% { transform: translateY(-33.3333%); }
-    46.8% { transform: translateY(-33.3333%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    50.0% { transform: translateY(-44.4444%); }
-    59.3% { transform: translateY(-44.4444%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    62.5% { transform: translateY(-55.5556%); }
-    71.8% { transform: translateY(-55.5556%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    75.0% { transform: translateY(-66.6667%); }
-    84.3% { transform: translateY(-66.6667%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    87.5% { transform: translateY(-77.7778%); }
-    96.8% { transform: translateY(-77.7778%); animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-    100.0% { transform: translateY(-88.8889%); }
-  }
   @keyframes hero-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
   @keyframes wave-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* Live-Anruf neben der Linie */
   .call {
     position: absolute;
-    left: 50%;
-    top: -14px;
-    margin-left: 10px;
+    left: 6px;
+    top: 50%;
+    margin-top: -19px;
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 22px;
-    padding: 0 9px 0 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .7);
-    border: 1px solid rgba(43, 39, 80, .08);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    font-size: 11px;
+    height: 38px;
+    padding: 0 12px 0 11px;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--on-light);
+    font-size: 12px;
     font-weight: 500;
     line-height: 1;
-    color: var(--ink);
     white-space: nowrap;
     pointer-events: none;
   }
@@ -222,41 +262,24 @@ const loops = [0, 1];
   .dg__s { display: block; animation: hero-digit var(--t) steps(var(--n)) infinite; }
   @keyframes hero-digit { from { transform: translateY(0); } to { transform: translateY(-100%); } }
 
-  /* ---------- Aktuelle Phase unter der Linie ----------
-     Ein Streifen mit allen 8 Phasen (+ erste noch einmal für den nahtlosen Loop) läuft
-     synchron zur Welle per CSS-Animation nach oben; die Maske zeigt immer genau einen Namen.
-     Der neue Name steigt von unten in die Maske, der alte verschwindet nach oben.
-     --off (vom Skript gesetzt) gleicht aus, wo die Linie in der Welle steht. */
-  .part {
-    position: absolute;
-    left: 50%;
-    top: calc(100% - 4px);
-    height: 18px;
-    overflow: hidden;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .part__s {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: hero-part 10s linear infinite;
-    animation-delay: calc(var(--off, 3486ms) * -1);
-  }
-  .part__l {
-    display: block;
-    height: 18px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 18px;
-    letter-spacing: .01em;
-    white-space: nowrap;
-    color: color-mix(in srgb, var(--c) 72%, #1A1830);
-  }
-  .wave.is-off .part__s { animation-play-state: paused; }
   @media (max-width: 899.98px) {
-    .hero__stage { padding: 40px 0 28px; }
     .hero__lead { font-size: 17px; }
+    .hero__card { border-radius: 20px; }
+    /* mobil: nur der Preis, klein und ohne Pille unter dem Button */
+    .hero__pills { margin-top: 14px; }
+    .hero__pills li:not(:first-child) { display: none; }
+    .hero__pills li:first-child { height: auto; padding: 0; background: none; border: 0; font-size: 13px; font-weight: 400; color: #D9D5F3; }
+    .hero__pills li:first-child svg { display: none; }
+    .wave { --l: 62px; --r: 10px; width: 168px; height: 32px; }
+    .call { left: 3px; height: 24px; margin-top: -12px; padding: 0 7px 0 6px; gap: 4px; font-size: 10px; }
+    .call svg { display: none; }
+    .call__live { width: 5px; height: 5px; }
+    .seg { height: 24px; gap: 1.5px; padding-right: 1.5px; }
+    .bar { width: 1.5px; height: calc(var(--h) * .28); }
+    .wave__track { top: 4px; }
+    .wave__line { top: 7px; bottom: 7px; width: 1.5px; }
+    /* hochkant: Lavendel weiter in die Ecke, damit Text auf Violett bleibt */
+    .lq--3 { left: 52%; top: 72%; }
   }
   @media (hover: none) { .wave { cursor: default; } }
   @media (prefers-reduced-motion: reduce) { .wave { cursor: default; } }
@@ -272,11 +295,15 @@ const loops = [0, 1];
   @keyframes hero-bob-seg { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .part__s, .call__live::after { animation: none; }
+    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .call__live::after, .lq, .lq i { animation: none; }
   }
 </style>
 
 <script>
+  // Hintergrund-Wellen pausieren, wenn der Hero nicht sichtbar ist
+  const heroCard = document.querySelector<HTMLElement>('.hero__card');
+  if (heroCard) new IntersectionObserver(([e]) => heroCard.classList.toggle('is-off', !e.isIntersecting)).observe(heroCard);
+
   const wave = document.querySelector<HTMLElement>('[data-wave]');
 
   if (wave) {
@@ -286,14 +313,13 @@ const loops = [0, 1];
     // Balken-Animation erst starten, wenn das Intro durch ist
     window.setTimeout(() => wave.classList.add('is-live'), 1600);
 
-    // ---------- Laufband, Gesprächsdauer und Phasen-Name: eine gemeinsame Zeit ----------
+    // ---------- Laufband und Gesprächsdauer: eine gemeinsame Zeit ----------
     // Alles sind CSS-Animationen (Compositor). Das Skript pausiert nur bzw. setzt beim Ziehen
-    // ihre currentTime – Welle, Zeit und Phase passen dadurch immer exakt zusammen.
+    // ihre currentTime – Welle und Zeit passen dadurch immer exakt zusammen.
     const LOOP_MS = 10000; // ein Durchlauf der Welle (wave-scroll)
-    const anims = Array.from(wave.querySelectorAll<HTMLElement>('.wave__track, .dg__s, .part__s')).flatMap((el) => el.getAnimations());
+    const anims = Array.from(wave.querySelectorAll<HTMLElement>('.wave__track, .dg__s')).flatMap((el) => el.getAnimations());
     const master = anims[0];
     const loop = wave.querySelector<HTMLElement>('.wave__loop');
-    const strip = wave.querySelector<HTMLElement>('.part__s');
 
     const apply = () => {
       const stop = dragging || off || document.hidden;
@@ -310,15 +336,6 @@ const loops = [0, 1];
       apply();
     }).observe(wave);
 
-    // Versatz des Phasen-Streifens: welche Stelle der Welle liegt gerade unter der Linie?
-    // (−160 ms: der 320-ms-Wechsel ist genau dann halb durch, wenn die Phasengrenze die Linie kreuzt)
-    if (loop && strip) {
-      const setOff = () => {
-        const ms = (wave.clientWidth / 2 / (loop.offsetWidth || 1)) * LOOP_MS - 160;
-        strip.style.setProperty('--off', `${Math.round(ms)}ms`);
-      };
-      new ResizeObserver(setOff).observe(wave);
-    }
 
     // ---------- Ziehen: vor- und zurückspulen ----------
     if (master && loop) {

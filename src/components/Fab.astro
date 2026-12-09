@@ -1,56 +1,101 @@
 ---
 import { withBase } from '../lib/url';
+
+// Memo-Hover wie bei den Buttons
+const bars = [0.41, 0.44, 0.46, 0.5, 0.44, 0.5, 0.23, 0.36, 0.5, 0.41];
 ---
-<a class="fab" href={withBase('/kontakt/')} aria-label="Kontakt aufnehmen">
-  <span class="fab__tip" aria-hidden="true">Kontakt aufnehmen</span>
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+<a class="fab" href={withBase('/kontakt/')} aria-label="Kostenlose Erstberatung">
+  <span class="fab__ring" aria-hidden="true"></span>
+  <span class="fab__btn" aria-hidden="true">
+    <span class="fab__mbs">{bars.map((t, i) => <span class="fab__mb" style={`--d:${(i * 0.02).toFixed(2)}s;--t:${t}s`} />)}</span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  </span>
+  <span class="fab__tip" aria-hidden="true">Kostenlose Erstberatung</span>
 </a>
 
 <style>
+  /* Schwebender Kontakt-Button: nur das Symbol. Hover: Memo-Balken füllen den Kreis, das Telefon klingelt,
+     daneben erscheint die Beschriftung. Nur transform/opacity. */
   .fab {
     position: fixed;
     right: 24px;
     bottom: calc(24px + env(safe-area-inset-bottom));
     z-index: 50;
-    width: 60px;
-    height: 60px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent);
-    color: #FFFFFF;
-    box-shadow: 0 12px 30px rgba(83, 77, 155, .35);
+    width: 56px;
+    height: 56px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(24px) scale(.8);
-    transition: opacity .3s ease, transform .45s var(--ease-bounce), visibility 0s linear .45s, background-color .25s ease;
+    transition: opacity .3s ease, transform .5s var(--ease-bounce), visibility 0s linear .5s;
   }
   :global(.is-past-hero) .fab { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   :global(html:not(.js)) .fab { opacity: 1; visibility: visible; transform: none; }
-  @media (hover: hover) {
-    :global(.is-past-hero) .fab:hover { transform: scale(1.08); background: var(--ink); }
+
+  .fab__btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--cta);
+    color: #FFFFFF;
+    box-shadow: 0 12px 28px rgba(91, 43, 240, .4), inset 0 0 0 1px rgba(255, 255, 255, .16);
+    transition: transform .4s var(--ease-bounce);
   }
-  .fab:focus-visible { outline-offset: 4px; }
+  .fab__mbs { position: absolute; inset: 0; z-index: -1; display: flex; align-items: stretch; }
+  .fab__mb { flex: 1 1 0; margin: 0 -.5px; background: #FFFFFF; transform: scaleY(0); transition: transform var(--t) var(--ease-inout) var(--d); }
+  .fab__btn svg { transition: color .25s ease .1s; }
+
+  /* dezenter Puls, damit der Button auffällt */
+  .fab__ring { position: absolute; inset: 0; border-radius: 999px; background: var(--cta); opacity: 0; animation: fab-pulse 3s ease-out infinite; }
+  @keyframes fab-pulse { 0% { transform: scale(1); opacity: .5; } 60%, 100% { transform: scale(1.6); opacity: 0; } }
+  :global(html:not(.is-past-hero)) .fab__ring { animation-play-state: paused; }
+
   .fab__tip {
     position: absolute;
-    right: 72px;
+    right: 68px;
+    top: 50%;
+    margin-top: -16px;
+    height: 32px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
     white-space: nowrap;
-    padding: 6px 12px;
     border-radius: 999px;
-    background: var(--ink);
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: var(--on-light);
     font-size: 13px;
     font-weight: 500;
     opacity: 0;
-    transform: translateX(6px);
-    transition: opacity .2s ease, transform .2s ease;
+    transform: translateX(8px);
+    transition: opacity .2s ease, transform .3s var(--ease-out);
     pointer-events: none;
   }
-  .fab:hover .fab__tip, .fab:focus-visible .fab__tip { opacity: 1; transform: none; }
+
+  @media (hover: hover) {
+    .fab:hover .fab__btn { transform: scale(1.06); }
+    .fab:hover .fab__mb { transform: scaleY(1); }
+    .fab:hover .fab__btn svg { color: var(--cta); animation: fab-ring .6s ease-in-out; }
+    .fab:hover .fab__tip { opacity: 1; transform: none; }
+  }
+  .fab:focus-visible { outline: none; }
+  .fab:focus-visible .fab__btn { outline: 2px solid #FFFFFF; outline-offset: 4px; }
+  .fab:focus-visible .fab__mb { transform: scaleY(1); }
+  .fab:focus-visible .fab__btn svg { color: var(--cta); }
+  .fab:focus-visible .fab__tip { opacity: 1; transform: none; }
+  @keyframes fab-ring { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(14deg); } }
+
   @media (max-width: 899.98px) {
-    .fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 56px; height: 56px; }
+    .fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
     .fab__tip { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .fab { transition-duration: .01ms; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fab, .fab__mb, .fab__btn { transition-duration: .01ms; transition-delay: 0s; }
+    .fab__ring { animation: none; }
+    .fab:hover .fab__btn svg { animation: none; }
+  }
 </style>

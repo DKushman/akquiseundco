@@ -1,17 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/akquise-logo.png';
+import logoWhite from '../assets/akquise-logo-weiss.png';
 import { mainNav, megaNav } from '../data/site';
 import { withBase } from '../lib/url';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === withBase(href) || path === href;
+// Memo-Hover der Icon-Kacheln: Balkendauern wie bei den Buttons
+const bars = [0.41, 0.44, 0.46, 0.5, 0.44, 0.5, 0.23, 0.36];
 ---
-<header class="hdr" id="hdr">
+<header class="hdr on-hero" id="hdr">
   <div class="hdr__blur" aria-hidden="true"><span></span><span></span></div>
   <div class="hdr__in">
     <a href={withBase('/')} class="hdr__logo">
-      <Image src={logo} alt="Akquise Spezialisten & Services – zur Startseite" width={140} densities={[1, 2]} loading="eager" class="logo" />
+      <Image src={logoWhite} alt="Akquise Spezialisten & Services – zur Startseite" width={116} densities={[1, 2]} loading="eager" class="logo" />
     </a>
 
     <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="hnav">
@@ -33,6 +35,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
                   <li>
                     <a class="si" href={withBase(m.href)}>
                       <span class="si__ic" aria-hidden="true">
+                        <span class="si__mbs">{bars.map((t, i) => <span class="si__mb" style={`--d:${(i * 0.02).toFixed(2)}s;--t:${t}s`} />)}</span>
                         {m.icon === 'phone' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3h6v6M21 3l-6 6"/></svg>}
                         {m.icon === 'chat' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>}
                         {m.icon === 'search' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><ellipse cx="10" cy="5.5" rx="6" ry="2.5"/><path d="M4 5.5v6c0 1.4 2.7 2.5 6 2.5M4 11.5v6c0 1.4 2.7 2.5 6 2.5M16 5.5v3"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2L21.5 20.5"/></svg>}
@@ -43,7 +46,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
                   </li>
                 ))}
               </ul>
-              <a class="sub__all" href={withBase('/leistungen/')}>Alle Leistungen <span aria-hidden="true">→</span></a>
+              <a class="sub__all" href={withBase('/dienstleistungen/')}>Alle Leistungen <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </li>
@@ -57,12 +60,13 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
       </ul>
     </nav>
 
-    <a href={withBase('/kontakt/')} class="hdr__cta">Kontakt<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href={withBase('/kontakt/')} class="hdr__cta">Kontakt</a>
   </div>
 </header>
 
 <style>
   .hdr {
+    --nav-hover: #2B2835; /* Hover-Kapsel und Mega-Menü teilen sich diese Farbe */
     position: fixed;
     inset: 0 0 auto;
     z-index: 40;
@@ -108,12 +112,24 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     display: flex;
     align-items: center;
     gap: 16px 32px;
-    padding: 0 var(--edge);
+    padding: 22px var(--edge) 0;
   }
   .hdr__in > * { pointer-events: auto; }
 
-  .hdr__logo { flex: 1 1 0; display: flex; justify-content: flex-start; }
-  .logo { width: 140px; height: auto; }
+  .hdr__logo { flex: 1 1 0; display: flex; }
+  .logo { width: 116px; height: auto; }
+
+  /* ---------- Helle Variante (dunkles Theme) ---------- */
+  .hdr.on-hero .burger span { background: #FFFFFF; }
+  .hdr.on-hero .hdr__burger:focus-visible { outline-color: #FFFFFF; }
+  @media (min-width: 900px) {
+    .hdr.on-hero .nl { color: rgba(255, 255, 255, .82); }
+    .hdr.on-hero .nl::before { background: var(--nav-hover); }
+    .hdr.on-hero .nl:focus-visible { outline-color: #FFFFFF; }
+  }
+  @media (min-width: 900px) and (hover: hover) {
+    .hdr.on-hero .nl:hover, .hdr.on-hero .has-sub:hover > .nl { color: #FFFFFF; }
+  }
 
   /* ---------- Navigation ---------- */
   .menu { display: flex; align-items: center; gap: 4px; padding: 0; list-style: none; }
@@ -127,7 +143,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     height: 44px;
     padding: 0 18px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 6px;
     background: transparent;
     font: inherit;
     font-size: 15px;
@@ -143,7 +159,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: #E6E3F7;
+    background: var(--nav-hover);
     opacity: 0;
     transform: scale(.4, .7);
     transition: opacity .25s ease, transform .45s cubic-bezier(.2, .9, .3, 1.15);
@@ -171,10 +187,10 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
   .sub__card {
     width: 500px;
     padding: 14px;
-    border-radius: 18px;
-    background: #FFFFFF;
-    border: 1px solid #E8E6F0;
-    box-shadow: 0 24px 60px rgba(43, 39, 80, .14), 0 2px 6px rgba(43, 39, 80, .05);
+    border-radius: 6px;
+    background: var(--nav-hover);
+    border: 0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .3);
   }
   .sub ul { display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; }
   .si {
@@ -182,64 +198,88 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     align-items: center;
     gap: 16px;
     padding: 8px;
-    border-radius: 12px;
+    border-radius: 6px;
     color: var(--ink);
-    transition: background-color .2s ease;
   }
-  .si:hover, .si:focus-visible { background: var(--tint-2); }
   .si__ic {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     flex: none;
     display: flex;
     width: 52px;
     height: 52px;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    border: 1px solid #E2DFEE;
-    background: #FFFFFF;
-    color: #4A4766;
-    transition: border-color .2s ease, color .2s ease;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: #C9C5E0;
+    transition: border-color .3s ease, color .3s ease .1s;
   }
-  .si:hover .si__ic { border-color: #CFC9F0; color: var(--accent); }
+  .si__ic svg { position: relative; }
+  /* Hover wie bei den Buttons: Memo-Balken füllen die Kachel von der Mitte aus */
+  .si__mbs { position: absolute; inset: 0; z-index: -1; display: flex; align-items: stretch; }
+  .si__mb { flex: 1 1 0; background: var(--cta); transform: scaleY(0); transition: transform var(--t) var(--ease-inout) var(--d); }
+  .si__d { transition: color .3s ease; }
+  @media (hover: hover) {
+    .si:hover .si__mb { transform: scaleY(1); }
+    .si:hover .si__ic { border-color: var(--cta); color: #FFFFFF; }
+    .si:hover .si__d { color: var(--muted); }
+  }
+  .si:focus-visible .si__mb { transform: scaleY(1); }
+  .si:focus-visible .si__ic { border-color: var(--cta); color: #FFFFFF; }
   .si__txt { display: flex; flex-direction: column; gap: 2px; }
   .si__t { font-size: 16px; font-weight: 500; line-height: 1.3; }
-  .si__d { font-size: 14px; line-height: 1.4; color: #67647D; }
+  .si__d { font-size: 14px; line-height: 1.4; color: var(--soft); }
   .sub__all {
     display: flex;
     align-items: center;
     gap: 6px;
     margin: 8px 8px 2px;
     padding-top: 12px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(255, 255, 255, .1);
     font-size: 14px;
     font-weight: 500;
     color: var(--accent);
   }
   .sub__all:hover { color: var(--ink); }
 
-  /* ---------- Kontakt-Button: Pille mit Pfeil ---------- */
-  .hdr__cta {
-    flex: 0 0 auto;
-    display: inline-flex;
-    margin-left: auto;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 18px 0 22px;
-    border-radius: 999px;
-    background: var(--accent);
-    font-size: 15px;
-    font-weight: 500;
-    color: #FFFFFF;
-    transition: background-color .3s ease;
+  /* ---------- Kontakt (nur Desktop): wie die Nav-Punkte, abgesetzt durch einen Strich links ---------- */
+  .hdr__cta { display: none; }
+  @media (min-width: 900px) {
+    .hdr__cta {
+      position: relative;
+      isolation: isolate;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .82);
+      transition: color .3s ease;
+    }
+    .hdr__cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--nav-hover);
+      opacity: 0;
+      transform: scale(.4, .7);
+      transition: opacity .25s ease, transform .45s cubic-bezier(.2, .9, .3, 1.15);
+    }
+    .hdr__cta::after { content: ''; position: absolute; left: -4px; top: 50%; width: 1px; height: 20px; margin-top: -10px; background: rgba(255, 255, 255, .28); }
+    .hdr__cta:hover { color: #FFFFFF; }
+    .hdr__cta:hover::before, .hdr__cta:focus-visible::before { opacity: 1; transform: none; }
+    .hdr__cta:focus-visible { outline-color: #FFFFFF; }
   }
-  .hdr__cta svg { transition: transform .3s var(--ease-out); }
-  .hdr__cta:hover { background: var(--ink); }
-  .hdr__cta:hover svg { transform: translateX(3px); }
 
   @media (min-width: 900px) {
     .hdr__in { display: grid; grid-template-columns: 1fr auto 1fr; }
-    .hdr__cta { justify-self: end; margin-left: 0; }
     @media (hover: hover) {
       .has-sub:hover > .sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
       .has-sub:hover .nl__chev { transform: rotate(180deg); }
@@ -280,8 +320,8 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     .hdr { --header-h: 72px; }
     .hdr__in { gap: 8px; }
     .hdr__logo { flex: 1 1 auto; }
-    .logo { width: 124px; }
-    .hdr__cta { order: 2; min-height: 40px; padding: 0 14px 0 18px; }
+    .logo { width: 88px; }
+    .hdr__in { padding-top: 10px; }
     .hdr__burger { display: inline-flex; order: 3; }
     .hdr.is-open .hdr__blur span { opacity: 1; visibility: visible; transition-delay: 0s; }
 
@@ -292,12 +332,9 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
       left: 8px;
       right: 8px;
       padding: 8px 20px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .94);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, .6);
-      box-shadow: 0 18px 40px rgba(43, 39, 80, .16);
+      border-radius: 6px;
+      background: var(--nav-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-8px) scale(.98);
@@ -306,7 +343,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     }
     :global(.js) .hdr.is-open .hdr__nav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
     :global(.js) .menu { flex-direction: column; align-items: stretch; gap: 0; }
-    :global(.js) .menu > li + li { border-top: 1px solid var(--line); }
+    :global(.js) .menu > li + li { border-top: 1px solid rgba(255, 255, 255, .1); }
     .nl { width: 100%; height: 52px; padding: 0; justify-content: space-between; font-size: 16px; color: var(--ink); }
     .nl::before { display: none; }
     /* Untermenü mobil: klappt innerhalb des Panels auf */
@@ -315,7 +352,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
     .has-sub.is-open .nl__chev { transform: rotate(180deg); }
     .sub__card { width: auto; padding: 0 0 10px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
     .si { padding: 8px 0; gap: 12px; }
-    .si__ic { width: 40px; height: 40px; border-radius: 10px; }
+    .si__ic { width: 40px; height: 40px; border-radius: 6px; }
     .si__t { font-size: 15px; }
     .si__d { font-size: 13px; }
     .sub__all { margin: 6px 0 0; }
@@ -328,7 +365,7 @@ const isCurrent = (href: string) => path === withBase(href) || path === href;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hdr__blur span, .hdr__cta, .burger span, .nl::before, .sub { transition-duration: .01ms; transition-delay: 0s; }
+    .hdr__blur span, .hdr__cta::before, .burger span, .nl::before, .sub, .si__mb { transition-duration: .01ms; transition-delay: 0s; }
   }
 </style>
 

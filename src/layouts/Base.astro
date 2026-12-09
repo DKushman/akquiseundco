@@ -15,6 +15,10 @@ interface Props {
 const { title, description, schema = [], ogImage = '/og-image.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(withBase(ogImage), Astro.site).href;
+// Poppins mit absolutem Pfad (inkl. Basis-URL) – relative Pfade brechen auf Unterseiten
+const fontCss = [400, 500, 600, 700]
+  .map((w) => `@font-face{font-family:'Poppins';font-style:normal;font-weight:${w};font-display:swap;src:url('${withBase(`/fonts/poppins-${w}.woff2`)}') format('woff2')}`)
+  .join('');
 ---
 <!doctype html>
 <html lang="de">
@@ -25,12 +29,14 @@ const og = new URL(withBase(ogImage), Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#534D9B" />
+    <meta name="theme-color" content="#000000" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Fonts: der Schnitt der H1 zuerst -->
     <link rel="preload" href={withBase('/fonts/poppins-500.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/poppins-400.woff2')} as="font" type="font/woff2" crossorigin />
+
+    <style is:inline set:html={fontCss}></style>
 
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
@@ -66,10 +72,10 @@ const og = new URL(withBase(ogImage), Astro.site).href;
     <style is:global>
       .sentinel { position: absolute; top: 0; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
       /* Inhalt liegt weiß über dem Footer und deckt ihn beim Scrollen auf */
-      .page { position: relative; z-index: 1; background: #FFFFFF; }
+      .page { position: relative; z-index: 1; background: var(--bg); }
       /* Desktop: die Seite liegt wie ein Blatt über dem Footer – runde Unterkante und Schatten */
       @media (min-width: 900px) and (min-height: 760px) {
-        .page { border-radius: 0 0 32px 32px; box-shadow: 0 28px 60px rgba(23, 21, 42, .35); }
+        .page { border-radius: 0 0 32px 32px; box-shadow: 0 28px 60px rgba(0, 0, 0, .6); }
       }
       /* Lenis */
       html.lenis, html.lenis body { height: auto; }

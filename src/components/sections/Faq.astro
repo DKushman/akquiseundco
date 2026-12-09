@@ -42,16 +42,16 @@ const bars = [[6,-0.12],[15,-0.19],[19,-0.48],[27,-0.96],[19,-0.27],[9,-0.33],[1
   }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 40px; align-items: start; }
   .side { grid-column: span 5; position: sticky; top: calc(var(--header-h) + 24px); display: flex; flex-direction: column; gap: 18px; }
-  .faq__t { font-size: clamp(36px, 2.6vw + 16px, 56px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+  .faq__t { font-size: var(--h2-size); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
   .faq__p { max-width: 440px; font-size: 17px; line-height: 1.65; color: var(--muted); }
   .memo { margin-top: 14px; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
   .player { display: flex; align-items: center; gap: 12px; }
-  .play { flex: none; width: 36px; height: 36px; border-radius: 999px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .play { flex: none; width: 36px; height: 36px; border-radius: 999px; background: var(--cta); display: flex; align-items: center; justify-content: center; }
   .pbars { flex: 1; display: flex; align-items: center; gap: 3px; height: 30px; overflow: hidden; }
-  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #D6D3EA; animation: faq-bob 1.2s ease-in-out var(--a) infinite; }
+  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #3A3652; animation: faq-bob 1.2s ease-in-out var(--a) infinite; }
   .pbar.on { background: var(--accent); }
   @keyframes faq-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
-  .ptime { flex: none; font-size: 12px; font-weight: 500; color: #6B6880; font-variant-numeric: tabular-nums; }
+  .ptime { flex: none; font-size: 12px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
   .ask { font-size: 12px; line-height: 1.5; color: var(--accent); }
   .ask a { font-weight: 600; color: var(--accent); }
   .ask a:hover { color: var(--ink); }
@@ -61,7 +61,7 @@ const bars = [[6,-0.12],[15,-0.19],[19,-0.48],[27,-0.96],[19,-0.27],[9,-0.33],[1
   .faq:last-child { border-bottom: 1px solid var(--line); }
   .faq summary { display: flex; align-items: center; gap: 24px; min-height: 72px; padding-block: 10px; cursor: pointer; list-style: none; }
   .faq summary::-webkit-details-marker { display: none; }
-  .num { flex: none; width: 28px; font-size: 14px; font-weight: 500; color: #6F6C85; }
+  .num { flex: none; width: 28px; font-size: 14px; font-weight: 500; color: var(--soft); }
   .faq h3 { flex: 1; font-size: clamp(18px, .7vw + 13px, 23px); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--ink); }
   .pl { flex: none; display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; color: var(--accent); transition: transform .35s var(--ease-bounce), background-color .25s ease; }
   .faq[open] .pl, .faq.is-opening .pl { transform: rotate(45deg); background: var(--tint); }

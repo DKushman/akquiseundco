@@ -1,0 +1,256 @@
+---
+import Btn from '../Btn.astro';
+
+/**
+ * Terminvereinbarung als Weg mit drei Stationen zum Anklicken:
+ * Adressrecherche → Outbound Calling → Terminierung (Mitteilung „Neuer Termin“).
+ * Erst ein Klick startet den Weg. Ohne JavaScript: jede Station ist ein Radio-Button,
+ * über :checked bewegen sich Linie, Punkt und Stationen (nur transform/opacity).
+ * Desktop von links nach rechts, Handy von oben nach unten.
+ */
+const steps = [
+  { t: 'Adressrecherche', p: 'Wir recherchieren Ihre Wunschkunden.' },
+  { t: 'Outbound Calling', p: 'Wir sprechen Entscheider an.' },
+  { t: 'Terminierung', p: 'Qualifizierte Termine direkt in Ihrem Kalender.' },
+];
+const icons = [
+  '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
+  '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+];
+---
+<section class="flow-sec cv" id="termine" aria-labelledby="flow-title">
+  <div class="frame">
+    <div class="flow__head">
+      <div class="flow__l">
+        <p class="eyebrow">Terminvereinbarung</p>
+        <h2 id="flow-title" class="flow__t rv"><span class="rvi">Qualifizierte Termine direkt in Ihrem Kalender</span></h2>
+      </div>
+      <div class="flow__r">
+        <p class="flow__p rv"><span class="rvi">Wir recherchieren Ihre Wunschkunden, sprechen Entscheider an und legen qualifizierte Termine direkt in Ihren Kalender. Sie führen nur noch die Abschlussgespräche.</span></p>
+        <Btn href="/kontakt/">Angebot anfordern</Btn>
+      </div>
+    </div>
+
+    <div class="flow">
+      {steps.map((_, i) => <input class="rs visually-hidden" type="radio" name="weg" id={`weg-${i + 1}`} />)}
+
+      <div class="road">
+        <div class="path" aria-hidden="true">
+          <span class="path__done"></span>
+          <span class="path__run"><span class="path__dot"></span></span>
+        </div>
+
+        {steps.map((s, i) => (
+          <label class={`st n${i + 1}`} for={`weg-${i + 1}`}>
+            <span class="nd">
+              <span class="nd__hint" aria-hidden="true"></span>
+              <span class="nd__pulse" aria-hidden="true"><span></span><span></span></span>
+              <span class="nd__ring" aria-hidden="true"></span>
+              <span class="nd__fill" aria-hidden="true"></span>
+              <svg class="nd__ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[i]} />
+              <svg class="nd__ic nd__ic--on" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[i]} />
+            </span>
+            <span class="st__txt">
+              <span class="st__t">{s.t}</span>
+              <span class="st__p">{s.p}</span>
+            </span>
+          </label>
+        ))}
+
+        <!-- Ziel: Mitteilung im Stil einer iOS-Benachrichtigung -->
+        <div class="note" aria-hidden="true">
+          <span class="note__ic"><span class="note__m">Do</span><span class="note__d">10</span></span>
+          <span class="note__txt">
+            <span class="note__top"><span>Kalender</span><span>jetzt</span></span>
+            <span class="note__t">Neuer Termin</span>
+            <span class="note__b">Abschlussgespräch · 10:00 Uhr</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Rahmen wie beim Gesprächsleitfaden davor: die senkrechten Linien laufen weiter, oben eine waagerechte */
+  .flow-sec { padding: 0 var(--gutter); }
+  .frame { border-inline: 1px solid var(--line); border-top: 1px solid var(--line); padding: 96px 56px 104px; }
+  .flow__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; align-items: end; }
+  .flow__l { grid-column: span 7; display: flex; flex-direction: column; gap: 16px; }
+  .flow__r { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .flow__t { font-size: var(--h2-size); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); }
+  .flow__p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+
+  /* ---------- Fortschritt je Station ---------- */
+  .flow { --p: 0; --go: 0; }
+  #weg-1:checked ~ .road { --p: .16; --go: 1; }
+  #weg-2:checked ~ .road { --p: .49; --go: 1; }
+  #weg-3:checked ~ .road { --p: .82; --go: 1; }
+
+  /* ---------- Weg ---------- */
+  .road { --line-y: 170px; --move: .9s; --ease: cubic-bezier(.65, 0, .35, 1); position: relative; height: 330px; margin: 64px -56px 0; }
+  .path { position: absolute; left: 0; right: 0; top: var(--line-y); height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .14) 8%, rgba(255, 255, 255, .14) 92%, rgba(255, 255, 255, 0)); }
+  .path__done {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(110, 75, 255, 0), #6E4BFF 10%, #A592FF);
+    box-shadow: 0 0 18px rgba(110, 75, 255, .7);
+    transform: scaleX(var(--p));
+    transform-origin: 0 50%;
+    transition: transform var(--move) var(--ease);
+  }
+  .path__run { position: absolute; left: 0; right: 0; top: 0; height: 0; transform: translateX(calc(var(--p) * 100%)); transition: transform var(--move) var(--ease); }
+  .path__dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(124, 92, 255, .35), 0 0 30px 10px rgba(110, 75, 255, .55); opacity: var(--go); transition: opacity .4s ease; }
+
+  /* ---------- Stationen (zum Anklicken) ---------- */
+  .st {
+    position: absolute;
+    left: var(--x);
+    top: var(--line-y);
+    width: 260px;
+    margin-left: -130px;
+    transform: translateY(-44px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .n1 { --x: 16%; }
+  .n2 { --x: 49%; }
+  .n3 { --x: 82%; }
+  .nd {
+    position: relative;
+    display: flex;
+    width: 88px;
+    height: 88px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1D1B29 0%, #121019 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .1), 0 18px 40px rgba(0, 0, 0, .55);
+    color: #8E8AA7;
+    transition: transform .45s var(--ease-bounce);
+  }
+  @media (hover: hover) { .st:hover .nd { transform: scale(1.06); } }
+  .st:active .nd { transform: scale(.96); }
+  .nd__ic { position: absolute; }
+  .nd__ic--on { color: #FFFFFF; opacity: 0; transition: opacity .3s ease; }
+  .nd__fill, .nd__ring { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .35s ease; }
+  .nd__fill { background: radial-gradient(120% 120% at 30% 15%, #8C6DFF 0%, #5B2BF0 55%, #4318D0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 16px 44px rgba(91, 43, 240, .6); }
+  .nd__ring { box-shadow: inset 0 0 0 1.5px rgba(165, 146, 255, .7), 0 0 22px rgba(110, 75, 255, .25); }
+  .nd__pulse { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
+  .nd__pulse span { position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 0 0 1.5px rgba(140, 109, 255, .6); animation: road-pulse 1.8s ease-out infinite; }
+  .nd__pulse span + span { animation-delay: .9s; }
+  @keyframes road-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+  /* Einladung zum Klicken: die erste Station „atmet“, solange nichts gewählt ist */
+  .nd__hint { position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 0 0 1.5px rgba(165, 146, 255, .55); opacity: 0; }
+  .n1 .nd__hint { animation: road-hint 2.2s ease-out infinite; }
+  @keyframes road-hint { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+  :is(#weg-1, #weg-2, #weg-3):checked ~ .road .nd__hint { animation: none; }
+  /* Pulse nur laufen lassen, wenn sichtbar */
+  .nd__pulse:not(.on) span { animation-play-state: paused; }
+
+  .st__txt { display: flex; flex-direction: column; gap: 4px; opacity: .75; transition: opacity .4s ease; }
+  .st__t { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .st__p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  @media (hover: hover) { .st:hover .st__txt { opacity: .9; } }
+
+  /* erreichte Stationen: Symbol hell, Text voll; aktuelle Station gefüllt mit Puls (nach Ankunft des Punkts) */
+  #weg-1:checked ~ .road .n1 :is(.nd__ic--on, .nd__fill, .nd__pulse),
+  #weg-2:checked ~ .road .n2 :is(.nd__ic--on, .nd__fill, .nd__pulse),
+  #weg-3:checked ~ .road .n3 :is(.nd__ic--on, .nd__fill, .nd__pulse) { opacity: 1; transition-delay: calc(var(--move) * .7); }
+  #weg-1:checked ~ .road .n1 .nd__pulse span,
+  #weg-2:checked ~ .road .n2 .nd__pulse span,
+  #weg-3:checked ~ .road .n3 .nd__pulse span { animation-play-state: running; }
+  #weg-2:checked ~ .road .n1 :is(.nd__ic--on, .nd__ring),
+  #weg-3:checked ~ .road :is(.n1, .n2) :is(.nd__ic--on, .nd__ring) { opacity: 1; }
+  #weg-1:checked ~ .road .n1 .st__txt,
+  #weg-2:checked ~ .road :is(.n1, .n2) .st__txt,
+  #weg-3:checked ~ .road .st__txt { opacity: 1; }
+  /* Telefon klingelt beim Anruf */
+  #weg-2:checked ~ .road .n2 .nd__ic--on { animation: road-shake 1s ease-in-out calc(var(--move) * .7) 2; }
+  @keyframes road-shake {
+    0%, 100% { transform: rotate(0); }
+    10%, 30%, 50%, 70% { transform: rotate(-14deg); }
+    20%, 40%, 60%, 80% { transform: rotate(14deg); }
+  }
+  /* Tastatur-Fokus auf der Station zeigen */
+  #weg-1:focus-visible ~ .road .n1 .nd,
+  #weg-2:focus-visible ~ .road .n2 .nd,
+  #weg-3:focus-visible ~ .road .n3 .nd { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+  /* ---------- Mitteilung (iOS-Stil) ---------- */
+  .note {
+    position: absolute;
+    left: 82%;
+    bottom: calc(100% - var(--line-y) + 64px);
+    width: 340px;
+    margin-left: -170px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(58, 55, 74, .97), rgba(42, 40, 56, .97));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .12), 0 24px 60px rgba(0, 0, 0, .6);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(16px) scale(.9);
+    transform-origin: 50% 100%;
+    transition: opacity .25s ease, transform .3s ease;
+  }
+  #weg-3:checked ~ .road .note { opacity: 1; transform: none; transition: opacity .4s ease calc(var(--move) + .1s), transform .6s var(--ease-bounce) calc(var(--move) + .1s); }
+  .note__ic { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: #FFFFFF; line-height: 1; }
+  .note__m { font-size: 9px; font-weight: 600; letter-spacing: .02em; color: #E5484D; }
+  .note__d { margin-top: 1px; font-size: 20px; font-weight: 500; color: #111111; }
+  .note__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .note__top { display: flex; justify-content: space-between; font-size: 12px; color: rgba(235, 235, 245, .6); }
+  .note__top span:first-child { text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+  .note__t { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+  .note__b { font-size: 14px; color: rgba(235, 235, 245, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .road { --move: .01s; }
+    .nd__hint, .nd__pulse span { animation: none !important; }
+    #weg-2:checked ~ .road .n2 .nd__ic--on { animation: none; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1099.98px) {
+    .flow__l { grid-column: 1 / -1; }
+    .flow__r { grid-column: 1 / -1; max-width: 560px; }
+    .st { width: 220px; margin-left: -110px; }
+    .nd { width: 76px; height: 76px; }
+    .st { transform: translateY(-38px); }
+  }
+
+  /* ---------- Handy: Weg von oben nach unten, Text rechts neben den Stationen ---------- */
+  @media (max-width: 899.98px) {
+    .flow-sec { padding: 0 var(--edge); }
+    .frame { border-inline: 0; padding: 72px 0 80px; }
+    #weg-1:checked ~ .road { --p: 0; }
+    #weg-2:checked ~ .road { --p: .5; }
+    #weg-3:checked ~ .road { --p: 1; }
+    .road { height: 470px; margin: 40px 0 0; }
+    .path { left: 36px; right: auto; top: 36px; width: 1px; height: 280px; background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)); }
+    .path__done { left: -1px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; background: linear-gradient(180deg, #6E4BFF, #A592FF); transform: scaleY(var(--p)); transform-origin: 50% 0; }
+    .path__run { left: 0; right: auto; top: 0; bottom: 0; width: 0; height: auto; transform: translateY(calc(var(--p) * 100%)); }
+    .st { left: 0; right: 0; top: var(--y); width: auto; margin: 0; transform: none; flex-direction: row; align-items: center; gap: 16px; text-align: left; }
+    .n1 { --y: 0px; }
+    .n2 { --y: 140px; }
+    .n3 { --y: 280px; }
+    .nd { width: 72px; height: 72px; }
+    .st__t { font-size: 15px; }
+    .st__p { font-size: 13px; }
+    .note { left: 0; right: 0; top: 376px; bottom: auto; width: auto; max-width: 360px; margin: 0; transform-origin: 50% 0; transform: translateY(-14px) scale(.92); }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/page/PageHero.astro';
+import PageIntro from '../components/page/PageIntro.astro';
+import { site } from '../data/site';
+
+const title = 'Dienstleistungen: Outbound Calling, Call Center & Telesekretariat | Akquise & Co';
+const description = 'Outbound Calling, Terminierung, Call Center, Marktforschung, Telesekretariat und mehr – Premium Service ab 19,99 € pro Stunde zzgl. MwSt., Angebot innerhalb 24 Stunden.';
+
+// Leistungen von der bisherigen Seite (Wortlaut übernommen)
+const services = [
+  'Outbound Calling',
+  'Kontaktieren und terminieren',
+  'Call Center',
+  'Markt- und Meinungsforschung',
+  'Adressenrecherchen und Datenerfassung z. B. in Ihrem System',
+  'Unterstützung bei Bestandskundenbetreuung und Neukundengewinnung; incl. Pflege in Ihrem CRM',
+  'E-Mail Kundensupport',
+  'Chat-Moderation',
+  'Kundenbetreuung',
+  'Klassisches Telesekretariat',
+  'Beschwerdemanagement',
+  'Büroadministration',
+  'Computer Assisted Telephone Interviews',
+  'Bearbeitung der Kundendatenbank',
+  'Kalenderführung',
+  'Einladung zu von Ihnen organisierten Events, Messeauftritten',
+  'Telefonisches Nachfassen und Begleitung von Newsletter-Aktionen und Webinaren',
+  'Telefonakquise an Geschäftskunden',
+  'Leadgenerierung, Leadqualifizierung und Weiterverfolgung',
+  'Aufbau und Ausbau von Kundenbeziehungen',
+  'Produktvorstellung',
+  'Bedarfsanalyse',
+  'Datenabgleich',
+  'Auftragsabwicklung',
+];
+
+const url = (p: string) => new URL(p, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: url('/') },
+      { '@type': 'ListItem', position: 2, name: 'Dienstleistungen', item: url('/dienstleistungen/') },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Dienstleistungen von Akquise & Co',
+    serviceType: 'Telefonakquise und Kundenkommunikation',
+    areaServed: ['DE', 'AT', 'CH'],
+    provider: { '@type': 'Organization', name: site.name, url: url('/') },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Dienstleistungen',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s } })),
+    },
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHero
+    title="Dienstleistungen – SalesSupport as a Service"
+    lead="Premium Service ab 19,99 € pro Stunde zzgl. MwSt. Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden."
+    primary={{ href: '/kontakt/', label: 'Angebot anfordern' }}
+    secondary={{ href: '#leistungen', label: 'Alle Leistungen ansehen' }}
+    media="Video"
+  />
+  <PageIntro
+    id="leistungen"
+    eyebrow="Dienstleistungen"
+    title="Wir sind eine Kommunikations-Agentur und keine Leadagentur."
+    text={['Sie buchen ein Stundenpaket bei uns. Wir haben verschiedene Stundenpakete im Angebot.']}
+    note="Rüstaufwand abhängig von der Projektgröße."
+    items={services}
+    more="Uvm."
+  />
+</Base>

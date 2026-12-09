@@ -10,7 +10,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
   d: -((k * 37) % 12) / 10,
 }));
 ---
-<section class="call-sec cv" aria-labelledby="call-title">
+<section class="call-sec cv" id="leitfaden" aria-labelledby="call-title">
   <div class="frame">
     <div class="cols head">
       <h2 id="call-title" class="call-sec__t rv"><span class="rvi">So klingt gute Kaltakquise: unser Gesprächsleitfaden in 8 Phasen</span></h2>
@@ -75,7 +75,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     .frame { min-height: 100vh; min-height: 100dvh; justify-content: center; }
   }
   .head { row-gap: 20px; align-items: end; }
-  .call-sec__t { grid-column: span 7; font-size: clamp(30px, 2vw + 12px, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+  .call-sec__t { grid-column: span 7; font-size: var(--h2-size); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
   .call-sec__p { grid-column: 8 / span 5; font-size: 15px; line-height: 1.65; color: var(--muted); }
   .body { row-gap: 32px; }
 
@@ -93,7 +93,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     background: transparent;
     cursor: pointer;
     text-align: left;
-    color: #75728A;
+    color: var(--soft);
     transition: color .25s ease;
   }
   .ph:hover, .ph[aria-expanded='true'] { color: var(--ink); }
@@ -106,11 +106,11 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    border: 1px solid #E2DFEE;
-    background: #FFFFFF;
+    border: 1px solid #2E2B44;
+    background: #15131F;
     transition: background-color .25s ease, border-color .25s ease;
   }
-  .ph__icon span { width: 2px; border-radius: 1px; background: #B8B5CA; transition: background-color .25s ease; }
+  .ph__icon span { width: 2px; border-radius: 1px; background: #6F6B8A; transition: background-color .25s ease; }
   .ph__icon span:nth-child(1) { height: 6px; }
   .ph__icon span:nth-child(2) { height: 12px; }
   .ph__icon span:nth-child(3) { height: 8px; }
@@ -123,9 +123,9 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
   .arw {
     width: 44px;
     height: 44px;
-    border: 1px solid #E2DFEE;
+    border: 1px solid #2E2B44;
     border-radius: 999px;
-    background: #FFFFFF;
+    background: #15131F;
     color: var(--ink);
     display: flex;
     align-items: center;
@@ -134,7 +134,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     padding: 0;
     transition: background-color .2s ease;
   }
-  .arw:hover { background: #ECEAF5; }
+  .arw:hover { background: #221F33; }
 
   .stagecard {
     grid-column: 5 / span 8;
@@ -147,7 +147,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     display: flex;
   }
   .more { position: absolute; right: 18px; top: 18px; z-index: 1; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ink); border-radius: 999px; }
-  .more:hover { background: #ECEAF5; }
+  .more:hover { background: #221F33; }
   .panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
   .panel[hidden] { display: none; }
   .memo-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding-top: 24px; animation: lf-fade .45s var(--ease-out) both; }
@@ -157,24 +157,24 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     width: 100%;
     max-width: 520px;
     border-radius: 16px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    box-shadow: 0 10px 30px rgba(43, 39, 80, .06);
+    background: #1A1826;
+    border: 1px solid #2A2740;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
     padding: 22px 22px 18px;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .memo__lines { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: #2F2C40; }
-  /* Phasenfarbe abgedunkelt, damit der kleine Text AA-Kontrast hat */
-  .tag { font-weight: 500; color: color-mix(in srgb, var(--c) 60%, #1A1830); }
+  .memo__lines { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: #E4E2EE; }
+  /* Phasenfarbe aufgehellt, damit der kleine Text auf Dunkel AA-Kontrast hat */
+  .tag { font-weight: 500; color: color-mix(in srgb, var(--c) 65%, #FFFFFF); }
   .player { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
-  .play { flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .play { flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--cta); display: flex; align-items: center; justify-content: center; }
   .pbars { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; height: 28px; overflow: hidden; }
-  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #D9D6E6; animation: lf-bob 1.2s ease-in-out var(--a) infinite; }
+  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #3A3652; animation: lf-bob 1.2s ease-in-out var(--a) infinite; }
   .pbar.on { background: var(--c); }
   @keyframes lf-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
-  .ptime { flex: none; font-size: 12px; font-weight: 500; color: #6B6880; font-variant-numeric: tabular-nums; }
+  .ptime { flex: none; font-size: 12px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
   .caption__t { font-size: 15px; font-weight: 600; color: var(--ink); }
   .caption__p { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--muted-2); }
 

@@ -27,10 +27,10 @@ import { withBase } from '../../lib/url';
             <tr>
               <th scope="row">{r.label}</th>
               <td class="us">
-                <span class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#534D9B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>{r.us}</span>
+                <span class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A593FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>{r.us}</span>
               </td>
               <td class="self">
-                <span class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4B1C6" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>{r.self}</span>
+                <span class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A78" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>{r.self}</span>
               </td>
             </tr>
           ))}
@@ -66,23 +66,23 @@ import { withBase } from '../../lib/url';
   .cmp { width: 100%; border-collapse: separate; border-spacing: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
   .c1 { width: 22%; } .c2 { width: 41%; } .c3 { width: 37%; }
   thead th { padding: 22px 24px 16px; text-align: left; font-size: 16px; font-weight: 600; line-height: 1.4; vertical-align: bottom; }
-  thead .h-label { padding: 0 20px 16px 0; font-size: 13px; font-weight: 500; color: #67647D; }
-  thead .h-us { color: var(--ink); background: var(--tint-2); border-radius: 16px 16px 0 0; }
-  thead .h-self { padding-left: 24px; padding-right: 0; font-weight: 500; color: #67647D; }
-  tbody th { padding: 18px 20px 18px 0; border-top: 1px solid var(--line); text-align: left; font-size: 14px; font-weight: 500; line-height: 1.5; color: #6B6880; vertical-align: top; }
+  thead .h-label { padding: 0 20px 16px 0; font-size: 13px; font-weight: 500; color: var(--soft); }
+  thead .h-us { color: var(--ink); background: var(--tint); border-radius: 16px 16px 0 0; }
+  thead .h-self { padding-left: 24px; padding-right: 0; font-weight: 500; color: var(--soft); }
+  tbody th { padding: 18px 20px 18px 0; border-top: 1px solid var(--line); text-align: left; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--soft); vertical-align: top; }
   td { vertical-align: top; }
-  .us { padding: 18px 24px; border-top: 1px solid #E2DFF2; background: var(--tint-2); }
+  .us { padding: 18px 24px; border-top: 1px solid #2A2740; background: var(--tint); }
   .self { padding: 18px 0 18px 24px; border-top: 1px solid var(--line); }
   .cell { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; }
   .cell svg { flex: none; margin-top: 3px; }
   .us .cell { color: var(--ink); }
-  .self .cell { color: #6F6C82; }
+  .self .cell { color: var(--soft); }
   .us--last { padding: 14px 24px 22px; border-radius: 0 0 16px 16px; }
   .self-last { border-top: 1px solid var(--line); }
 
   .gar { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--ink); }
-  .gar__arr { display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #D6D3EA; transition: transform .3s var(--ease-out), background-color .3s ease, color .3s ease; }
-  .gar:hover .gar__arr { transform: translateX(4px); background: var(--accent); color: #FFFFFF; }
+  .gar__arr { display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #3A3652; transition: transform .3s var(--ease-out), background-color .3s ease, color .3s ease; }
+  .gar:hover .gar__arr { transform: translateX(4px); background: var(--cta); color: #FFFFFF; }
 
   .pbot { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 420px; }
   .pbot__p { font-size: 15px; line-height: 1.65; color: var(--muted); }

@@ -1,8 +1,4 @@
 /* ---------- Fonts (lokal, Latin-Subset, nur benötigte Schnitte) ---------- */
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/poppins-400.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/poppins-500.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/poppins-600.woff2') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/poppins-700.woff2') format('woff2'); }
 /* Fallback mit angepassten Metriken: kein Layout-Sprung, wenn Poppins nachlädt */
 @font-face {
   font-family: 'Poppins Fallback';
@@ -13,18 +9,26 @@
   line-gap-override: 9.01%;
 }
 
+/* Die Poppins-Schnitte stehen in Base.astro (Pfade mit Basis-URL, funktionieren auch auf Unterseiten) */
+
 /* ---------- Tokens ---------- */
 :root {
-  --accent: #534D9B;
-  --ink: #2B2750;
-  --text: #111111;
-  --muted: #4A4766;
-  --muted-2: #5A5770;
-  --soft: #6F6C85;
-  --tint: #EEEDF6;
-  --tint-2: #F6F5FB;
-  --line: #ECEAF2;
-  --footer: #17152A;
+  /* Dunkles Theme: schwarze Flächen, helle Schrift */
+  --accent: #A593FF;      /* Akzent als Text/Icon auf Schwarz */
+  --brand: #534D9B;       /* Markenfarbe (Flächen, Grafiken) */
+  --cta: #5B2BF0;         /* kräftiges Violett für Buttons */
+  --cta-deep: #2A1494;    /* Hover-Füllung der Buttons */
+  --bg: #000000;
+  --ink: #FFFFFF;         /* Überschriften */
+  --text: #F1F0F6;
+  --muted: #B3AFC8;
+  --muted-2: #A4A0BB;
+  --soft: #908CAA;
+  --tint: #15131F;        /* Karten */
+  --tint-2: #0D0C15;
+  --line: #262338;
+  --on-light: #16141F;    /* Schrift auf weißen Flächen */
+  --footer: #110F1E;
 
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-reveal: cubic-bezier(.2, .7, .2, 1);
@@ -40,9 +44,13 @@
   --inset: var(--edge);
   --radius: 24px;
   --header-h: 88px;
+  --h2-size: clamp(34px, 2.6vw + 12px, 52px); /* einheitliche H2-Größe */
 
-  color-scheme: light;
+  color-scheme: dark;
 }
+
+/* Handy: etwas mehr Luft links und rechts */
+@media (max-width: 899.98px) { :root { --pad-x: 20px; } }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -53,7 +61,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
-  background: #FFFFFF;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -64,7 +72,7 @@ img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--accent); color: #FFFFFF; }
+::selection { background: var(--cta); color: #FFFFFF; }
 
 .nobr { white-space: nowrap; }
 .visually-hidden {
@@ -73,7 +81,7 @@ button { font: inherit; color: inherit; }
 }
 .skip-link {
   position: fixed; left: 16px; top: 16px; z-index: 100; padding: 10px 16px; border-radius: 8px;
-  background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 500;
+  background: var(--cta); color: #FFFFFF; font-size: 14px; font-weight: 500;
   transform: translateY(-200%); transition: transform .2s var(--ease-out);
 }
 .skip-link:focus-visible { transform: none; }
@@ -137,13 +145,19 @@ button { font: inherit; color: inherit; }
 }
 .btn:focus-visible .mb { transform: scaleY(1); }
 
-.btn--solid { background: var(--accent); color: #FFFFFF; }
-.btn--solid .mb { background: var(--ink); }
+.btn--solid { background: var(--cta); color: #FFFFFF; }
+.btn--solid .mb { background: var(--cta-deep); }
 
-.btn--outline { border: 1.5px solid var(--accent); color: var(--accent); }
-.btn--outline .mb { background: var(--accent); }
+.btn--outline { border: 1.5px solid var(--cta); color: #FFFFFF; }
+.btn--outline .mb { background: var(--cta); }
 @media (hover: hover) { .btn--outline:hover .lbl { color: #FFFFFF; } }
 .btn--outline:focus-visible .lbl { color: #FFFFFF; }
+
+.btn--white { background: #FFFFFF; color: var(--on-light); }
+.btn--white .mb { background: var(--cta); }
+@media (hover: hover) { .btn--white:hover .lbl { color: #FFFFFF; } }
+.btn--white:focus-visible .lbl { color: #FFFFFF; }
+.btn--white:focus-visible { outline-color: #FFFFFF; }
 
 .btn--light { border: 1px solid rgba(255, 255, 255, .8); color: #FFFFFF; }
 .btn--light .mb { background: #FFFFFF; }
