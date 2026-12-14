@@ -3,45 +3,54 @@
     "title": "Dienstleistungen: Outbound Calling, Call Center & Telesekretariat | Akquise & Co",
     "description": "Outbound Calling, Terminierung, Call Center, Marktforschung, Telesekretariat und mehr – Premium Service ab 19,99 € pro Stunde zzgl. MwSt., Angebot innerhalb 24 Stunden."
   },
-  "hero": {
-    "title": "Dienstleistungen – SalesSupport as a Service",
-    "lead": "Premium Service ab 19,99 € pro Stunde zzgl. MwSt. Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden.",
-    "primary": "Angebot anfordern",
-    "secondary": "Alle Leistungen ansehen"
-  },
-  "intro": {
-    "label": "Dienstleistungen",
-    "title": "Wir sind eine Kommunikations-Agentur und keine Leadagentur.",
-    "text": [
-      "Sie buchen ein Stundenpaket bei uns. Wir haben verschiedene Stundenpakete im Angebot."
-    ],
-    "note": "Rüstaufwand abhängig von der Projektgröße.",
-    "items": [
-      "Outbound Calling",
-      "Kontaktieren und terminieren",
-      "Call Center",
-      "Markt- und Meinungsforschung",
-      "Adressenrecherchen und Datenerfassung z. B. in Ihrem System",
-      "Unterstützung bei Bestandskundenbetreuung und Neukundengewinnung; incl. Pflege in Ihrem CRM",
-      "E-Mail Kundensupport",
-      "Chat-Moderation",
-      "Kundenbetreuung",
-      "Klassisches Telesekretariat",
-      "Beschwerdemanagement",
-      "Büroadministration",
-      "Computer Assisted Telephone Interviews",
-      "Bearbeitung der Kundendatenbank",
-      "Kalenderführung",
-      "Einladung zu von Ihnen organisierten Events, Messeauftritten",
-      "Telefonisches Nachfassen und Begleitung von Newsletter-Aktionen und Webinaren",
-      "Telefonakquise an Geschäftskunden",
-      "Leadgenerierung, Leadqualifizierung und Weiterverfolgung",
-      "Aufbau und Ausbau von Kundenbeziehungen",
-      "Produktvorstellung",
-      "Bedarfsanalyse",
-      "Datenabgleich",
-      "Auftragsabwicklung"
-    ],
-    "more": "Uvm."
-  }
+  "sections": [
+    {
+      "_block": "seitenkopf",
+      "title": "Dienstleistungen – SalesSupport as a Service",
+      "lead": "Premium Service ab 19,99 € pro Stunde zzgl. MwSt. Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden.",
+      "primary": "Angebot anfordern",
+      "primaryHref": "/kontakt/",
+      "secondary": "Alle Leistungen ansehen",
+      "secondaryHref": "#leistungen",
+      "image": "",
+      "mediaLabel": "Video"
+    },
+    {
+      "_block": "kartenreihe",
+      "anchor": "leistungen",
+      "label": "Dienstleistungen",
+      "title": "Wir sind eine Kommunikations-Agentur und keine Leadagentur.",
+      "text": [
+        "Sie buchen ein Stundenpaket bei uns. Wir haben verschiedene Stundenpakete im Angebot."
+      ],
+      "note": "Rüstaufwand abhängig von der Projektgröße.",
+      "items": [
+        "Outbound Calling",
+        "Kontaktieren und terminieren",
+        "Call Center",
+        "Markt- und Meinungsforschung",
+        "Adressenrecherchen und Datenerfassung z. B. in Ihrem System",
+        "Unterstützung bei Bestandskundenbetreuung und Neukundengewinnung; incl. Pflege in Ihrem CRM",
+        "E-Mail Kundensupport",
+        "Chat-Moderation",
+        "Kundenbetreuung",
+        "Klassisches Telesekretariat",
+        "Beschwerdemanagement",
+        "Büroadministration",
+        "Computer Assisted Telephone Interviews",
+        "Bearbeitung der Kundendatenbank",
+        "Kalenderführung",
+        "Einladung zu von Ihnen organisierten Events, Messeauftritten",
+        "Telefonisches Nachfassen und Begleitung von Newsletter-Aktionen und Webinaren",
+        "Telefonakquise an Geschäftskunden",
+        "Leadgenerierung, Leadqualifizierung und Weiterverfolgung",
+        "Aufbau und Ausbau von Kundenbeziehungen",
+        "Produktvorstellung",
+        "Bedarfsanalyse",
+        "Datenabgleich",
+        "Auftragsabwicklung"
+      ],
+      "more": "Uvm."
+    }
+  ]
 }

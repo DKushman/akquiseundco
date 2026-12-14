@@ -3,29 +3,52 @@
     "title": "Über uns, Team & Referenzen | Akquise & Co",
     "description": "Seit 2016 Kommunikations-Agentur aus Berlin, multilokal im DACH-Raum: Bestandskundenservice, Vertrieb, Marketing, Projektmanagement, Ticketing und Out-/Inbound-Kampagnen."
   },
-  "hero": {
-    "title": "Unser Team",
-    "lead": "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig.",
-    "primary": "Angebot anfordern",
-    "secondary": "Team kennenlernen"
-  },
-  "intro": {
-    "label": "Über uns",
-    "title": "Wir verleihen Ihren Projekten unsere Stimme",
-    "text": [
-      "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig. Unsere Zentrale ist in Berlin und im gesamten DACH-Bereich sind wir multilokal aufgestellt.",
-      "Ob Bestandskundenservice, Vertriebs- und Marketingoffensiven, Projektmanagement, Ticketing oder Out-Inbound-Kampagnen, wir bieten eine komplette Lösung und stellen uns jeder Aufgabe.",
-      "Wir verstehen uns dabei in erster Linie als Lösungspartner, der seine Klienten dabei unterstützt, entscheidende Marktvorteile zu sichern."
-    ],
-    "note": "All das sind wesentliche Faktoren für unseren Erfolg – und den unserer Kunden.",
-    "items": [
-      "Qualität",
-      "Ergebnisorientiert arbeiten",
-      "Flexibel und innovativ",
-      "Verantwortung übernehmen",
-      "Als Team arbeiten",
-      "Bis in die Haarspitzen motiviert"
-    ]
-  },
-  "teamTitle": "Hier ein kleiner Auszug aus unserem Team"
+  "sections": [
+    {
+      "_block": "seitenkopf",
+      "title": "Unser Team",
+      "lead": "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig.",
+      "primary": "Angebot anfordern",
+      "primaryHref": "/kontakt/",
+      "secondary": "Team kennenlernen",
+      "secondaryHref": "#team",
+      "image": "",
+      "mediaLabel": "Bild"
+    },
+    {
+      "_block": "kartenreihe",
+      "anchor": "ueber-uns",
+      "label": "Über uns",
+      "title": "Wir verleihen Ihren Projekten unsere Stimme",
+      "text": [
+        "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig. Unsere Zentrale ist in Berlin und im gesamten DACH-Bereich sind wir multilokal aufgestellt.",
+        "Ob Bestandskundenservice, Vertriebs- und Marketingoffensiven, Projektmanagement, Ticketing oder Out-Inbound-Kampagnen, wir bieten eine komplette Lösung und stellen uns jeder Aufgabe.",
+        "Wir verstehen uns dabei in erster Linie als Lösungspartner, der seine Klienten dabei unterstützt, entscheidende Marktvorteile zu sichern."
+      ],
+      "note": "All das sind wesentliche Faktoren für unseren Erfolg – und den unserer Kunden.",
+      "items": [
+        "Qualität",
+        "Ergebnisorientiert arbeiten",
+        "Flexibel und innovativ",
+        "Verantwortung übernehmen",
+        "Als Team arbeiten",
+        "Bis in die Haarspitzen motiviert"
+      ]
+    },
+    {
+      "_block": "team",
+      "title": "Hier ein kleiner Auszug aus unserem Team"
+    },
+    {
+      "_block": "referenzen",
+      "eyebrow": "Referenzen",
+      "title": "Unsere Referenzen: Das sagen unsere Kunden",
+      "text": "Überzeugen Sie sich von unseren Referenzen – Stimmen von Unternehmen, für die wir telefonieren."
+    },
+    {
+      "_block": "kontakt",
+      "title": "Planen Sie jetzt und bringen Sie Ihr Geschäft in Schwung.",
+      "text": "Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot."
+    }
+  ]
 }

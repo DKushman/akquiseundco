@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Jessica Grapatin",
+    "role": "Kundin",
+    "ini": "JG",
+    "quote": "Sehr angenehme und unkomplizierte Zusammenarbeit. Professionelle Abwicklung, engagiert, zuverlässig und serviceorientiert."
+  },
+  {
+    "name": "United Screens",
+    "role": "Unternehmen",
+    "ini": "US",
+    "quote": "Kompetenter Partner für Kommunikation. Zuverlässig, fair und am Puls der Technologie!"
+  },
+  {
+    "name": "Rico Seidel",
+    "role": "Luftschiff GmbH",
+    "ini": "RS",
+    "quote": "Sympathisches, fleißiges Team mit kundenorientierter Führung."
+  },
+  {
+    "name": "Andrea Teister",
+    "role": "Kundin",
+    "ini": "AT",
+    "quote": "Sehr gutes Preis-Leistungsverhältnis, professionelle Zusammenarbeit"
+  },
+  {
+    "name": "Sascha Bock",
+    "role": "Kunde",
+    "ini": "SB",
+    "quote": "Toller professioneller Geschäftspartner. Sehr zu empfehlen."
+  },
+  {
+    "name": "Thomas Wehder",
+    "role": "Kunde",
+    "ini": "TW",
+    "quote": "Das Unternehmen liefert was man braucht, sehr flexibel und schnell!"
+  },
+  {
+    "name": "Idee & Concept Werbeagentur",
+    "role": "Unternehmen",
+    "ini": "IC",
+    "quote": "Tolles Team und kompetenter Partner für innovative Lösungen"
+  }
+]
