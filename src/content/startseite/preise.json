@@ -40,6 +40,9 @@
       "label": "Abrechnung",
       "us": "Transparent, pro Stunde",
       "self": "Lohnabrechnung und Verwaltung"
+    },
+    {
+      "label": "Test mit CMS"
     }
   ],
   "link": "15 Garantien ansehen",
