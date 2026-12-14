@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/page/PageHero.astro';
+import PageIntro from '../components/page/PageIntro.astro';
+import Team from '../components/page/Team.astro';
+import Referenzen from '../components/sections/Referenzen.astro';
+import Cta from '../components/sections/Cta.astro';
+import { site, team } from '../data/site';
+
+const title = 'Über uns, Team & Referenzen | Akquise & Co';
+const description = 'Seit 2016 Kommunikations-Agentur aus Berlin, multilokal im DACH-Raum: Bestandskundenservice, Vertrieb, Marketing, Projektmanagement, Ticketing und Out-/Inbound-Kampagnen.';
+
+// Inhalte der bisherigen Seite „Über uns / Team / Referenzen“
+const values = [
+  'Qualität',
+  'Ergebnisorientiert arbeiten',
+  'Flexibel und innovativ',
+  'Verantwortung übernehmen',
+  'Als Team arbeiten',
+  'Bis in die Haarspitzen motiviert',
+];
+
+const url = (p: string) => new URL(p, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: url('/') },
+      { '@type': 'ListItem', position: 2, name: 'Über uns', item: url('/ueber-uns/') },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Über uns / Team / Referenzen',
+    url: url('/ueber-uns/'),
+    about: {
+      '@type': 'Organization',
+      name: site.name,
+      url: url('/'),
+      foundingDate: '2016',
+      employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role })),
+    },
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHero
+    title="Unser Team"
+    lead="Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig."
+    primary={{ href: '/kontakt/', label: 'Angebot anfordern' }}
+    secondary={{ href: '#team', label: 'Team kennenlernen' }}
+    media="Bild"
+  />
+  <PageIntro
+    id="ueber-uns"
+    eyebrow="Über uns"
+    title="Wir verleihen Ihren Projekten unsere Stimme"
+    text={[
+      'Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig. Unsere Zentrale ist in Berlin und im gesamten DACH-Bereich sind wir multilokal aufgestellt.',
+      'Ob Bestandskundenservice, Vertriebs- und Marketingoffensiven, Projektmanagement, Ticketing oder Out-Inbound-Kampagnen, wir bieten eine komplette Lösung und stellen uns jeder Aufgabe.',
+      'Wir verstehen uns dabei in erster Linie als Lösungspartner, der seine Klienten dabei unterstützt, entscheidende Marktvorteile zu sichern.',
+    ]}
+    note="All das sind wesentliche Faktoren für unseren Erfolg – und den unserer Kunden."
+    items={values}
+  />
+  <Team />
+  <Referenzen />
+  <Cta />
+</Base>

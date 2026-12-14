@@ -27,10 +27,10 @@ const stats = [
         <div class="stat">
           <dt class="stat__label rv" data-rv-block style={`--d:${i * 120 + 180}ms`}><span class="rvi">{s.label}</span></dt>
           <dd class="stat__value rv" data-rv-block style={`--d:${i * 120}ms`}><span class="rvi stat__in">
-            {s.icon === 'euro' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#1E1A3A"/><circle cx="24" cy="24" r="16" stroke="#A593FF" stroke-width="2"/><path d="M29 17.5a8 8 0 1 0 0 13" stroke="#A593FF" stroke-width="2" stroke-linecap="round"/><path d="M15 22h10M15 26.5h10" stroke="#A593FF" stroke-width="2" stroke-linecap="round"/><path d="M40 10l2-2M42 15h2M36 6l1-2" stroke="#A593FF" stroke-width="1.6" stroke-linecap="round"/></svg>}
-            {s.icon === 'clock' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="25" r="16" fill="#1E1A3A"/><circle cx="24" cy="25" r="16" stroke="#A593FF" stroke-width="2"/><path d="M24 16v9l6 4" stroke="#A593FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5h8M24 5v4" stroke="#A593FF" stroke-width="2" stroke-linecap="round"/><path d="M39 11l2-2" stroke="#A593FF" stroke-width="2" stroke-linecap="round"/></svg>}
-            {s.icon === 'shield' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path d="M24 6l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V11z" fill="#1E1A3A" stroke="#A593FF" stroke-width="2" stroke-linejoin="round"/><path d="M18 24l4.5 4.5L31 20" stroke="#A593FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
-            {s.icon === 'globe' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#1E1A3A"/><circle cx="24" cy="24" r="16" stroke="#A593FF" stroke-width="2"/><ellipse cx="24" cy="24" rx="7" ry="16" stroke="#A593FF" stroke-width="1.8"/><path d="M8.5 19h31M8.5 29h31" stroke="#A593FF" stroke-width="1.8"/><path d="M5 30c6 6 32 6 38-6" stroke="#A593FF" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/></svg>}
+            {s.icon === 'euro' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#2A140B"/><circle cx="24" cy="24" r="16" stroke="#EA551B" stroke-width="2"/><path d="M29 17.5a8 8 0 1 0 0 13" stroke="#EA551B" stroke-width="2" stroke-linecap="round"/><path d="M15 22h10M15 26.5h10" stroke="#EA551B" stroke-width="2" stroke-linecap="round"/><path d="M40 10l2-2M42 15h2M36 6l1-2" stroke="#EA551B" stroke-width="1.6" stroke-linecap="round"/></svg>}
+            {s.icon === 'clock' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="25" r="16" fill="#2A140B"/><circle cx="24" cy="25" r="16" stroke="#EA551B" stroke-width="2"/><path d="M24 16v9l6 4" stroke="#EA551B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5h8M24 5v4" stroke="#EA551B" stroke-width="2" stroke-linecap="round"/><path d="M39 11l2-2" stroke="#EA551B" stroke-width="2" stroke-linecap="round"/></svg>}
+            {s.icon === 'shield' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path d="M24 6l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V11z" fill="#2A140B" stroke="#EA551B" stroke-width="2" stroke-linejoin="round"/><path d="M18 24l4.5 4.5L31 20" stroke="#EA551B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+            {s.icon === 'globe' && <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#2A140B"/><circle cx="24" cy="24" r="16" stroke="#EA551B" stroke-width="2"/><ellipse cx="24" cy="24" rx="7" ry="16" stroke="#EA551B" stroke-width="1.8"/><path d="M8.5 19h31M8.5 29h31" stroke="#EA551B" stroke-width="1.8"/><path d="M5 30c6 6 32 6 38-6" stroke="#EA551B" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/></svg>}
             <span>{s.value}</span>
           </span></dd>
         </div>
@@ -60,12 +60,12 @@ const stats = [
     height: 40px;
     margin-right: 72px;
     border-radius: 6px;
-    background: #15131F;
+    background: #1A1918;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: #8E8AA7;
+    color: #9E9793;
   }
 
   .stats { padding: 80px var(--edge) 104px; }

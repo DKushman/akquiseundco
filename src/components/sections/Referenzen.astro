@@ -41,7 +41,7 @@ const base = [12, 18, 10, 16, 14, 20, 11];
 </section>
 
 <style>
-  .ref { padding: 0 var(--gutter); background: linear-gradient(180deg, #000000 0%, #120F24 50%, #000000 100%); }
+  .ref { padding: 0 var(--gutter); background: linear-gradient(180deg, #000000 0%, #1B1918 50%, #000000 100%); }
   .inner { padding: 136px 0; display: flex; flex-direction: column; align-items: center; gap: 56px; }
   .head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
   .ref__t { max-width: 820px; font-size: var(--h2-size); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
@@ -66,7 +66,7 @@ const base = [12, 18, 10, 16, 14, 20, 11];
     flex: 0 0 calc((100% - 20px * (var(--per) - 1)) / var(--per));
     min-height: 320px;
     border-radius: 16px;
-    background: #1A1826;
+    background: #211E1D;
     padding: 32px 30px 28px;
     display: flex;
     scroll-snap-align: start;
@@ -99,7 +99,7 @@ const base = [12, 18, 10, 16, 14, 20, 11];
     padding: 0;
     transition: background-color .25s ease, color .25s ease;
   }
-  .arw:hover { background: var(--cta); border-color: var(--cta); color: #FFFFFF; }
+  .arw:hover { background: var(--cta); border-color: var(--cta); color: var(--on-cta); }
   .dots { display: flex; align-items: center; gap: 0; height: 44px; }
   .dotbtn { width: 24px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   /* Memo-Balken: Höhe über scaleY statt height (Compositor) */
@@ -108,7 +108,7 @@ const base = [12, 18, 10, 16, 14, 20, 11];
     width: 5px;
     height: 32px;
     border-radius: 3px;
-    background: #3A3652;
+    background: #474341;
     transform: scaleY(var(--b));
     transition: transform .35s var(--ease-bounce), background-color .25s ease;
   }

@@ -106,11 +106,11 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    border: 1px solid #2E2B44;
-    background: #15131F;
+    border: 1px solid #3A3735;
+    background: #1A1918;
     transition: background-color .25s ease, border-color .25s ease;
   }
-  .ph__icon span { width: 2px; border-radius: 1px; background: #6F6B8A; transition: background-color .25s ease; }
+  .ph__icon span { width: 2px; border-radius: 1px; background: #817874; transition: background-color .25s ease; }
   .ph__icon span:nth-child(1) { height: 6px; }
   .ph__icon span:nth-child(2) { height: 12px; }
   .ph__icon span:nth-child(3) { height: 8px; }
@@ -123,9 +123,9 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
   .arw {
     width: 44px;
     height: 44px;
-    border: 1px solid #2E2B44;
+    border: 1px solid #3A3735;
     border-radius: 999px;
-    background: #15131F;
+    background: #1A1918;
     color: var(--ink);
     display: flex;
     align-items: center;
@@ -134,7 +134,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     padding: 0;
     transition: background-color .2s ease;
   }
-  .arw:hover { background: #221F33; }
+  .arw:hover { background: #2B2827; }
 
   .stagecard {
     grid-column: 5 / span 8;
@@ -147,7 +147,7 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     display: flex;
   }
   .more { position: absolute; right: 18px; top: 18px; z-index: 1; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ink); border-radius: 999px; }
-  .more:hover { background: #221F33; }
+  .more:hover { background: #2B2827; }
   .panel { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
   .panel[hidden] { display: none; }
   .memo-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding-top: 24px; animation: lf-fade .45s var(--ease-out) both; }
@@ -157,21 +157,21 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     width: 100%;
     max-width: 520px;
     border-radius: 16px;
-    background: #1A1826;
-    border: 1px solid #2A2740;
+    background: #211E1D;
+    border: 1px solid #363331;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
     padding: 22px 22px 18px;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .memo__lines { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: #E4E2EE; }
+  .memo__lines { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: #E9E8E7; }
   /* Phasenfarbe aufgehellt, damit der kleine Text auf Dunkel AA-Kontrast hat */
   .tag { font-weight: 500; color: color-mix(in srgb, var(--c) 65%, #FFFFFF); }
   .player { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
   .play { flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--cta); display: flex; align-items: center; justify-content: center; }
   .pbars { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; height: 28px; overflow: hidden; }
-  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #3A3652; animation: lf-bob 1.2s ease-in-out var(--a) infinite; }
+  .pbar { display: block; flex: none; width: 4px; height: var(--h); border-radius: 2px; background: #474341; animation: lf-bob 1.2s ease-in-out var(--a) infinite; }
   .pbar.on { background: var(--c); }
   @keyframes lf-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
   .ptime { flex: none; font-size: 12px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -184,8 +184,39 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
     .cols { grid-template-columns: minmax(0, 1fr); }
     .cols > * { grid-column: auto; }
     .call-sec__t, .call-sec__p, .side, .stagecard { grid-column: auto; }
-    .stagecard { min-height: 0; padding: 20px 16px; }
-    .memo-wrap { padding-top: 40px; }
+    /* Handy: keine Phasenliste – die Phasen-Karten werden seitlich gewischt (scroll-snap) */
+    .side, .more { display: none; }
+    .stagecard {
+      min-height: 0;
+      margin: 0 calc(-1 * var(--edge));
+      padding: 0 var(--edge) 4px;
+      gap: 12px;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--edge);
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .stagecard::-webkit-scrollbar { display: none; }
+    .panel, .panel[hidden] {
+      display: flex;
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+      padding: 18px 16px 20px;
+      border-radius: 20px;
+      background: var(--tint-2);
+      border: 1px solid var(--line);
+      gap: 20px;
+    }
+    .memo-wrap { padding-top: 0; animation: none; }
+    .caption { order: -1; animation: none; }
+    .memo { padding: 16px 16px 14px; }
+    .memo__lines { font-size: 13px; }
+    /* alle Karten sichtbar: Balken stehen still (spart Arbeit beim Wischen) */
+    .pbar { animation: none; }
   }
   @media (prefers-reduced-motion: reduce) { .pbar, .memo-wrap, .caption { animation: none; } }
 </style>
@@ -204,11 +235,31 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
       btns.forEach((b, k) => b.setAttribute('aria-expanded', String(k === cur)));
       panels.forEach((p, k) => { p.hidden = k !== cur; });
       const target = panels[cur].querySelector('[data-pbars]');
-      if (target && bars.length) {
+      if (target && bars.length && !target.children.length) {
         bars.forEach((b, k) => b.style.setProperty('--h', `${height(k, cur)}px`));
         target.append(...bars);
       }
     };
+    // Handy: alle Phasen werden gewischt – jede Karte bekommt eigene (stehende) Balken
+    const mq = matchMedia('(max-width: 899.98px)');
+    const fillAll = () => {
+      if (!mq.matches || !bars.length) return;
+      panels.forEach((p, i) => {
+        const t = p.querySelector('[data-pbars]');
+        if (!t || t.children.length) return;
+        const frag = document.createDocumentFragment();
+        for (let k = 0; k < bars.length; k++) {
+          const b = bars[0].cloneNode() as HTMLElement; // Klon behält das Astro-Scope-Attribut
+          b.classList.toggle('on', k < 18);
+          b.style.setProperty('--h', `${height(k, i)}px`);
+          frag.append(b);
+        }
+        t.append(frag);
+      });
+    };
+    fillAll();
+    mq.addEventListener('change', fillAll);
+
     root.addEventListener('click', (e) => {
       const t = (e.target as Element).closest<HTMLElement>('.ph, .arw');
       if (!t) return;

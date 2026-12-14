@@ -30,12 +30,12 @@ export const megaNav = [
 /** Gesprächsphasen – Reihenfolge und Farben aus dem Kaltakquise-Leitfaden */
 export const phases = [
   { title: 'Vorzimmer', color: '#8E95B5', sub: '„Worum geht es denn?“', desc: 'Freundlich, klar, kurz: Wir nennen Namen und Anliegen und werden durchgestellt, statt abgewimmelt zu werden.', lines: [{ tag: 'freundlich', text: '„Guten Tag, [Name] von [Firma]. Ich würde gern kurz mit Herrn Brandt sprechen.“' }, { tag: 'Vorzimmer', text: '„Worum geht es denn?“' }] },
-  { title: 'Begrüßung', color: '#9A8BDB', sub: 'Name, Firma, ein freundlicher Satz', desc: 'Name, Firma, ein freundlicher Satz – die ersten Sekunden entscheiden, ob jemand zuhört.', lines: [{ tag: 'ruhig', text: '„Herr Brandt, schön, dass ich Sie erreiche. [Name] von [Firma].“' }] },
+  { title: 'Begrüßung', color: '#B9A89A', sub: 'Name, Firma, ein freundlicher Satz', desc: 'Name, Firma, ein freundlicher Satz – die ersten Sekunden entscheiden, ob jemand zuhört.', lines: [{ tag: 'ruhig', text: '„Herr Brandt, schön, dass ich Sie erreiche. [Name] von [Firma].“' }] },
   { title: 'Anlass', color: '#5E9BD6', sub: 'Warum gerade Sie?', desc: 'Warum gerade Sie? Wir sagen in einem Satz, weshalb wir anrufen – mit Bezug zum Unternehmen.', lines: [{ tag: 'konkret', text: '„Wir unterstützen Unternehmen aus Ihrer Region beim Vertrieb – deshalb rufe ich an.“' }] },
   { title: 'Bedarfsanalyse', color: '#E2A23A', sub: 'Offene Fragen stellen, zuhören', desc: 'Offene Fragen stellen, zuhören, nachfragen. Erst der Bedarf, dann das Angebot.', lines: [{ tag: 'fragend', text: '„Wie gewinnen Sie aktuell Neukunden?“' }, { tag: 'zuhörend', text: '„Verstehe – und wie viel Zeit kostet Ihr Team das pro Woche?“' }] },
   { title: 'Pitch', color: '#4561D6', sub: 'Nutzen in fünf Sätzen', desc: 'Der Nutzen in wenigen Sätzen – kein Monolog, sondern eine Antwort auf das, was wir gerade gehört haben.', lines: [{ tag: 'klar', text: '„Genau da setzen wir an: Wir übernehmen die Telefonakquise, Sie führen nur noch die Abschlussgespräche.“' }] },
   { title: 'Einwand', color: '#EC6A5C', sub: '„Wir haben schon jemanden.“', desc: 'Einwände sind normal. Wir nehmen sie ernst und lassen das Gespräch nicht kippen.', lines: [{ tag: 'Einwand', text: '„Wir haben schon jemanden.“' }] },
-  { title: 'Argumentation', color: '#534D9B', sub: 'Einwand aufgreifen, Nutzen zeigen', desc: 'Einwand aufgreifen, Nutzen zeigen, Spannung rausnehmen – ruhig und ohne Druck.', lines: [{ tag: 'gelassen', text: '„Perfekt, dann haben Sie ja einen Vergleich. Ein Probeprojekt zeigt Ihnen den Unterschied.“' }] },
+  { title: 'Argumentation', color: '#EA551B', sub: 'Einwand aufgreifen, Nutzen zeigen', desc: 'Einwand aufgreifen, Nutzen zeigen, Spannung rausnehmen – ruhig und ohne Druck.', lines: [{ tag: 'gelassen', text: '„Perfekt, dann haben Sie ja einen Vergleich. Ein Probeprojekt zeigt Ihnen den Unterschied.“' }] },
   { title: 'CTA', color: '#22A68F', sub: 'Termin fixieren', desc: 'Am Ende steht ein konkreter nächster Schritt: ein Termin mit Datum und Uhrzeit.', lines: [{ tag: 'verbindlich', text: '„Passt Ihnen Donnerstag um 10 Uhr für ein kurzes Erstgespräch?“' }, { tag: 'Kunde', text: '„Ja, das passt.“' }] },
 ];
 
@@ -103,7 +103,7 @@ export const faqs = [
 
 /** Vorgeschlagene Ratgeber-Artikel (noch nicht geschrieben) */
 export const guides = [
-  { cat: 'Leitfaden', color: '#534D9B', title: 'Kaltakquise-Leitfaden: So klingt ein gutes Akquise-Gespräch.', teaser: 'Die 8 Phasen eines Telefonats – vom Vorzimmer bis zum vereinbarten Termin.', slug: 'kaltakquise-leitfaden', img: 'Bild: Telefonat am Schreibtisch' },
+  { cat: 'Leitfaden', color: '#EA551B', title: 'Kaltakquise-Leitfaden: So klingt ein gutes Akquise-Gespräch.', teaser: 'Die 8 Phasen eines Telefonats – vom Vorzimmer bis zum vereinbarten Termin.', slug: 'kaltakquise-leitfaden', img: 'Bild: Telefonat am Schreibtisch' },
   { cat: 'Gesprächstechnik', color: '#EC6A5C', title: 'Einwandbehandlung am Telefon.', teaser: 'Die häufigsten Einwände – und wie das Gespräch trotzdem weitergeht.', slug: 'einwandbehandlung', img: 'Bild: Gesprächssituation' },
   { cat: 'Praxis', color: '#8E95B5', title: 'Am Vorzimmer vorbei.', teaser: 'So erreichen Sie Entscheider – freundlich, klar und kurz.', slug: 'vorzimmer', img: 'Bild: Empfang' },
   { cat: 'Recht', color: '#5E9BD6', title: 'Ist B2B-Kaltakquise erlaubt?', teaser: 'UWG und DSGVO kurz erklärt – was im B2B-Bereich gilt.', slug: 'kaltakquise-erlaubt', img: 'Bild: Paragraf' },
@@ -149,4 +149,14 @@ export const footerNav = [
 export const legalNav = [
   { label: 'Impressum', href: '/impressum/' },
   { label: 'Datenschutz', href: '/datenschutz/' },
+];
+
+/** Team von der bisherigen Seite „Über uns“ (Texte übernommen, Tippfehler korrigiert).
+ *  photo: Dateiname in src/assets/team/ (Ausschnitt der Fotos von der bisherigen Seite). */
+export const team = [
+  { name: 'Matthias Ruffert', role: 'Alleingesellschafter und Geschäftsführer', photo: 'matthias-ruffert.jpg', text: 'Seit über 30 Jahren arbeite ich im Vertrieb und Business Development und diese Erfahrungen bringe ich ein. Auf unser Team bin ich stolz und wir entwickeln uns weiter. Auch ich bin in die Projekte involviert und daher kann ich jederzeit „Frage und Antwort“ geben. Gern bin ich Ihr Ansprechpartner und nehme mir Zeit für Ihre Fragen.' },
+  { name: 'Emin Temalj', role: 'Gesamtprojektleiter und Mitglied der Geschäftsleitung', photo: 'emin-temalj.jpg', text: 'Als Gesamtprojektleiter verantworte ich die Nahtstelle zwischen unseren Kunden und den Mitarbeitern / Teams. Als Teil der Geschäftsleitung liegt die Organisation in meiner Verantwortung, inkl. deren permanenter Weiterentwicklung. Meine Passion ist die ständige Optimierung der Prozesse, inkl. einer sich entwickelnden und intelligent denkenden Organisation.' },
+  { name: 'Johann Schmidt', role: 'Teamleiter', photo: 'johann-schmidt.jpg', text: 'VP Marketing und bei den neusten Marketingstrends up to date. Johann kennt die Kunden genau und weiß daher um die Bedürfnisse.' },
+  { name: 'Fabian Junker', role: 'Call-Center-Agent', photo: 'fabian-junker.jpg', text: 'Mit meiner 3-jährigen Erfahrung bin ich gern ein engagierter Callcenter-Agent, mit einer nachgewiesenen Erfolgsbilanz. Ich besitze eine ausgezeichnete Kommunikationsfähigkeit. Meine Leidenschaft ist es, Kunden erstklassige Unterstützung zu bieten.' },
+  { name: 'Nicole Schäfer', role: 'Call-Center-Agentin', photo: 'nicole.jpg', text: 'Ich startete meine berufliche Entwicklung im Telefonverkauf im B2B-Bereich. Hier im Team hilft jeder jedem und ich bin stolz darauf, Teil davon zu sein!' },
 ];

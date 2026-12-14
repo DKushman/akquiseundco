@@ -23,7 +23,7 @@
     color: var(--accent);
   }
   .pos__t { max-width: 980px; font-size: clamp(46px, 5.4vw + 10px, 88px); font-weight: 500; line-height: 1.04; letter-spacing: -0.045em; }
-  .pos__text { max-width: 760px; display: flex; flex-direction: column; gap: 28px; font-size: clamp(19px, .8vw + 12px, 24px); font-weight: 400; line-height: 1.5; letter-spacing: -0.01em; color: #ABA5DA; }
+  .pos__text { max-width: 760px; display: flex; flex-direction: column; gap: 28px; font-size: clamp(19px, .8vw + 12px, 24px); font-weight: 400; line-height: 1.5; letter-spacing: -0.01em; color: #C9BDB5; }
 
   .hl {
     position: relative;
@@ -35,7 +35,7 @@
     cursor: default;
     transition: background-color .3s ease, color .3s ease;
   }
-  .hl:hover { background: var(--cta); color: #FFFFFF; }
+  .hl:hover { background: var(--cta); color: var(--on-cta); }
   .sym {
     position: absolute;
     left: 50%;
@@ -48,7 +48,7 @@
     justify-content: center;
     border-radius: 12px;
     background: var(--cta);
-    box-shadow: 0 10px 24px rgba(91, 43, 240, .35);
+    box-shadow: 0 10px 24px rgba(234, 85, 27, .35);
     opacity: 0;
     transform: translateY(10px) scale(.7) rotate(-8deg);
     transition: opacity .25s ease, transform .45s var(--ease-bounce);

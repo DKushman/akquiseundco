@@ -1,7 +1,8 @@
 ---
 /**
- * Erster Abschnitt unter dem Fold auf Unterseiten: links Überschrift + Text,
- * rechts eine zweispaltige Liste mit Haken (z. B. Leistungen).
+ * Erster Abschnitt unter dem Fold auf Unterseiten: zentrierte Überschrift mit Text,
+ * dann die Punkte als wischbare Karten-Reihe (Scroll-Snap),
+ * die an der Inhaltskante beginnt und rechts aus dem Bild läuft.
  */
 interface Props {
   id?: string;
@@ -14,41 +15,130 @@ interface Props {
 }
 const { id, eyebrow, title, text = [], note, items, more } = Astro.props;
 const hid = `${id ?? 'intro'}-title`;
+const cards = more ? [...items, more] : items;
 ---
 <section class="pintro cv" id={id} aria-labelledby={hid}>
-  <div class="pintro__l">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <div class="pintro__head">
     <h2 id={hid} class="pintro__t rv"><span class="rvi">{title}</span></h2>
     {text.map((t) => <p class="pintro__p rv"><span class="rvi">{t}</span></p>)}
     {note && <p class="pintro__note">{note}</p>}
   </div>
-  <ul class="pintro__list" role="list">
-    {items.map((it) => (
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>{it}</span></li>
-    ))}
-    {more && <li class="more"><span>{more}</span></li>}
-  </ul>
+
+  <div class="pintro__car" data-car>
+    <ul class="pintro__track" role="list" tabindex="0" aria-label={eyebrow ?? title} data-car-track>
+      {cards.map((it, i) => (
+        <li class="pcard">
+          <span class="pcard__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="pcard__t">{it}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="pintro__ctl">
+      <button class="pintro__arr" type="button" aria-label="Zurück" data-car-prev>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="pintro__arr" type="button" aria-label="Weiter" data-car-next>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <span class="pintro__dots" aria-hidden="true" data-car-dots></span>
+    </div>
+  </div>
 </section>
 
 <style>
-  .pintro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px; padding: 120px var(--edge); align-items: start; }
-  .pintro__l { grid-column: span 5; display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--header-h) + 24px); }
-  .pintro__t { font-size: var(--h2-size); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); }
-  .pintro__p { font-size: 16px; line-height: 1.65; color: var(--muted); }
-  .pintro__note { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 10px 16px; border-radius: 14px; background: var(--tint); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--text); }
+  .pintro { padding: clamp(88px, 10vw, 140px) 0; }
 
-  .pintro__list { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .pintro__list li { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--text); }
-  .pintro__list svg { flex: none; margin-top: 2px; color: var(--accent); }
-  .pintro__list .more { color: var(--soft); padding-left: 28px; }
+  /* ---------- Kopf: zentriert ---------- */
+  .pintro__head { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 1280px; margin: 0 auto; padding: 0 var(--edge); text-align: center; }
+  .pintro__t { width: 100%; font-size: clamp(36px, 4.2vw + 8px, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; }
+  .pintro__p { width: 100%; max-width: 680px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .pintro__note { max-width: 680px; font-size: 14px; line-height: 1.6; color: var(--soft); }
 
-  @media (max-width: 1099.98px) {
-    .pintro__l { grid-column: 1 / -1; position: static; }
-    .pintro__list { grid-column: 1 / -1; }
+  /* ---------- Karten-Reihe ---------- */
+  .pintro__car { margin-top: clamp(56px, 7vw, 104px); }
+  .pintro__track {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0 var(--edge);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
+  .pintro__track::-webkit-scrollbar { display: none; }
+  .pintro__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .pcard {
+    position: relative;
+    flex: 0 0 clamp(280px, 42vw, 640px);
+    aspect-ratio: 1090 / 757;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(20px, 2.2vw, 36px);
+    border-radius: 6px;
+    background: linear-gradient(160deg, #1F1C1B 0%, #171514 55%, #241510 100%);
+    border: 1px solid var(--line);
+    scroll-snap-align: start;
+  }
+  .pcard__n { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .pcard__t { max-width: 92%; font-size: clamp(22px, 1.5vw + 8px, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+
+  .pintro__ctl { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding: 0 var(--edge); }
+  .pintro__arr { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); color: var(--text); cursor: pointer; transition: background-color .2s ease, opacity .2s ease; }
+  .pintro__arr:hover { background: var(--nav-hover, #312E2C); }
+  .pintro__arr:disabled { opacity: .4; cursor: default; }
+  .pintro__arr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pintro__dots { display: flex; gap: 10px; margin-left: 24px; }
+  .pintro__dots :global(i) { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .25s ease, transform .25s ease; }
+  .pintro__dots :global(i.on) { background: var(--accent); transform: scale(1.25); }
+  .pintro__dots.is-bar { position: relative; flex: 0 1 160px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .pintro__dots.is-bar :global(i) { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; background: var(--accent); transform-origin: left; transition: transform .3s var(--ease-out); }
+
   @media (max-width: 899.98px) {
-    .pintro { padding: 72px var(--edge); row-gap: 32px; }
-    .pintro__list { grid-template-columns: 1fr; }
-    .pintro__list li { font-size: 14px; padding: 14px 0; }
+    .pcard { flex-basis: 82vw; aspect-ratio: 1 / 1.05; }
   }
+  @media (prefers-reduced-motion: reduce) { .pintro__track { scroll-behavior: auto; } }
 </style>
+
+<script>
+  // Pfeile blättern um eine Kartenbreite, Punkte zeigen die Seite
+  document.querySelectorAll<HTMLElement>('[data-car]').forEach((car) => {
+    const track = car.querySelector<HTMLElement>('[data-car-track]');
+    const prev = car.querySelector<HTMLButtonElement>('[data-car-prev]');
+    const next = car.querySelector<HTMLButtonElement>('[data-car-next]');
+    const dots = car.querySelector<HTMLElement>('[data-car-dots]');
+    if (!track || !prev || !next || !dots) return;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? track.clientWidth;
+    let pages = 0;
+    const build = () => {
+      const n = Math.max(1, Math.ceil((track.scrollWidth - track.clientWidth) / track.clientWidth) + 1);
+      if (n !== pages) {
+        pages = n;
+        // viele Seiten (z. B. Handy mit 25 Karten): statt Punkten ein schmaler Fortschrittsbalken
+        const bar = n > 10;
+        dots.classList.toggle('is-bar', bar);
+        dots.replaceChildren(...Array.from({ length: bar ? 1 : n }, () => document.createElement('i')));
+      }
+      update();
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const p = max > 0 ? Math.round((track.scrollLeft / max) * (pages - 1)) : 0;
+      if (dots.classList.contains('is-bar')) (dots.firstElementChild as HTMLElement).style.transform = `scaleX(${(p + 1) / pages})`;
+      else Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === p));
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+    };
+    let raf = 0;
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    let w = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; build(); } }, { passive: true });
+    build();
+  });
+</script>

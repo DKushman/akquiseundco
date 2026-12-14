@@ -1,6 +1,9 @@
 ---
 import Btn from '../Btn.astro';
+import { Image, Picture } from 'astro:assets';
 import { heroWave } from '../../data/wave';
+import nicole from '../../assets/team/nicole-avatar.jpg';
+import heroBild from '../../assets/hero-telefon.jpg';
 
 const pills = ['ab 19,99 €/h zzgl. MwSt.', 'Kein Abo', 'Deutschland, Österreich, Schweiz'];
 
@@ -9,11 +12,15 @@ const loops = [0, 1];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__card">
-  <div class="hero__bg" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span class={`lq lq--${n}`}><i></i></span>)}<span class="hero__grain"></span></div>
+  <!-- Hintergrund: echtes Foto (Mitarbeiter am Telefon), abgedunkelt -->
+  <div class="hero__bg">
+    <Picture src={heroBild} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" alt="Mitarbeiter von Akquise & Co beim Telefonat am Schreibtisch" loading="eager" fetchpriority="high" class="hero__photo" />
+    <span class="hero__shade" aria-hidden="true"></span>
+  </div>
   <div class="hero__in">
     <div class="hero__stage fade-up">
       <figure class="wave" data-wave>
-        <figcaption class="visually-hidden">Sprachmemo eines laufenden Akquise-Gesprächs.</figcaption>
+        <figcaption class="visually-hidden">Sprachmemo eines laufenden Akquise-Gesprächs von Nicole Schäfer, Call-Center Agentin.</figcaption>
         <div class="wave__mask" aria-hidden="true">
           <div class="wave__track">
             {loops.map(() => (
@@ -43,17 +50,27 @@ const loops = [0, 1];
           <span class="wave__line"></span>
         </div>
 
-        <p class="call" aria-hidden="true">
-          <span class="call__live"></span>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-          <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span>
-        </p>
+        <div class="call" aria-hidden="true">
+          <span class="call__av">
+            <Image src={nicole} alt="" width={40} height={40} densities={[1, 2]} loading="eager" decoding="async" class="call__img" />
+            <span class="call__live"></span>
+          </span>
+          <span class="call__txt">
+            <span class="call__name">Nicole Schäfer</span>
+            <span class="call__st">Anruf läuft · <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span></span>
+          </span>
+        </div>
+        <!-- Steuerung wie in einer Anruf-Ansicht (dekorativ) -->
+        <div class="ctl" aria-hidden="true">
+          <span class="ctl__b ctl__b--mute"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 2l20 20"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.6"/><path d="M19 10v2a7 7 0 0 1-.6 2.9M5 10v2a7 7 0 0 0 11.6 5.3M12 19v3"/></svg></span>
+          <span class="ctl__b ctl__b--end"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2A1 1 0 0 1 0 12.5c0-.3.1-.5.3-.7C3.3 9 7.4 7.3 12 7.3s8.7 1.7 11.7 4.5c.2.2.3.4.3.7s-.1.5-.3.7l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.3-.2-.6-.5-.6-.9V9.8C15.2 9.3 13.6 9 12 9z"/></svg></span>
+        </div>
 
       </figure>
     </div>
-    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:150ms"><span class="rvi">Telefonakquise &amp; Terminvereinbarung für B2B</span></h1>
+    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:180ms"><span class="rvi">Telefonakquise &amp; Termin&shy;vereinbarung für B2B</span></h1>
 
-    <p class="hero__lead rv" data-rv-now style="--d:500ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
+    <p class="hero__lead rv" data-rv-now style="--d:360ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
     <Btn href="/kontakt/" variant="white" class="hero__cta fade-up">Angebot in 24 Stunden</Btn>
     <ul class="hero__pills fade-up" role="list">
       {pills.map((p) => (
@@ -65,7 +82,7 @@ const loops = [0, 1];
 </section>
 
 <style>
-  /* Abgerundete Bühne: oben links fast schwarz → kräftiges Violett → unten rechts Lavendel/Weiß */
+  /* Abgerundete Bühne mit Foto im Hintergrund */
   .hero { padding: var(--hero-pad); --hero-pad: clamp(8px, 1vw, 14px); background: #000000; }
   .hero__card {
     position: relative;
@@ -78,41 +95,22 @@ const loops = [0, 1];
     border-radius: 28px;
     overflow: hidden;
     color: #FFFFFF;
-    background-color: #06020C;
-    background-image: linear-gradient(160deg, #05020A 0%, #08031A 40%, #170650 62%, #2A0B9A 100%);
+    background-color: #070707;
+    background-image: linear-gradient(160deg, #050302 0%, #0C0503 40%, #2A0D04 62%, #5A1D07 100%);
   }
   .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   /* Wellen: große, weiche Farbflächen von unten rechts, die langsam treiben – nur transform (Compositor) */
-  /* ---------- Liquid-Hintergrund ----------
-     Fünf weiche, elliptische Farbflächen. Außen (.lq) treibt jede langsam hin und her,
-     innen (i) dreht sich die Ellipse – zusammen wirkt das wie Flüssigkeit, die ineinanderfließt.
-     Nur transform (Compositor), keine Filter, kein Blur. */
-  .lq { position: absolute; will-change: transform; animation: lq-drift 14s ease-in-out infinite alternate; }
-  .lq i { position: absolute; inset: 0; background: radial-gradient(50% 32% at 50% 50%, var(--lq) 0%, var(--lq2) 30%, color-mix(in srgb, var(--lq) 22%, transparent) 56%, transparent 78%); will-change: transform; animation: lq-spin 26s linear infinite; }
-  /* Haupt-Violett, quer durch die Mitte nach rechts unten */
-  .lq--1 { left: 28%; top: 42%; width: 96%; height: 96%; --lq: #5A17F4; --lq2: rgba(90, 23, 244, .7); --x1: -10%; --y1: 6%; --x2: 8%; --y2: -9%; }
-  /* helles Violett oben rechts */
-  .lq--2 { left: 52%; top: 12%; width: 66%; height: 74%; --lq: #7A3DFF; --lq2: rgba(110, 50, 255, .55); --x1: 8%; --y1: -6%; --x2: -12%; --y2: 10%; animation-duration: 11s; }
-  .lq--2 i { animation-duration: 19s; animation-direction: reverse; }
-  /* tiefes Indigo links unten */
-  .lq--4 { left: -24%; top: 50%; width: 80%; height: 80%; --lq: #4A14E0; --lq2: rgba(60, 16, 200, .6); --x1: -6%; --y1: 8%; --x2: 14%; --y2: -6%; animation-duration: 12s; }
-  .lq--4 i { animation-duration: 23s; }
-  /* zweites Violett unten Mitte – gibt die Wellenbewegung unter den Pillen */
-  .lq--5 { left: 10%; top: 68%; width: 70%; height: 60%; --lq: #6224FF; --lq2: rgba(98, 36, 255, .5); --x1: 12%; --y1: 4%; --x2: -10%; --y2: -5%; animation-duration: 9s; }
-  .lq--5 i { animation-duration: 17s; animation-direction: reverse; }
-  /* Lavendel/Weiß unten rechts */
-  .lq--3 { left: 58%; top: 58%; width: 72%; height: 76%; --lq: #FFF6FD; --lq2: rgba(226, 210, 253, .85); --x1: 6%; --y1: 6%; --x2: -6%; --y2: -4%; animation-duration: 16s; }
-  .lq--3 i { background: radial-gradient(42% 28% at 50% 50%, var(--lq) 0%, var(--lq2) 34%, rgba(170, 140, 252, .35) 58%, transparent 80%); animation-duration: 30s; }
-  @keyframes lq-drift { from { transform: translate3d(var(--x1), var(--y1), 0); } to { transform: translate3d(var(--x2), var(--y2), 0); } }
-  @keyframes lq-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.14); } 100% { transform: rotate(360deg) scale(1); } }
-  .hero__card.is-off .lq, .hero__card.is-off .lq i { animation-play-state: paused; }
-  /* Filmkorn gegen Banding und den „glatten“ Verlauf (statisch, gekachelt) */
-  .hero__grain {
+  /* Foto füllt die Bühne; Person rechts bleibt sichtbar, Text liegt auf der dunkleren Fläche */
+  .hero__bg :global(picture) { display: contents; }
+  .hero__bg :global(.hero__photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%; }
+  .hero__bg :global(.hero__photo) { transform-origin: 66% 45%; animation: hero-zoom 1600ms var(--ease-out) both; }
+  @keyframes hero-zoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+  .hero__shade {
     position: absolute;
     inset: 0;
-    opacity: .05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
+    background:
+      radial-gradient(70% 60% at 50% 45%, rgba(8, 6, 5, .55) 0%, rgba(8, 6, 5, 0) 75%),
+      linear-gradient(180deg, rgba(8, 6, 5, .72) 0%, rgba(8, 6, 5, .58) 45%, rgba(8, 6, 5, .86) 100%);
   }
   .hero__in {
     flex: 1;
@@ -122,10 +120,10 @@ const loops = [0, 1];
     justify-content: center;
     text-align: center;
     padding: clamp(24px, 4vh, 56px) 0 clamp(40px, 6vh, 72px);
-    animation: panel-in 900ms var(--ease-out) both;
     position: relative;
   }
   .hero__h1 {
+    width: 100%;
     max-width: 1180px;
     font-size: clamp(32px, 5.2vw + 6px, 80px);
     font-weight: 500;
@@ -136,10 +134,10 @@ const loops = [0, 1];
   /* Memo als kompakte Pille über der H1 */
   .hero__stage { flex: 0 0 auto; width: 100%; display: flex; justify-content: center; margin-bottom: clamp(20px, 3.2vh, 32px); }
   /* Text, Button und Preiszeile mit mehr Luft unter der Welle */
-  .hero__lead { max-width: 540px; margin-top: clamp(20px, 3vh, 28px); font-size: 18px; line-height: 1.55; color: #D9D5F3; }
+  .hero__lead { width: 100%; max-width: 540px; margin-top: clamp(20px, 3vh, 28px); font-size: 18px; line-height: 1.55; color: #EFE3DB; }
   .hero__lead strong { font-weight: 600; color: #FFFFFF; }
   .hero__cta { margin-top: 28px; }
-  :global(.hero__cta) { box-shadow: 0 12px 32px rgba(10, 8, 22, .25); }
+  :global(.hero__cta) { box-shadow: 0 12px 32px rgba(16, 15, 14, .25); }
   .hero__pills { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; list-style: none; }
   .hero__pills li {
     display: inline-flex;
@@ -147,8 +145,8 @@ const loops = [0, 1];
     gap: 7px;
     height: 34px;
     padding: 0 14px;
-    border-radius: 999px;
-    background: rgba(43, 39, 80, .38);
+    border-radius: 6px;
+    background: rgba(30, 12, 4, .4);
     border: 1px solid rgba(255, 255, 255, .14);
     font-size: 14px;
     font-weight: 500;
@@ -157,20 +155,19 @@ const loops = [0, 1];
 
   .fade-up { animation: fade-up 800ms var(--ease-out) both; }
   /* Verzögerungen nach der Kurzschreibweise, sonst setzt sie die Kurzschreibweise zurück */
-  .hero__stage.fade-up { animation-delay: 60ms; }
-  .hero__cta.fade-up { animation-delay: 750ms; }
-  .hero__pills.fade-up { animation-delay: 950ms; }
-  @keyframes panel-in { from { opacity: 0; transform: scale(.96) translateY(24px); } to { opacity: 1; transform: none; } }
+  .hero__stage.fade-up { animation-delay: 0ms; }
+  .hero__cta.fade-up { animation-delay: 540ms; }
+  .hero__pills.fade-up { animation-delay: 720ms; }
   @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
   /* ---------- Memo-Welle ---------- */
   .wave {
-    --l: 104px;
-    --r: 18px;
+    --l: 186px;
+    --r: 92px;
     position: relative;
-    width: 340px;
+    width: 500px;
     max-width: 100%;
-    height: 52px;
+    height: 60px;
     margin: 0;
     border-radius: 6px;
     background: rgba(255, 255, 255, .06);
@@ -192,7 +189,7 @@ const loops = [0, 1];
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   }
-  .wave__track { position: absolute; left: 0; top: 6px; display: flex; animation: wave-scroll 10s linear infinite; }
+  .wave__track { position: absolute; left: 0; top: 10px; display: flex; animation: wave-scroll 10s linear infinite; }
   .wave__loop { flex: none; display: flex; align-items: center; }
   .seg {
     flex: none;
@@ -214,7 +211,7 @@ const loops = [0, 1];
   .wave__past { position: absolute; left: 0; top: 0; width: 50%; height: 100%; overflow: hidden; pointer-events: none; }
   /* gesprochener Teil: graue Balken ohne eigene Animation – deckt die farbigen Balken darunter ab */
   .seg--g .bar { background: rgba(255, 255, 255, .3); animation: none; }
-  .wave__line { position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px; margin-left: -1px; border-radius: 1px; background: #FFFFFF; }
+  .wave__line { position: absolute; left: 50%; top: 14px; bottom: 14px; width: 2px; margin-left: -1px; border-radius: 1px; background: #FFFFFF; }
 
   /* Balken erst nach dem Intro wippen lassen (entlastet den Main-Thread beim Laden) */
   :global(.js) .wave:not(.is-live) .bar { animation-play-state: paused; }
@@ -225,37 +222,42 @@ const loops = [0, 1];
   @keyframes hero-bob { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
   @keyframes wave-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* Live-Anruf neben der Linie */
+  /* Anruf links: Foto (gleicher Radius wie der Rest), Name und Laufzeit */
   .call {
     position: absolute;
-    left: 6px;
+    left: 9px;
     top: 50%;
-    margin-top: -19px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 12px 0 11px;
-    border-radius: 4px;
-    background: #FFFFFF;
-    color: var(--on-light);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
+    gap: 10px;
+    transform: translateY(-50%);
     white-space: nowrap;
     pointer-events: none;
   }
-  .call__live { position: relative; width: 6px; height: 6px; border-radius: 999px; background: #EC6A5C; }
+  .call__av { position: relative; flex: none; width: 40px; height: 40px; }
+  .call__av :global(.call__img) { display: block; width: 100%; height: 100%; border-radius: 4px; object-fit: cover; }
+  .call__txt { display: flex; flex-direction: column; gap: 3px; width: 124px; line-height: 1.15; text-align: left; }
+  .call__name { font-size: 13px; font-weight: 600; color: #FFFFFF; }
+  .call__st { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: rgba(255, 255, 255, .68); }
+  /* Live-Punkt unten rechts am Foto */
+  .call__live { position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 999px; background: #2FB57F; box-shadow: 0 0 0 2px #120805; }
   /* Puls als Pseudo-Element mit transform/opacity statt box-shadow */
   .call__live::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #EC6A5C;
+    background: #2FB57F;
     animation: hero-live 1.6s ease-out infinite;
   }
-  @keyframes hero-live { from { transform: scale(1); opacity: .55; } to { transform: scale(3.3); opacity: 0; } }
+  @keyframes hero-live { from { transform: scale(1); opacity: .55; } to { transform: scale(2.6); opacity: 0; } }
+
+  /* Steuerung rechts: Stumm und Auflegen */
+  .ctl { position: absolute; right: 9px; top: 50%; display: flex; gap: 6px; transform: translateY(-50%); pointer-events: none; }
+  .ctl__b { display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 4px; color: #FFFFFF; }
+  .ctl__b--mute { background: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+  .ctl__b--end { background: #E5484D; }
+  .ctl__b--end svg { transform: rotate(0deg); }
   /* Gesprächsdauer ohne JS: Ziffernstreifen, die per steps() weiterspringen (nur transform) */
   .call__time { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1; }
   .dg { display: inline-block; height: 1em; overflow: hidden; }
@@ -268,18 +270,23 @@ const loops = [0, 1];
     /* mobil: nur der Preis, klein und ohne Pille unter dem Button */
     .hero__pills { margin-top: 14px; }
     .hero__pills li:not(:first-child) { display: none; }
-    .hero__pills li:first-child { height: auto; padding: 0; background: none; border: 0; font-size: 13px; font-weight: 400; color: #D9D5F3; }
+    .hero__pills li:first-child { height: auto; padding: 0; background: none; border: 0; font-size: 13px; font-weight: 400; color: #EFE3DB; }
     .hero__pills li:first-child svg { display: none; }
-    .wave { --l: 62px; --r: 10px; width: 168px; height: 32px; }
-    .call { left: 3px; height: 24px; margin-top: -12px; padding: 0 7px 0 6px; gap: 4px; font-size: 10px; }
-    .call svg { display: none; }
-    .call__live { width: 5px; height: 5px; }
+    .wave { --l: 132px; --r: 40px; width: min(330px, 100%); height: 46px; }
+    .call { left: 6px; gap: 8px; }
+    .call__av { width: 30px; height: 30px; }
+    .call__txt { width: 86px; gap: 2px; }
+    .call__name { font-size: 11.5px; }
+    .call__st { font-size: 10px; }
+    .call__live { width: 8px; height: 8px; right: -2px; bottom: -2px; }
+    .ctl { right: 6px; }
+    .ctl__b { width: 28px; height: 28px; }
+    .ctl__b--mute { display: none; }
     .seg { height: 24px; gap: 1.5px; padding-right: 1.5px; }
     .bar { width: 1.5px; height: calc(var(--h) * .28); }
-    .wave__track { top: 4px; }
-    .wave__line { top: 7px; bottom: 7px; width: 1.5px; }
-    /* hochkant: Lavendel weiter in die Ecke, damit Text auf Violett bleibt */
-    .lq--3 { left: 52%; top: 72%; }
+    .wave__track { top: 11px; }
+    .wave__line { top: 11px; bottom: 11px; width: 1.5px; }
+    .hero__bg :global(.hero__photo) { object-position: 80% 40%; }
   }
   @media (hover: none) { .wave { cursor: default; } }
   @media (prefers-reduced-motion: reduce) { .wave { cursor: default; } }
@@ -295,15 +302,11 @@ const loops = [0, 1];
   @keyframes hero-bob-seg { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__in, .fade-up, .wave__track, .bar, .seg, .dg__s, .call__live::after, .lq, .lq i { animation: none; }
+    .hero__in, .fade-up, .hero__bg :global(.hero__photo), .wave__track, .bar, .seg, .dg__s, .call__live::after { animation: none; }
   }
 </style>
 
 <script>
-  // Hintergrund-Wellen pausieren, wenn der Hero nicht sichtbar ist
-  const heroCard = document.querySelector<HTMLElement>('.hero__card');
-  if (heroCard) new IntersectionObserver(([e]) => heroCard.classList.toggle('is-off', !e.isIntersecting)).observe(heroCard);
-
   const wave = document.querySelector<HTMLElement>('[data-wave]');
 
   if (wave) {
