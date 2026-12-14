@@ -1,0 +1,42 @@
+# Pages CMS – Konfiguration für akquiseundco.de (Astro)
+# Die Inhalte liegen in TypeScript- und Astro-Dateien. Pages CMS bearbeitet sie
+# deshalb im Code-Editor. Anlegen, Umbenennen und Löschen ist gesperrt, damit
+# keine Seite oder Komponente kaputtgeht.
+
+media:
+  - name: bilder
+    label: Bilder (src/assets)
+    input: src/assets
+    output: src/assets
+  - name: public
+    label: Öffentliche Dateien (public)
+    input: public
+    output: ""
+
+content:
+  - name: site-daten
+    label: Texte & Daten (Navigation, Leistungen, Team, Referenzen …)
+    type: file
+    path: src/data/site.ts
+    format: code
+
+  - name: seiten
+    label: Seiten
+    type: collection
+    path: src/pages
+    format: code
+    operations: false
+
+  - name: abschnitte
+    label: Startseiten-Abschnitte
+    type: collection
+    path: src/components/sections
+    format: code
+    operations: false
+
+  - name: unterseiten-bausteine
+    label: Unterseiten-Bausteine
+    type: collection
+    path: src/components/page
+    format: code
+    operations: false
