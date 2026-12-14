@@ -1,4 +1,5 @@
 ---
+import t from '../../content/startseite/preise.json';
 import Btn from '../Btn.astro';
 import { compareRows } from '../../data/site';
 import { withBase } from '../../lib/url';
@@ -6,9 +7,9 @@ import { withBase } from '../../lib/url';
 <section class="price-sec cv" id="preise" aria-labelledby="price-title">
   <div class="wrap">
     <h2 id="price-title" class="price-h">
-      <span class="price-h__k rv"><span class="rvi">Preise für Telefonakquise</span></span>
-      <span class="price-h__v rv"><span class="rvi">ab 19,90 €</span></span>
-      <span class="price-h__s rv"><span class="rvi">pro Stunde zzgl. MwSt. – kein Abo, keine Vertragsbindung</span></span>
+      <span class="price-h__k rv"><span class="rvi">{t.kicker}</span></span>
+      <span class="price-h__v rv"><span class="rvi">{t.price}</span></span>
+      <span class="price-h__s rv"><span class="rvi">{t.sub}</span></span>
     </h2>
 
     <div class="tablewrap">
@@ -17,9 +18,9 @@ import { withBase } from '../../lib/url';
         <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
         <thead>
           <tr>
-            <th scope="col" class="h-label">Im Preis enthalten</th>
-            <th scope="col" class="h-us">Mit Akquise &amp; Co</th>
-            <th scope="col" class="h-self">Selbst machen</th>
+            <th scope="col" class="h-label">{t.colLabel}</th>
+            <th scope="col" class="h-us">{t.colUs}</th>
+            <th scope="col" class="h-self">{t.colSelf}</th>
           </tr>
         </thead>
         <tbody>
@@ -39,7 +40,7 @@ import { withBase } from '../../lib/url';
           <tr>
             <td></td>
             <td class="us us--last">
-              <a href={withBase('/garantien/')} class="gar">15 Garantien ansehen <span class="gar__arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              <a href={withBase('/garantien/')} class="gar">{t.link} <span class="gar__arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             </td>
             <td class="self-last"></td>
           </tr>
@@ -48,8 +49,8 @@ import { withBase } from '../../lib/url';
     </div>
 
     <div class="pbot">
-      <p class="pbot__p rv"><span class="rvi">Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden. Rüstaufwand abhängig von der Projektgröße.</span></p>
-      <Btn href="/kontakt/">Angebot anfordern</Btn>
+      <p class="pbot__p rv"><span class="rvi">{t.text}</span></p>
+      <Btn href="/kontakt/">{t.button}</Btn>
     </div>
   </div>
 </section>

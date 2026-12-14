@@ -1,23 +1,20 @@
 ---
+import t from '../../content/startseite/termine.json';
 import Btn from '../Btn.astro';
 
 /**
  * Ablauf in drei Schritten (Aufbau wie Kalstore): links Überschrift, Text und Button,
  * rechts große Karten, die sich beim Scrollen übereinanderschieben (position: sticky, kein JS).
  */
-const steps = [
-  { t: 'Adressrecherche', p: 'Wir recherchieren Ihre Wunschkunden – Adressrecherche, Datenpflege und Marktforschung.' },
-  { t: 'Outbound Calling', p: 'Wir sprechen Entscheider an – Kontaktieren und Terminieren.' },
-  { t: 'Terminierung', p: 'Qualifizierte Termine direkt in Ihrem Kalender. Sie führen nur noch die Abschlussgespräche.' },
-];
+const steps = t.cards;
 ---
 <section class="flow-sec" id="termine" aria-labelledby="flow-title">
   <div class="frame">
     <div class="flow__l">
-      <p class="eyebrow">Terminvereinbarung</p>
-      <h2 id="flow-title" class="flow__t rv"><span class="rvi">Qualifizierte Termine direkt in Ihrem Kalender</span></h2>
-      <p class="flow__p rv"><span class="rvi">Wir recherchieren Ihre Wunschkunden, sprechen Entscheider an und legen qualifizierte Termine direkt in Ihren Kalender. Sie führen nur noch die Abschlussgespräche.</span></p>
-      <Btn href="/kontakt/">Angebot anfordern</Btn>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="flow-title" class="flow__t rv"><span class="rvi">{t.title}</span></h2>
+      <p class="flow__p rv"><span class="rvi">{t.text}</span></p>
+      <Btn href="/kontakt/">{t.button}</Btn>
     </div>
 
     <ol class="cards" role="list">
@@ -25,8 +22,8 @@ const steps = [
         <li class={`card c${i + 1}`} style={`--i:${i}`}>
           <span class="card__n" aria-hidden="true">{i + 1}</span>
           <div class="card__txt">
-            <h3 class="card__t">{s.t}</h3>
-            <p class="card__p">{s.p}</p>
+            <h3 class="card__t">{s.title}</h3>
+            <p class="card__p">{s.text}</p>
           </div>
         </li>
       ))}

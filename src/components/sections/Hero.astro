@@ -1,11 +1,12 @@
 ---
+import t from '../../content/startseite/hero.json';
 import Btn from '../Btn.astro';
 import { Image, Picture } from 'astro:assets';
 import { heroWave } from '../../data/wave';
 import nicole from '../../assets/team/nicole-avatar.jpg';
 import heroBild from '../../assets/hero-telefon.jpg';
 
-const pills = ['ab 19,99 €/h zzgl. MwSt.', 'Kein Abo', 'Deutschland, Österreich, Schweiz'];
+const pills = t.pills;
 
 // Die Welle läuft endlos: zwei identische Durchläufe nebeneinander
 const loops = [0, 1];
@@ -68,10 +69,10 @@ const loops = [0, 1];
 
       </figure>
     </div>
-    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:180ms"><span class="rvi">Telefonakquise &amp; Termin&shy;vereinbarung für B2B</span></h1>
+    <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:180ms"><span class="rvi">{t.title}</span></h1>
 
-    <p class="hero__lead rv" data-rv-now style="--d:360ms"><span class="rvi"><strong>Neukundenakquise, die dir nicht auf die Nerven geht.</strong> Wir recherchieren deine Wunschkunden, sprechen Entscheider an und legen dir qualifizierte Termine direkt in den Kalender.</span></p>
-    <Btn href="/kontakt/" variant="white" class="hero__cta fade-up">Angebot in 24 Stunden</Btn>
+    <p class="hero__lead rv" data-rv-now style="--d:360ms"><span class="rvi"><strong>{t.leadBold}</strong> {t.lead}</span></p>
+    <Btn href="/kontakt/" variant="white" class="hero__cta fade-up">{t.button}</Btn>
     <ul class="hero__pills fade-up" role="list">
       {pills.map((p) => (
         <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>{p}</li>

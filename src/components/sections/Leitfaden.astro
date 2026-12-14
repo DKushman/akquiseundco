@@ -1,4 +1,5 @@
 ---
+import t from '../../content/startseite/leitfaden.json';
 import { phases } from '../../data/site';
 import { withBase } from '../../lib/url';
 
@@ -13,8 +14,8 @@ const bars = (i: number) => Array.from({ length: 44 }, (_, k) => ({
 <section class="call-sec cv" id="leitfaden" aria-labelledby="call-title">
   <div class="frame">
     <div class="cols head">
-      <h2 id="call-title" class="call-sec__t rv"><span class="rvi">So klingt gute Kaltakquise: unser Gesprächsleitfaden in 8 Phasen</span></h2>
-      <p class="call-sec__p rv"><span class="rvi">Telefonakquise an Geschäftskunden folgt bei uns einem klaren Ablauf – vom Vorzimmer bis zum Termin. Wählen Sie eine Phase und hören Sie mit.</span></p>
+      <h2 id="call-title" class="call-sec__t rv"><span class="rvi">{t.title}</span></h2>
+      <p class="call-sec__p rv"><span class="rvi">{t.text}</span></p>
     </div>
 
     <div class="cols body" data-phases>

@@ -1,4 +1,5 @@
 ---
+import t from '../../content/startseite/branchen.json';
 import Btn from '../Btn.astro';
 import { industries } from '../../data/site';
 import { withBase } from '../../lib/url';
@@ -6,8 +7,8 @@ import { withBase } from '../../lib/url';
 <section class="ind cv" aria-labelledby="ind-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="ind-title" class="ind__t rv"><span class="rvi">Telefonakquise für jede Branche</span></h2>
-      <p class="ind__p rv"><span class="rvi">Professionelles B2B in der DACH-Region – Expertise auch in Ihrer Branche: Wir sprechen die Sprache unserer Kunden.</span></p>
+      <h2 id="ind-title" class="ind__t rv"><span class="rvi">{t.title}</span></h2>
+      <p class="ind__p rv"><span class="rvi">{t.text}</span></p>
     </div>
     <ul class="list" role="list">
       {industries.map((b) => (
@@ -19,7 +20,7 @@ import { withBase } from '../../lib/url';
         </li>
       ))}
     </ul>
-    <div><Btn href="/kontakt/">Angebot anfordern</Btn></div>
+    <div><Btn href="/kontakt/">{t.button}</Btn></div>
   </div>
 </section>
 

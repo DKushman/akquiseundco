@@ -1,14 +1,10 @@
 ---
+import t from '../../content/startseite/vertrauen.json';
 const logos = Array.from({ length: 7 }, (_, i) => `Kundenlogo ${i + 1}`);
-const stats = [
-  { value: '19,99 €', label: 'pro Stunde, zzgl. MwSt.', icon: 'euro' },
-  { value: '24 h', label: 'bis zum Angebot', icon: 'clock' },
-  { value: '15', label: 'Garantien', icon: 'shield' },
-  { value: 'DACH', label: 'Einsatzgebiet', icon: 'globe' },
-];
+const stats = t.stats;
 ---
 <section class="logos" aria-labelledby="logos-title">
-  <h2 id="logos-title" class="logos__t rv"><span class="rvi">Vertrauen von [XX]+ Unternehmen aus Produktion, Handel, Energie und Finanzen</span></h2>
+  <h2 id="logos-title" class="logos__t rv"><span class="rvi">{t.logosTitle}</span></h2>
   <div class="logos__mask">
     <!-- Platzhalter: hier kommen die echten Kundenlogos als <img> mit alt-Text hinein -->
     <ul class="logos__track" role="list">
@@ -20,8 +16,8 @@ const stats = [
 
 <section class="stats" aria-labelledby="stats-title">
   <div class="stats__in">
-    <h2 id="stats-title" class="stats__t rv"><span class="rvi">Vertrau uns – wir machen das nicht zum ersten Mal.</span></h2>
-    <p class="stats__p rv"><span class="rvi">Als Kommunikationsagentur für B2B-Telefonakquise übernehmen wir Recherche, Erstkontakt und Terminierung – du führst die Abschlussgespräche.</span></p>
+    <h2 id="stats-title" class="stats__t rv"><span class="rvi">{t.title}</span></h2>
+    <p class="stats__p rv"><span class="rvi">{t.text}</span></p>
     <dl class="stats__grid">
       {stats.map((s, i) => (
         <div class="stat">

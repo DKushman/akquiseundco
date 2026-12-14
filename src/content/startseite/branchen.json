@@ -1,0 +1,67 @@
+{
+  "title": "Telefonakquise für jede Branche",
+  "text": "Professionelles B2B in der DACH-Region – Expertise auch in Ihrer Branche: Wir sprechen die Sprache unserer Kunden.",
+  "items": [
+    {
+      "label": "Produktion (B2B & B2C)",
+      "href": "/branchen/produktion/"
+    },
+    {
+      "label": "Handel",
+      "href": "/branchen/handel/"
+    },
+    {
+      "label": "Logistik",
+      "href": "/branchen/logistik/"
+    },
+    {
+      "label": "Sparkassen",
+      "href": "/branchen/sparkassen/"
+    },
+    {
+      "label": "Steuerberater",
+      "href": "/branchen/steuerberater/"
+    },
+    {
+      "label": "Call Center",
+      "href": "/branchen/call-center/"
+    },
+    {
+      "label": "Bildungsträger",
+      "href": "/branchen/bildungstraeger/"
+    },
+    {
+      "label": "Krankenkassen",
+      "href": "/branchen/krankenkassen/"
+    },
+    {
+      "label": "Haushersteller",
+      "href": "/branchen/haushersteller/"
+    },
+    {
+      "label": "Marktforschung",
+      "href": "/branchen/marktforschung/"
+    },
+    {
+      "label": "Hausverwaltungen",
+      "href": "/branchen/hausverwaltungen/"
+    },
+    {
+      "label": "Food Delivery Services",
+      "href": "/branchen/food-delivery/"
+    },
+    {
+      "label": "Energieanbieter & Stadtwerke",
+      "href": "/branchen/energieanbieter/"
+    },
+    {
+      "label": "Airlines",
+      "href": "/branchen/airlines/"
+    },
+    {
+      "label": "Banken",
+      "href": "/branchen/banken/"
+    }
+  ],
+  "button": "Angebot anfordern"
+}

@@ -1,11 +1,12 @@
 ---
+import t from '../../content/startseite/ratgeber.json';
 import Btn from '../Btn.astro';
 import { guides } from '../../data/site';
 ---
 <section class="gsec cv" aria-labelledby="guide-title" data-guides>
   <div class="wrap">
     <div class="head">
-      <h2 id="guide-title" class="g__t rv"><span class="rvi">Ratgeber<br /><span class="g__sub">Wissen rund um Kaltakquise.</span></span></h2>
+      <h2 id="guide-title" class="g__t rv"><span class="rvi">{t.title}<br /><span class="g__sub">{t.sub}</span></span></h2>
       <div class="sqs">
         <button type="button" class="sq" data-step="-1" aria-label="Vorheriger Artikel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button type="button" class="sq" data-step="1" aria-label="Nächster Artikel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -37,7 +38,7 @@ import { guides } from '../../data/site';
         <div class="art__text">
           <h3 class="art__t">{g.title}</h3> <p class="art__p">{g.teaser}</p>
         </div>
-        <Btn href={`/ratgeber/${g.slug}/`} variant="outline" class="art__btn">Artikel lesen <span class="visually-hidden">: {g.title}</span><span aria-hidden="true">›</span></Btn>
+        <Btn href={`/ratgeber/${g.slug}/`} variant="outline" class="art__btn">{t.button}{' '}<span class="visually-hidden">: {g.title}</span><span aria-hidden="true">›</span></Btn>
       </article>
       </div>
     ))}

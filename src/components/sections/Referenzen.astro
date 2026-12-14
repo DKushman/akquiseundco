@@ -1,13 +1,14 @@
 ---
+import t from '../../content/startseite/referenzen.json';
 import { quotes } from '../../data/site';
 const base = [12, 18, 10, 16, 14, 20, 11];
 ---
 <section class="ref cv" id="referenzen" aria-labelledby="ref-title">
   <div class="inner" data-ref>
     <div class="head">
-      <p class="eyebrow">Referenzen</p>
-      <h2 id="ref-title" class="ref__t rv"><span class="rvi">Unsere Referenzen: Das sagen unsere Kunden</span></h2>
-      <p class="ref__p rv"><span class="rvi">Überzeugen Sie sich von unseren Referenzen – Stimmen von Unternehmen, für die wir telefonieren.</span></p>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="ref-title" class="ref__t rv"><span class="rvi">{t.title}</span></h2>
+      <p class="ref__p rv"><span class="rvi">{t.text}</span></p>
     </div>
 
     <!-- Wischbar per CSS Scroll-Snap; Pfeile und Memo-Anzeige sind Zusatz -->

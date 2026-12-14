@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Über uns, Team & Referenzen | Akquise & Co",
+    "description": "Seit 2016 Kommunikations-Agentur aus Berlin, multilokal im DACH-Raum: Bestandskundenservice, Vertrieb, Marketing, Projektmanagement, Ticketing und Out-/Inbound-Kampagnen."
+  },
+  "hero": {
+    "title": "Unser Team",
+    "lead": "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig.",
+    "primary": "Angebot anfordern",
+    "secondary": "Team kennenlernen"
+  },
+  "intro": {
+    "label": "Über uns",
+    "title": "Wir verleihen Ihren Projekten unsere Stimme",
+    "text": [
+      "Seit 2016 sind wir als Kommunikations-Agentur am Markt und sehr erfolgreich für unsere Kunden tätig. Unsere Zentrale ist in Berlin und im gesamten DACH-Bereich sind wir multilokal aufgestellt.",
+      "Ob Bestandskundenservice, Vertriebs- und Marketingoffensiven, Projektmanagement, Ticketing oder Out-Inbound-Kampagnen, wir bieten eine komplette Lösung und stellen uns jeder Aufgabe.",
+      "Wir verstehen uns dabei in erster Linie als Lösungspartner, der seine Klienten dabei unterstützt, entscheidende Marktvorteile zu sichern."
+    ],
+    "note": "All das sind wesentliche Faktoren für unseren Erfolg – und den unserer Kunden.",
+    "items": [
+      "Qualität",
+      "Ergebnisorientiert arbeiten",
+      "Flexibel und innovativ",
+      "Verantwortung übernehmen",
+      "Als Team arbeiten",
+      "Bis in die Haarspitzen motiviert"
+    ]
+  },
+  "teamTitle": "Hier ein kleiner Auszug aus unserem Team"
+}

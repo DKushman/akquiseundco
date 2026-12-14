@@ -1,4 +1,5 @@
 ---
+import t from '../../content/startseite/leistungen.json';
 import Btn from '../Btn.astro';
 import { serviceGroups } from '../../data/site';
 
@@ -40,8 +41,8 @@ const arts = [
 <section class="svc cv" id="leistungen" aria-labelledby="svc-title">
   <div class="svc__stage">
     <header class="svc__head">
-      <h2 id="svc-title" class="svc__t rv"><span class="rvi">SalesSupport as a Service – Telefonakquise &amp; Kunden&shy;kommunikation</span></h2>
-      <p class="svc__p rv"><span class="rvi">Wir verleihen Ihrem Unternehmen unsere Stimme und übernehmen viele weitere Aufgaben, wie Recherche, Landingpages, Mailings und mehr. Als Kommunikationsagentur identifizieren und qualifizieren wir Interessenten – den Abschluss führen Sie.</span></p>
+      <h2 id="svc-title" class="svc__t rv"><span class="rvi">{t.title}</span></h2>
+      <p class="svc__p rv"><span class="rvi">{t.text}</span></p>
     </header>
 
     <div class="svc__body">
@@ -73,10 +74,10 @@ const arts = [
             </li>
           ))}
         </ol>
-        <p class="svc__price">Ab 19,99 € pro Stunde zzgl. MwSt. Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot.</p>
+        <p class="svc__price">{t.price}</p>
         <div class="svc__btns">
-          <Btn href="/kontakt/">Angebot anfordern</Btn>
-          <Btn href="/dienstleistungen/" variant="light">Alle Dienstleistungen</Btn>
+          <Btn href="/kontakt/">{t.button}</Btn>
+          <Btn href="/dienstleistungen/" variant="light">{t.buttonAll}</Btn>
         </div>
       </div>
     </div>

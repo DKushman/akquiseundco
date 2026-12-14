@@ -1,0 +1,141 @@
+{
+  "mainNav": [
+    {
+      "label": "Referenzen",
+      "href": "/referenzen/"
+    },
+    {
+      "label": "Über uns",
+      "href": "/ueber-uns/"
+    },
+    {
+      "label": "Preise",
+      "href": "/preise/"
+    }
+  ],
+  "megaNav": [
+    {
+      "title": "Neukundengewinnung",
+      "desc": "Telefonakquise, Terminierung und Leadgenerierung.",
+      "href": "/leistungen/telefonakquise/",
+      "icon": "phone"
+    },
+    {
+      "title": "Kundenbetreuung",
+      "desc": "Bestandskunden, Support und Beschwerdemanagement.",
+      "href": "/leistungen/kundenbetreuung/",
+      "icon": "chat"
+    },
+    {
+      "title": "Recherche & Daten",
+      "desc": "Adressrecherche, Datenpflege und Marktforschung.",
+      "href": "/leistungen/recherche/",
+      "icon": "search"
+    },
+    {
+      "title": "Büro & Events",
+      "desc": "Telesekretariat, Einladungen und Nachfassen.",
+      "href": "/leistungen/telesekretariat/",
+      "icon": "calendar"
+    }
+  ],
+  "footerNav": [
+    {
+      "title": "Leistungen",
+      "links": [
+        {
+          "label": "Telefonakquise",
+          "href": "/leistungen/telefonakquise/"
+        },
+        {
+          "label": "Terminvereinbarung",
+          "href": "/leistungen/terminvereinbarung/"
+        },
+        {
+          "label": "Leadgenerierung",
+          "href": "/leistungen/leadgenerierung/"
+        },
+        {
+          "label": "Outbound Call Center",
+          "href": "/leistungen/outbound-call-center/"
+        },
+        {
+          "label": "Markt- und Meinungsforschung",
+          "href": "/leistungen/marktforschung/"
+        },
+        {
+          "label": "Telesekretariat",
+          "href": "/leistungen/telesekretariat/"
+        }
+      ]
+    },
+    {
+      "title": "Branchen",
+      "links": [
+        {
+          "label": "Produktion",
+          "href": "/branchen/produktion/"
+        },
+        {
+          "label": "Handel",
+          "href": "/branchen/handel/"
+        },
+        {
+          "label": "Logistik",
+          "href": "/branchen/logistik/"
+        },
+        {
+          "label": "Energieanbieter",
+          "href": "/branchen/energieanbieter/"
+        },
+        {
+          "label": "Banken & Sparkassen",
+          "href": "/branchen/banken/"
+        },
+        {
+          "label": "Alle Branchen",
+          "href": "/branchen/"
+        }
+      ]
+    },
+    {
+      "title": "Unternehmen",
+      "links": [
+        {
+          "label": "Über uns",
+          "href": "/ueber-uns/"
+        },
+        {
+          "label": "Referenzen",
+          "href": "/referenzen/"
+        },
+        {
+          "label": "Preise & Garantien",
+          "href": "/preise/"
+        },
+        {
+          "label": "Ratgeber",
+          "href": "/ratgeber/"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq/"
+        },
+        {
+          "label": "Initiativbewerbung",
+          "href": "/initiativbewerbung/"
+        }
+      ]
+    }
+  ],
+  "legalNav": [
+    {
+      "label": "Impressum",
+      "href": "/impressum/"
+    },
+    {
+      "label": "Datenschutz",
+      "href": "/datenschutz/"
+    }
+  ]
+}

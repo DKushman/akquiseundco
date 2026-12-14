@@ -15,8 +15,9 @@ import Ratgeber from '../components/sections/Ratgeber.astro';
 import Cta from '../components/sections/Cta.astro';
 import { faqs, site } from '../data/site';
 
-const title = 'Telefonakquise & Terminvereinbarung für B2B | Akquise & Co';
-const description = 'B2B-Telefonakquise aus Berlin für die DACH-Region: Wir recherchieren Wunschkunden, sprechen Entscheider an und vereinbaren Termine. Ab 19,90 € pro Stunde, Angebot in 24 Stunden.';
+import seo from '../content/startseite/seo.json';
+
+const { title, description } = seo;
 
 const orgId = `${site.url}/#organization`;
 const schema = [

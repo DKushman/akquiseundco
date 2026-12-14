@@ -1,0 +1,16 @@
+{
+  "name": "Akquise & Co",
+  "legalName": "smabu GmbH",
+  "url": "https://akquiseundco.de",
+  "email": "info@akquiseundco.de",
+  "phone": "",
+  "phoneDisplay": "+49 30 [Telefonnummer]",
+  "linkedin": "",
+  "address": {
+    "street": "Mühlenstraße 8a",
+    "zip": "14167",
+    "city": "Berlin",
+    "country": "DE"
+  },
+  "priceFrom": "19,90 €"
+}
