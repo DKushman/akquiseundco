@@ -1,0 +1,67 @@
+---
+/**
+ * Kurzantwort mit Kennzahlen (Aufbau nach Zipline „The Highlights“):
+ * Überschrift, Antwort-Absatz in 40–60 Wörtern (für Suchmaschinen und KI-Antworten), große Zahlen.
+ */
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['kurzantwort'] }
+const { data: t } = Astro.props;
+const id = t.anchor || 'kurz';
+---
+<section class="ka cv" id={id} aria-labelledby={`${id}-title`}>
+  <div class="ka__head">
+    <h2 id={`${id}-title`} class="ka__t rv"><span class="rvi">{t.title}</span></h2>
+    <p class="ka__p">{t.answer}</p>
+  </div>
+  {t.stats?.length ? (
+    <dl class="ka__stats">
+      {t.stats.map((s) => (
+        <div class="ka__stat">
+          <dt class="ka__lbl">{s.label}</dt>
+          <dd class="ka__val">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : null}
+</section>
+
+<style>
+  .ka { padding: clamp(64px, 9vw, 120px) var(--edge); }
+  .ka__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px 48px;
+    align-items: start;
+  }
+  @media (min-width: 900px) { .ka__head { grid-template-columns: 5fr 7fr; } }
+  .ka__t { width: 100%; font-size: var(--h2-size); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .ka__p { max-width: 640px; font-size: clamp(17px, .4vw + 15px, 20px); line-height: 1.6; color: #CDCAC8; text-wrap: pretty; }
+
+  .ka__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px 24px;
+    margin: clamp(56px, 7vw, 104px) 0 0;
+  }
+  @media (min-width: 620px) { .ka__stats { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  .ka__stat { display: flex; flex-direction: column-reverse; gap: 14px; }
+  .ka__val {
+    margin: 0;
+    font-size: clamp(64px, 7vw + 16px, 128px);
+    font-weight: 600;
+    line-height: .9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  /* Bezeichnung immer einzeilig unter der Zahl */
+  .ka__lbl {
+    white-space: nowrap;
+    font-size: clamp(13px, .25vw + 12px, 16px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+</style>

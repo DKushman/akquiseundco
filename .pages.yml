@@ -1,316 +1,433 @@
-# Pages CMS – Redaktion für akquiseundco.de
-# Alle Texte liegen als JSON in src/content/. Die Komponenten lesen sie beim Build ein.
-# Muster für weitere Projekte: Inhalte nach src/content/*.json, hier je Datei ein Eintrag mit Feldern.
+# Inhalts-Schema (Pages-CMS-Format). Wird von Pages CMS und vom eigenen CMS in cms/ gelesen.
+# Seiten = src/content/seiten/*.json: { seo, sections: [{ _block: <Abschnitt>, …Felder }] }
+# Neue Abschnitts-Typen: Komponente unter components/ anlegen, unten bei `blocks` eintragen
+# und in src/components/Sections.astro + src/lib/blocks.ts verknüpfen.
 
 media:
-  - name: team
-    label: Teamfotos
-    input: src/assets/team
-    output: src/assets/team
   - name: bilder
     label: Bilder
     input: src/assets
     output: src/assets
 
+components:
+  seo:
+    type: object
+    label: Suchmaschinen (SEO)
+    fields:
+      - { name: title, label: Seitentitel, type: string, required: true, description: "Browser-Tab und Google. Ideal unter 60 Zeichen." }
+      - { name: description, label: Beschreibung, type: text, required: true, description: "Text unter dem Titel bei Google. Ideal 140–160 Zeichen." }
+      - { name: reviewedBy, label: Geprüft von, type: string, description: "Name aus dem Team (z. B. Matthias Ruffert). Erscheint als „Geprüft von …“ und in den strukturierten Daten." }
+      - { name: price, label: Preis ab (für Google), type: string, description: "Nur die Zahl mit Punkt, z. B. 19.99. Muss mit dem sichtbaren Preis übereinstimmen." }
+      - { name: priceUnit, label: Preiseinheit, type: select, options: { values: [Stunde, Monat, Projekt] }, description: "Wofür der Preis gilt." }
+      - { name: updated, label: Stand, type: string, description: "Wird beim Speichern automatisch auf das heutige Datum gesetzt." }
+
+  hero:
+    type: object
+    label: Hero (Startseite)
+    description: "Großer Einstieg mit Foto, Sprachmemo und H1. Nur einmal, ganz oben."
+    fields:
+      - { name: title, label: Überschrift (H1), type: string, required: true }
+      - { name: leadBold, label: Einleitung – fetter Teil, type: string }
+      - { name: lead, label: Einleitung, type: text }
+      - { name: button, label: Button, type: string }
+      - { name: pills, label: Hinweise unter dem Button, type: string, list: true }
+      - { name: image, label: Hintergrundbild, type: image, options: { media: bilder }, description: "Querformat, mind. 2000 px breit. Wird automatisch abgedunkelt." }
+      - { name: imageAlt, label: Bildbeschreibung (für Screenreader/SEO), type: string }
+      - { name: callPhoto, label: Sprachmemo – Foto, type: image, options: { media: bilder }, description: "Quadratisch, mind. 80 px." }
+      - { name: callName, label: Sprachmemo – Name, type: string }
+      - { name: callRole, label: Sprachmemo – Rolle, type: string }
+
+  vertrauen:
+    type: object
+    label: Vertrauen & Kennzahlen
+    fields:
+      - { name: logosTitle, label: Überschrift über den Kundenlogos, type: string }
+      - name: logos
+        label: Kundenlogos
+        description: "Ohne Logos erscheinen Platzhalter. Am besten helle Logos als PNG mit transparentem Hintergrund."
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Logo, type: image, options: { media: bilder } }
+          - { name: name, label: Firmenname (für Screenreader/SEO), type: string }
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - name: stats
+        label: Kennzahlen
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Wert, type: string }
+          - { name: label, label: Beschriftung, type: string }
+          - { name: icon, label: Symbol, type: select, options: { values: [{ value: euro, label: Euro }, { value: clock, label: Uhr }, { value: shield, label: Schild }, { value: globe, label: Globus }] } }
+
+  leistungen:
+    type: object
+    label: Leistungen
+    description: "Liste mit Grafik links. Die Grafiken gehören zu den ersten vier Bereichen."
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - name: groups
+        label: Leistungsbereiche
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: items, label: Einzelleistungen, type: string, list: true }
+      - { name: price, label: Preishinweis, type: text }
+      - { name: button, label: Button, type: string }
+      - { name: buttonAll, label: Zweiter Button, type: string }
+
+  leitfaden:
+    type: object
+    label: Gesprächsleitfaden
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - name: phases
+        label: Phasen
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: color, label: Farbe, type: string, description: "Hex-Farbe, z. B. `#EA551B`" }
+          - { name: sub, label: Kurzbeschreibung, type: string }
+          - { name: desc, label: Beschreibung, type: text }
+          - name: lines
+            label: Gesprächszeilen
+            type: object
+            list: true
+            fields:
+              - { name: tag, label: Stimmung, type: string }
+              - { name: text, label: Gesagter Satz, type: text }
+
+  termine:
+    type: object
+    label: Terminvereinbarung (Karten)
+    fields:
+      - { name: eyebrow, label: Kennzeichnung, type: string }
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button, type: string }
+      - name: cards
+        label: Karten
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Text, type: text }
+
+  schritte:
+    type: object
+    label: In Schritten
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button, type: string }
+      - name: steps
+        label: Schritte
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Text, type: text }
+
+  preise:
+    type: object
+    label: Preise & Vergleich
+    fields:
+      - { name: kicker, label: Überschrift, type: string }
+      - { name: price, label: Preis, type: string }
+      - { name: sub, label: Zusatz unter dem Preis, type: string }
+      - { name: colLabel, label: Tabelle – erste Spalte, type: string }
+      - { name: colUs, label: Tabelle – Spalte „wir“, type: string }
+      - { name: colSelf, label: Tabelle – Spalte „selbst“, type: string }
+      - name: rows
+        label: Tabellenzeilen
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Punkt, type: string }
+          - { name: us, label: Mit uns, type: string }
+          - { name: self, label: Selbst machen, type: string }
+      - { name: link, label: Link unter der Tabelle, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button, type: string }
+
+  branchen:
+    type: object
+    label: Branchen
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - name: items
+        label: Branchen
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: href, label: Link, type: string, description: "z. B. `/branchen/handel/`" }
+      - { name: button, label: Button, type: string }
+
+  positionierung:
+    type: object
+    label: Positionierung (große Aussage)
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: titleHighlight, label: Überschrift – markiertes Wort am Ende, type: string }
+      - { name: text1, label: Erster Absatz, type: text }
+      - { name: text2, label: Zweiter Absatz, type: text }
+      - { name: text2Highlight, label: Zweiter Absatz – markierte Worte am Ende, type: string }
+
+  referenzen:
+    type: object
+    label: Referenzen
+    description: "Die Kundenstimmen selbst pflegst du unter „Kundenstimmen“."
+    fields:
+      - { name: eyebrow, label: Kennzeichnung, type: string }
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+
+  faq:
+    type: object
+    label: FAQ
+    fields:
+      - { name: eyebrow, label: Kennzeichnung, type: string }
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - name: items
+        label: Fragen
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Frage, type: string }
+          - { name: a, label: Antwort, type: text }
+      - { name: ask, label: Satz unter den Fragen, type: string }
+      - { name: askLink, label: Link-Text, type: string }
+
+  ratgeber:
+    type: object
+    label: Ratgeber
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: sub, label: Unterzeile, type: string }
+      - { name: button, label: Button, type: string }
+      - name: guides
+        label: Artikel
+        type: object
+        list: true
+        fields:
+          - { name: cat, label: Kategorie, type: string }
+          - { name: color, label: Farbe, type: string, description: "Hex-Farbe, z. B. `#EA551B`" }
+          - { name: title, label: Titel, type: string }
+          - { name: teaser, label: Anreißer, type: text }
+          - { name: slug, label: URL-Kürzel, type: string, description: "Teil der Adresse: /ratgeber/**kürzel**/" }
+          - { name: img, label: Bildbeschreibung (Platzhalter), type: string }
+
+  kontakt:
+    type: object
+    label: Kontakt-Aufruf
+    fields:
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+
+  seitenkopf:
+    type: object
+    label: Seitenkopf (Unterseite)
+    description: "H1 mit Text, Buttons und Bildfläche. Nur einmal, ganz oben."
+    fields:
+      - { name: title, label: Überschrift (H1), type: string, required: true }
+      - { name: lead, label: Einleitung, type: text }
+      - { name: primary, label: Button, type: string }
+      - { name: primaryHref, label: Button-Link, type: string, default: /kontakt/ }
+      - { name: secondary, label: Zweiter Link, type: string }
+      - { name: secondaryHref, label: Zweiter Link – Ziel, type: string, description: "z. B. `#team` für einen Abschnitt auf der Seite" }
+      - { name: image, label: Bild, type: image, options: { media: bilder }, description: "Ohne Bild erscheint ein Platzhalter." }
+      - { name: mediaLabel, label: Bildbeschreibung, type: string }
+      - { name: answerTitle, label: Kurzantwort – Überschrift, type: string, description: "Kleine H2 über der Kurzantwort, Standard: „Kurzantwort“." }
+      - { name: answer, label: Kurzantwort, type: text, description: "40–60 Wörter, erster Satz beantwortet die Kernfrage. Ersetzt die Bildfläche." }
+      - name: stats
+        label: Fakten unter der Kurzantwort
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Zahl, type: string }
+          - { name: label, label: Bezeichnung, type: string }
+
+  kartenreihe:
+    type: object
+    label: Text mit Kartenreihe
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string, description: "Optional, z. B. `leistungen` – dann führt `#leistungen` hierher." }
+      - { name: label, label: Bezeichnung der Kartenreihe, type: string }
+      - { name: title, label: Überschrift, type: string }
+      - { name: text, label: Absätze, type: text, list: true }
+      - { name: note, label: Hinweis, type: string }
+      - { name: items, label: Karten, type: string, list: true }
+      - { name: more, label: Letzte Karte (optional), type: string }
+
+  leistungsuebersicht:
+    type: object
+    label: Leistungsübersicht
+    description: "Leistungen nach Kategorien als Karten mit Grafik – pro Kategorie die ersten Karten, der Rest über „Alle anzeigen“."
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string, description: "Optional, z. B. `leistungen` – dann führt `#leistungen` hierher." }
+      - { name: title, label: Überschrift, type: string, required: true }
+      - { name: text, label: Einleitung, type: text }
+      - { name: note, label: Hinweis unter den Karten, type: string }
+      - { name: visible, label: Sichtbare Karten pro Kategorie, type: number, description: "Danach erscheint „Alle anzeigen“. Standard: 4." }
+      - name: groups
+        label: Kategorien
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Überschrift der Kategorie, type: string }
+          - { name: href, label: Link zur Unterseite, type: string }
+          - { name: art, label: Grafik, type: select, options: { values: [{ value: telefon, label: Telefon }, { value: headset, label: Headset }, { value: tabelle, label: Tabelle mit Lupe }, { value: kalender, label: Kalender }] } }
+          - { name: items, label: Leistungen, type: string, list: true }
+
+  kurzantwort:
+    type: object
+    label: Kurzantwort mit Kennzahlen
+    description: "Direkte Antwort in 40–60 Wörtern plus große Zahlen – wird gern von Google und KI-Antworten übernommen."
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Überschrift, type: string, required: true, description: "Mit dem Haupt-Keyword der Seite, z. B. „Neukundengewinnung auf einen Blick“." }
+      - { name: answer, label: Kurzantwort, type: text, required: true, description: "Erster Satz beantwortet die Kernfrage direkt." }
+      - name: stats
+        label: Kennzahlen
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Zahl, type: string }
+          - { name: label, label: Bezeichnung, type: string }
+
+  ablauf:
+    type: object
+    label: Ablauf (Schritte mit großen Nummern)
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Überschrift, type: string, required: true }
+      - { name: text, label: Einleitung, type: text }
+      - name: steps
+        label: Schritte
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Kurztext (1 Satz), type: string }
+
+  vergleich:
+    type: object
+    label: Vergleich (zwei Spalten)
+    description: "Als echte Tabelle ausgegeben – ideal für Vergleiche wie „Inhouse oder Agentur?“."
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Überschrift, type: string, required: true }
+      - { name: text, label: Text, type: text }
+      - { name: price, label: Preis, type: string, description: "Optional, z. B. „ab 19,99 €“ – steht groß neben dem Text." }
+      - { name: priceNote, label: Preis-Hinweis, type: string, description: "z. B. „pro Stunde zzgl. MwSt.“" }
+      - { name: leftTitle, label: Titel linke Spalte, type: string }
+      - { name: rightTitle, label: Titel rechte Spalte (Ihr Angebot), type: string }
+      - name: rows
+        label: Zeilen
+        type: object
+        list: true
+        fields:
+          - { name: left, label: Links, type: string }
+          - { name: right, label: Rechts, type: string }
+
+  ergebnisse:
+    type: object
+    label: Ergebnisse & Kundenstimmen
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Überschrift, type: string, required: true }
+      - name: items
+        label: Einträge
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Kennzahl (optional), type: string, description: "Nur echte, belegbare Zahlen, z. B. „+40 %“." }
+          - { name: label, label: Bezeichnung der Kennzahl, type: string }
+          - { name: quote, label: Zitat, type: text }
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Firma / Rolle, type: string }
+
+  ansprechpartner:
+    type: object
+    label: Ansprechpartner
+    description: "Foto, Name und Rolle kommen aus „Team“. Telefon und E-Mail ohne Eingabe aus „Firma & Kontakt“."
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Bezeichnung, type: string }
+      - { name: person, label: Person (Name wie unter Team), type: string, required: true }
+      - { name: text, label: Text, type: text }
+      - { name: phone, label: Telefon (optional), type: string }
+      - { name: email, label: E-Mail (optional), type: string }
+
+  verwandte:
+    type: object
+    label: Verwandte Leistungen
+    fields:
+      - { name: anchor, label: Sprungmarke, type: string }
+      - { name: title, label: Überschrift, type: string, required: true }
+      - name: items
+        label: Karten
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Kurzbeschreibung, type: text }
+          - { name: href, label: Link, type: string }
+          - { name: art, label: Grafik, type: select, options: { values: [{ value: telefon, label: Telefon }, { value: headset, label: Headset }, { value: tabelle, label: Tabelle mit Lupe }, { value: kalender, label: Kalender }] } }
+
+  team:
+    type: object
+    label: Team
+    description: "Die Personen pflegst du unter „Team“."
+    fields:
+      - { name: title, label: Überschrift, type: string }
+
 content:
-  # ---------- Startseite ----------
-  - name: startseite
-    label: Startseite
-    type: group
-    items:
-      - name: start-seo
-        label: Suchmaschinen (Titel & Beschreibung)
-        type: file
-        path: src/content/startseite/seo.json
-        fields:
-          - { name: title, label: Seitentitel, type: string, required: true, description: "Erscheint im Browser-Tab und bei Google. Ideal unter 60 Zeichen." }
-          - { name: description, label: Beschreibung, type: text, required: true, description: "Text unter dem Titel bei Google. Ideal 140–160 Zeichen." }
+  - name: seiten
+    label: Seiten
+    type: collection
+    path: src/content/seiten
+    format: json
+    fields:
+      - { name: seo, component: seo }
+      - name: sections
+        label: Abschnitte
+        type: block
+        list: true
+        blocks:
+          - { name: hero, component: hero }
+          - { name: seitenkopf, component: seitenkopf }
+          - { name: vertrauen, component: vertrauen }
+          - { name: leistungen, component: leistungen }
+          - { name: leitfaden, component: leitfaden }
+          - { name: termine, component: termine }
+          - { name: schritte, component: schritte }
+          - { name: preise, component: preise }
+          - { name: branchen, component: branchen }
+          - { name: positionierung, component: positionierung }
+          - { name: kartenreihe, component: kartenreihe }
+          - { name: leistungsuebersicht, component: leistungsuebersicht }
+          - { name: kurzantwort, component: kurzantwort }
+          - { name: ablauf, component: ablauf }
+          - { name: vergleich, component: vergleich }
+          - { name: ergebnisse, component: ergebnisse }
+          - { name: ansprechpartner, component: ansprechpartner }
+          - { name: verwandte, component: verwandte }
+          - { name: team, component: team }
+          - { name: referenzen, component: referenzen }
+          - { name: faq, component: faq }
+          - { name: ratgeber, component: ratgeber }
+          - { name: kontakt, component: kontakt }
 
-      - name: start-hero
-        label: 1 · Hero
-        type: file
-        path: src/content/startseite/hero.json
-        fields:
-          - { name: title, label: Überschrift (H1), type: string, required: true }
-          - { name: leadBold, label: Einleitung – fetter Teil, type: string }
-          - { name: lead, label: Einleitung, type: text }
-          - { name: button, label: Button, type: string }
-          - { name: pills, label: Hinweise unter dem Button, type: string, list: true }
-
-      - name: start-vertrauen
-        label: 2 · Vertrauen & Zahlen
-        type: file
-        path: src/content/startseite/vertrauen.json
-        fields:
-          - { name: logosTitle, label: Überschrift über den Kundenlogos, type: string }
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: stats
-            label: Kennzahlen
-            type: object
-            list: true
-            fields:
-              - { name: value, label: Wert, type: string }
-              - { name: label, label: Beschriftung, type: string }
-              - { name: icon, label: Symbol, type: select, options: { values: [euro, clock, shield, globe] } }
-
-      - name: start-leistungen
-        label: 3 · Leistungen
-        type: file
-        path: src/content/startseite/leistungen.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: groups
-            label: Leistungsbereiche
-            type: object
-            list: true
-            description: "Die Grafiken links gehören in dieser Reihenfolge zu den ersten vier Bereichen."
-            fields:
-              - { name: title, label: Titel, type: string }
-              - { name: items, label: Einzelleistungen, type: string, list: true }
-          - { name: price, label: Preishinweis, type: text }
-          - { name: button, label: Button, type: string }
-          - { name: buttonAll, label: Zweiter Button, type: string }
-
-      - name: start-leitfaden
-        label: 4 · Gesprächsleitfaden
-        type: file
-        path: src/content/startseite/leitfaden.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: phases
-            label: Phasen
-            type: object
-            list: true
-            fields:
-              - { name: title, label: Titel, type: string }
-              - { name: color, label: Farbe, type: string, description: "Hex-Farbe, z. B. `#EA551B`" }
-              - { name: sub, label: Kurzbeschreibung, type: string }
-              - { name: desc, label: Beschreibung, type: text }
-              - name: lines
-                label: Gesprächszeilen
-                type: object
-                list: true
-                fields:
-                  - { name: tag, label: Stimmung, type: string }
-                  - { name: text, label: Gesagter Satz, type: text }
-
-      - name: start-termine
-        label: 5 · Terminvereinbarung
-        type: file
-        path: src/content/startseite/termine.json
-        fields:
-          - { name: eyebrow, label: Kennzeichnung, type: string }
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - { name: button, label: Button, type: string }
-          - name: cards
-            label: Karten
-            type: object
-            list: true
-            fields:
-              - { name: title, label: Titel, type: string }
-              - { name: text, label: Text, type: text }
-
-      - name: start-schritte
-        label: 6 · In drei Schritten
-        type: file
-        path: src/content/startseite/schritte.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - { name: button, label: Button, type: string }
-          - name: steps
-            label: Schritte
-            type: object
-            list: true
-            fields:
-              - { name: title, label: Titel, type: string }
-              - { name: text, label: Text, type: text }
-
-      - name: start-positionierung
-        label: 7 · Positionierung
-        type: file
-        path: src/content/startseite/positionierung.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: titleHighlight, label: Überschrift – markiertes Wort am Ende, type: string }
-          - { name: text1, label: Erster Absatz, type: text }
-          - { name: text2, label: Zweiter Absatz, type: text }
-          - { name: text2Highlight, label: Zweiter Absatz – markierte Worte am Ende, type: string }
-
-      - name: start-preise
-        label: 8 · Preise
-        type: file
-        path: src/content/startseite/preise.json
-        fields:
-          - { name: kicker, label: Überschrift, type: string }
-          - { name: price, label: Preis, type: string }
-          - { name: sub, label: Zusatz unter dem Preis, type: string }
-          - { name: colLabel, label: Tabelle – erste Spalte, type: string }
-          - { name: colUs, label: Tabelle – Spalte „wir“, type: string }
-          - { name: colSelf, label: Tabelle – Spalte „selbst“, type: string }
-          - name: rows
-            label: Tabellenzeilen
-            type: object
-            list: true
-            fields:
-              - { name: label, label: Punkt, type: string }
-              - { name: us, label: Mit Akquise & Co, type: string }
-              - { name: self, label: Selbst machen, type: string }
-          - { name: link, label: Link unter der Tabelle, type: string }
-          - { name: text, label: Text, type: text }
-          - { name: button, label: Button, type: string }
-
-      - name: start-branchen
-        label: 9 · Branchen
-        type: file
-        path: src/content/startseite/branchen.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: items
-            label: Branchen
-            type: object
-            list: true
-            fields:
-              - { name: label, label: Name, type: string }
-              - { name: href, label: Link, type: string, description: "z. B. `/branchen/handel/`" }
-          - { name: button, label: Button, type: string }
-
-      - name: start-referenzen
-        label: 10 · Referenzen
-        type: file
-        path: src/content/startseite/referenzen.json
-        fields:
-          - { name: eyebrow, label: Kennzeichnung, type: string }
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: quotes
-            label: Kundenstimmen
-            type: object
-            list: true
-            fields:
-              - { name: quote, label: Zitat, type: text }
-              - { name: name, label: Name, type: string }
-              - { name: role, label: Firma / Rolle, type: string }
-              - { name: ini, label: Initialen, type: string }
-
-      - name: start-ratgeber
-        label: 11 · Ratgeber
-        type: file
-        path: src/content/startseite/ratgeber.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: sub, label: Unterzeile, type: string }
-          - { name: button, label: Button, type: string }
-          - name: guides
-            label: Artikel
-            type: object
-            list: true
-            fields:
-              - { name: cat, label: Kategorie, type: string }
-              - { name: color, label: Farbe, type: string, description: "Hex-Farbe, z. B. `#EA551B`" }
-              - { name: title, label: Titel, type: string }
-              - { name: teaser, label: Anreißer, type: text }
-              - { name: slug, label: URL-Kürzel, type: string, description: "Teil der Adresse: /ratgeber/**kürzel**/" }
-              - { name: img, label: Bildbeschreibung (Platzhalter), type: string }
-
-      - name: start-faq
-        label: 12 · FAQ
-        type: file
-        path: src/content/startseite/faq.json
-        fields:
-          - { name: eyebrow, label: Kennzeichnung, type: string }
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-          - name: items
-            label: Fragen
-            type: object
-            list: true
-            fields:
-              - { name: q, label: Frage, type: string }
-              - { name: a, label: Antwort, type: text }
-          - { name: ask, label: Satz unter den Fragen, type: string }
-          - { name: askLink, label: Link-Text, type: string }
-
-      - name: start-kontakt
-        label: 13 · Kontakt-Aufruf
-        type: file
-        path: src/content/startseite/kontakt.json
-        fields:
-          - { name: title, label: Überschrift, type: string }
-          - { name: text, label: Text, type: text }
-
-  # ---------- Unterseiten ----------
-  - name: unterseiten
-    label: Unterseiten
-    type: group
-    items:
-      - name: seite-dienstleistungen
-        label: Dienstleistungen
-        type: file
-        path: src/content/seiten/dienstleistungen.json
-        fields:
-          - name: seo
-            label: Suchmaschinen
-            type: object
-            fields:
-              - { name: title, label: Seitentitel, type: string, required: true }
-              - { name: description, label: Beschreibung, type: text, required: true }
-          - name: hero
-            label: Kopfbereich
-            type: object
-            fields:
-              - { name: title, label: Überschrift (H1), type: string, required: true }
-              - { name: lead, label: Einleitung, type: text }
-              - { name: primary, label: Erster Button, type: string }
-              - { name: secondary, label: Zweiter Button, type: string }
-          - name: intro
-            label: Einleitung & Karten
-            type: object
-            fields:
-              - { name: label, label: Bezeichnung der Kartenreihe, type: string }
-              - { name: title, label: Überschrift, type: string }
-              - { name: text, label: Absätze, type: text, list: true }
-              - { name: note, label: Hinweis, type: string }
-              - { name: items, label: Karten, type: string, list: true }
-              - { name: more, label: Letzte Karte (optional), type: string }
-
-      - name: seite-ueber-uns
-        label: Über uns
-        type: file
-        path: src/content/seiten/ueber-uns.json
-        fields:
-          - name: seo
-            label: Suchmaschinen
-            type: object
-            fields:
-              - { name: title, label: Seitentitel, type: string, required: true }
-              - { name: description, label: Beschreibung, type: text, required: true }
-          - name: hero
-            label: Kopfbereich
-            type: object
-            fields:
-              - { name: title, label: Überschrift (H1), type: string, required: true }
-              - { name: lead, label: Einleitung, type: text }
-              - { name: primary, label: Erster Button, type: string }
-              - { name: secondary, label: Zweiter Button, type: string }
-          - name: intro
-            label: Einleitung & Karten
-            type: object
-            fields:
-              - { name: label, label: Bezeichnung der Kartenreihe, type: string }
-              - { name: title, label: Überschrift, type: string }
-              - { name: text, label: Absätze, type: text, list: true }
-              - { name: note, label: Hinweis, type: string }
-              - { name: items, label: Karten, type: string, list: true }
-          - { name: teamTitle, label: Überschrift über dem Team, type: string }
-
-  # ---------- Gemeinsam genutzt ----------
-  - name: team
+  - name: team-personen
     label: Team
     type: file
     path: src/content/team.json
@@ -318,14 +435,39 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: role, label: Rolle, type: string }
-      - { name: photo, label: Foto, type: image, options: { media: team }, description: "Querformat, mind. 600 px breit." }
+      - { name: photo, label: Foto, type: image, options: { media: bilder }, description: "Querformat, mind. 600 px breit." }
       - { name: text, label: Zitat (erscheint beim Darüberfahren), type: text }
+
+  - name: kundenstimmen
+    label: Kundenstimmen
+    type: file
+    path: src/content/kundenstimmen.json
+    list: true
+    fields:
+      - { name: quote, label: Zitat, type: text, required: true }
+      - { name: name, label: Name, type: string }
+      - { name: role, label: Firma / Rolle, type: string }
+      - { name: ini, label: Initialen, type: string }
 
   - name: navigation
     label: Navigation
     type: file
     path: src/content/navigation.json
     fields:
+      - name: header
+        label: Kopfbereich
+        type: object
+        fields:
+          - { name: logo, label: Logo, type: image, options: { media: bilder }, description: "Helles Logo auf dunklem Grund, PNG mit transparentem Hintergrund. Wird auch im Footer verwendet." }
+          - { name: logoAlt, label: Logo-Beschreibung (für Screenreader/SEO), type: string }
+          - { name: megaLabel, label: Beschriftung Mega-Menü, type: string }
+          - { name: megaAllLabel, label: Mega-Menü – Text „Alle …“, type: string }
+          - { name: megaAllHref, label: Mega-Menü – Link „Alle …“, type: string }
+          - { name: branchenLabel, label: Beschriftung Menü „Branchen“, type: string }
+          - { name: branchenAllLabel, label: Menü „Branchen“ – Text „Alle …“, type: string }
+          - { name: branchenAllHref, label: Menü „Branchen“ – Link „Alle …“, type: string }
+          - { name: ctaLabel, label: Button oben rechts – Text, type: string }
+          - { name: ctaHref, label: Button oben rechts – Link, type: string }
       - name: mainNav
         label: Hauptmenü
         type: object
@@ -341,7 +483,17 @@ content:
           - { name: title, label: Titel, type: string }
           - { name: desc, label: Beschreibung, type: string }
           - { name: href, label: Link, type: string }
-          - { name: icon, label: Symbol, type: select, options: { values: [phone, chat, search, calendar] } }
+          - { name: icon, label: Symbol, type: select, options: { values: [{ value: phone, label: Telefon }, { value: chat, label: Sprechblase }, { value: search, label: Lupe }, { value: calendar, label: Kalender }, { value: factory, label: Fabrik }, { value: cart, label: Einkaufswagen }, { value: truck, label: LKW }, { value: bolt, label: Blitz }, { value: bank, label: Bank }] } }
+      - name: branchenNav
+        label: Menü „Branchen“
+        description: "Die wichtigsten Branchen zuerst – das Menü zeigt sie in dieser Reihenfolge."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: desc, label: Beschreibung, type: string }
+          - { name: href, label: Link, type: string }
+          - { name: icon, label: Symbol, type: select, options: { values: [{ value: phone, label: Telefon }, { value: chat, label: Sprechblase }, { value: search, label: Lupe }, { value: calendar, label: Kalender }, { value: factory, label: Fabrik }, { value: cart, label: Einkaufswagen }, { value: truck, label: LKW }, { value: bolt, label: Blitz }, { value: bank, label: Bank }] } }
       - name: footerNav
         label: Footer-Spalten
         type: object
@@ -362,6 +514,14 @@ content:
         fields:
           - { name: label, label: Text, type: string }
           - { name: href, label: Link, type: string }
+      - name: footer
+        label: Fußbereich
+        type: object
+        fields:
+          - { name: contactTitle, label: Überschrift Kontakt-Spalte, type: string }
+          - { name: formLabel, label: Link zum Kontaktformular – Text, type: string }
+          - { name: formHref, label: Link zum Kontaktformular – Adresse, type: string }
+          - { name: copyright, label: Text nach © Jahr und Name, type: string }
 
   - name: einstellungen
     label: Firma & Kontakt
@@ -372,7 +532,7 @@ content:
       - { name: legalName, label: Firmierung, type: string }
       - { name: url, label: Website, type: string }
       - { name: email, label: E-Mail, type: string }
-      - { name: phone, label: Telefon (für Links, ohne Leerzeichen), type: string, description: "z. B. `+493012345678`" }
+      - { name: phone, label: Telefon (für Links), type: string, description: "Ohne Leerzeichen, z. B. `+493012345678`" }
       - { name: phoneDisplay, label: Telefon (Anzeige), type: string }
       - { name: linkedin, label: LinkedIn-URL, type: string }
       - name: address

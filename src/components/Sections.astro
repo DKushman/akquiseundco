@@ -1,0 +1,74 @@
+---
+/**
+ * Rendert eine Seite aus ihrer Abschnittsliste (src/content/seiten/*.json → sections).
+ * `_block` wählt die Komponente; neue Abschnitts-Typen hier und in .pages.yml eintragen.
+ */
+import Hero from './sections/Hero.astro';
+import Trust from './sections/Trust.astro';
+import Leistungen from './sections/Leistungen.astro';
+import Leitfaden from './sections/Leitfaden.astro';
+import Kalender from './sections/Kalender.astro';
+import Schritte from './sections/Schritte.astro';
+import Preise from './sections/Preise.astro';
+import Branchen from './sections/Branchen.astro';
+import Positionierung from './sections/Positionierung.astro';
+import Referenzen from './sections/Referenzen.astro';
+import Faq from './sections/Faq.astro';
+import Ratgeber from './sections/Ratgeber.astro';
+import Cta from './sections/Cta.astro';
+import PageHero from './page/PageHero.astro';
+import PageIntro from './page/PageIntro.astro';
+import Team from './page/Team.astro';
+import Leistungsuebersicht from './sections/Leistungsuebersicht.astro';
+import Kurzantwort from './sections/Kurzantwort.astro';
+import Ablauf from './sections/Ablauf.astro';
+import Vergleich from './sections/Vergleich.astro';
+import Ergebnisse from './sections/Ergebnisse.astro';
+import Ansprechpartner from './sections/Ansprechpartner.astro';
+import Verwandte from './sections/Verwandte.astro';
+import type { Block, BlockName } from '../lib/blocks';
+
+interface Props { sections: Block[] }
+const { sections } = Astro.props;
+
+const map: Record<BlockName, any> = {
+  hero: Hero,
+  vertrauen: Trust,
+  leistungen: Leistungen,
+  leitfaden: Leitfaden,
+  termine: Kalender,
+  schritte: Schritte,
+  preise: Preise,
+  branchen: Branchen,
+  positionierung: Positionierung,
+  referenzen: Referenzen,
+  faq: Faq,
+  ratgeber: Ratgeber,
+  kontakt: Cta,
+  seitenkopf: PageHero,
+  kartenreihe: PageIntro,
+  leistungsuebersicht: Leistungsuebersicht,
+  kurzantwort: Kurzantwort,
+  ablauf: Ablauf,
+  vergleich: Vergleich,
+  ergebnisse: Ergebnisse,
+  ansprechpartner: Ansprechpartner,
+  verwandte: Verwandte,
+  team: Team,
+};
+
+// Nur in der CMS-Vorschau: unsichtbare Marker, damit ein Klick in der Vorschau den Abschnitt im Editor öffnet
+const preview = import.meta.env.DEV && process.env.CMS_PREVIEW === '1';
+---
+{preview && sections.length === 0 && (
+  <div style="margin:140px var(--edge, 24px);padding:72px 24px;border:1.5px dashed rgba(137,207,240,.6);border-radius:6px;text-align:center;color:#9a9a9a;font-size:16px;line-height:1.5">
+    Diese Seite hat noch keine Abschnitte.<br />Links mit „Abschnitt hinzufügen“ einen Baustein einfügen.
+  </div>
+)}
+{sections.map((b, i) => {
+  const C = map[b._block];
+  if (!C) return null;
+  return preview
+    ? <div data-cms-block={i} style="display:contents"><C data={b} /></div>
+    : <C data={b} />;
+})}

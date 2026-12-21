@@ -1,0 +1,98 @@
+---
+/**
+ * Weitere Seiten aus dem CMS: src/content/seiten/<slug>.json → /<slug>/,
+ * Unterseiten in einem Ordner: src/content/seiten/<ordner>/<slug>.json → /<ordner>/<slug>/.
+ * Startseite, Dienstleistungen und Über uns haben eigene Dateien (mit eigenen strukturierten Daten).
+ */
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+import { findBlock, type Page } from '../lib/blocks';
+import { site, team, megaNav, mainNav, branchenNav } from '../data/site';
+
+export function getStaticPaths() {
+  const files = import.meta.glob<{ default: Page }>(['../content/seiten/*.json', '../content/seiten/*/*.json'], { eager: true });
+  const fixed = ['startseite', 'dienstleistungen', 'ueber-uns'];
+  const pages = Object.entries(files).map(([path, mod]) => ({ slug: path.replace('../content/seiten/', '').replace(/\.json$/, ''), page: mod.default }));
+  const bySlug = new Map(pages.map((x) => [x.slug, x.page]));
+  return pages
+    .filter((x) => !fixed.includes(x.slug))
+    .map((x) => ({ params: { slug: x.slug }, props: { page: x.page, parent: x.page.parent ? { slug: x.page.parent, page: bySlug.get(x.page.parent) } : null } }));
+}
+
+const { page, parent } = Astro.props as { page: Page; parent: { slug: string; page?: Page } | null };
+const { title, description, updated, reviewedBy, price, priceUnit } = page.seo;
+const url = (path: string) => new URL(path, Astro.site).href;
+const self = `/${Astro.params.slug}/`;
+/** Kurzname einer Seite: Menütitel, sonst der Seitentitel vor „|“ bzw. „:“ */
+const navTitles = new Map([...megaNav, ...branchenNav, ...mainNav].map((m: { href: string; title?: string; label?: string }) => [m.href, m.title ?? m.label ?? '']));
+const shortName = (href: string, p?: Page) => navTitles.get(href) || (p?.seo.title ?? '').split(' | ')[0].split(':')[0];
+const crumbs = [
+  { name: 'Startseite', href: '/' },
+  ...(parent?.page ? [{ name: shortName(`/${parent.slug}/`, parent.page), href: `/${parent.slug}/` }] : []),
+  { name: shortName(self, page), href: self },
+];
+const name = title.split(' | ')[0];
+const reviewer = reviewedBy ? team.find((m) => m.name === reviewedBy) : undefined;
+const faqs = findBlock(page, 'faq')?.items ?? [];
+const org = { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: url('/') };
+const schema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: url(c.href) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url(self)}#webpage`,
+    url: url(self),
+    name: title,
+    description,
+    inLanguage: 'de-DE',
+    ...(updated ? { dateModified: updated } : {}),
+    ...(reviewedBy ? { reviewedBy: { '@type': 'Person', name: reviewedBy, ...(reviewer?.role ? { jobTitle: reviewer.role } : {}), worksFor: { '@id': org['@id'] } } } : {}),
+    publisher: { '@id': org['@id'] },
+  },
+];
+// Leistungsseiten: Service mit Anbieter und – falls hinterlegt – Preis ab
+const units: Record<string, string> = { Stunde: 'HUR', Monat: 'MON' };
+if (page.schemaType === 'Service') {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    url: url(self),
+    serviceType: name,
+    areaServed: ['DE', 'AT', 'CH'],
+    provider: org,
+    ...(price ? {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'EUR',
+        price,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency: 'EUR',
+          valueAddedTaxIncluded: false,
+          ...(priceUnit ? { unitText: priceUnit, ...(units[priceUnit] ? { unitCode: units[priceUnit] } : {}) } : {}),
+        },
+      },
+    } : {}),
+  });
+}
+// FAQ dieser Seite (Fragen sind seitenexklusiv – keine Dubletten mit anderen Seiten)
+if (faqs.length) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+// Brotkrumen und Seiten-Infos (Stand, geprüft von) sichtbar im Seitenkopf
+const sections = page.sections.map((b) => (b._block === 'seitenkopf' ? { ...b, crumbs, meta: { updated, reviewer: reviewer ? `${reviewer.name}, ${reviewer.role}` : reviewedBy } } : b));
+---
+<Base title={title} description={description} schema={schema}>
+  <Sections sections={sections} />
+</Base>

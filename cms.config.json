@@ -1,0 +1,138 @@
+{
+  "name": "Akquise & Co",
+  "pages": {
+    "collection": "seiten",
+    "home": "startseite",
+    "order": [
+      "startseite",
+      "dienstleistungen",
+      "referenzen",
+      "ueber-uns",
+      "preise"
+    ]
+  },
+  "blocks": {
+    "hero": {
+      "max": 1,
+      "first": true
+    },
+    "seitenkopf": {
+      "max": 1,
+      "first": true
+    },
+    "vertrauen": {
+      "max": 1
+    },
+    "leistungen": {
+      "max": 1
+    },
+    "leitfaden": {
+      "max": 1
+    },
+    "termine": {
+      "max": 1
+    },
+    "schritte": {
+      "max": 1
+    },
+    "preise": {
+      "max": 1
+    },
+    "positionierung": {
+      "max": 1
+    },
+    "referenzen": {
+      "max": 1
+    },
+    "faq": {
+      "max": 1
+    },
+    "ratgeber": {
+      "max": 1
+    },
+    "kontakt": {
+      "max": 1
+    },
+    "team": {
+      "max": 1
+    }
+  },
+  "newPage": {
+    "seo": {
+      "title": "Neue Seite | Akquise & Co",
+      "description": ""
+    },
+    "sections": [
+      {
+        "_block": "seitenkopf",
+        "title": "Neue Seite",
+        "lead": "",
+        "primary": "Angebot anfordern",
+        "primaryHref": "/kontakt/",
+        "secondary": "",
+        "secondaryHref": "",
+        "image": "",
+        "mediaLabel": "Bild"
+      },
+      {
+        "_block": "kontakt",
+        "title": "Planen Sie jetzt und bringen Sie Ihr Geschäft in Schwung.",
+        "text": "Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot."
+      }
+    ]
+  },
+  "preview": {
+    "team-personen": "/ueber-uns/#team",
+    "kundenstimmen": "/#referenzen",
+    "navigation": "/",
+    "einstellungen": "/"
+  },
+  "megaMenu": {
+    "label": "Leistungen",
+    "parent": "dienstleistungen"
+  },
+  "menus": [
+    {
+      "label": "Hauptmenü",
+      "file": "src/content/navigation.json",
+      "list": "mainNav",
+      "item": {
+        "label": "{title}",
+        "href": "{url}"
+      }
+    },
+    {
+      "label": "Mega-Menü „Leistungen“",
+      "file": "src/content/navigation.json",
+      "list": "megaNav",
+      "mega": true,
+      "item": {
+        "title": "{title}",
+        "desc": "{menuDesc}",
+        "href": "{url}",
+        "icon": "phone"
+      }
+    },
+    {
+      "label": "Mega-Menü „Branchen“",
+      "file": "src/content/navigation.json",
+      "list": "branchenNav",
+      "item": {
+        "title": "{title}",
+        "desc": "{menuDesc}",
+        "href": "{url}",
+        "icon": "factory"
+      }
+    },
+    {
+      "label": "Footer: {title}",
+      "file": "src/content/navigation.json",
+      "list": "footerNav",
+      "each": "links",
+      "item": {
+        "label": "{title}",
+        "href": "{url}"
+      }
+    }
+  ]
+}

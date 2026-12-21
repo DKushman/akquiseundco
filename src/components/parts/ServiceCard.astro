@@ -1,0 +1,79 @@
+---
+/**
+ * Leistungs-Karte im Tines-Stil: Strichgrafik ragt oben rechts heraus, Titel mit Pfeil unten.
+ * Genutzt von „Leistungsübersicht“ und „Verwandte Leistungen“ (Raster liefert der Abschnitt).
+ */
+import { artByName, type ArtName } from '../../lib/linienkunst';
+import { withBase } from '../../lib/url';
+
+interface Props { href: string; title: string; text?: string; art?: string; heading?: 'h3' | 'h4' }
+const { href, title, text, art, heading: H = 'h3' } = Astro.props;
+const svg = artByName[(art as ArtName) in artByName ? (art as ArtName) : 'telefon'];
+// letztes Wort + Pfeil bleiben zusammen (kein einzelner Pfeil in einer neuen Zeile)
+const i = title.trimEnd().lastIndexOf(' ');
+const [head, last] = i < 0 ? ['', title] : [title.slice(0, i + 1), title.slice(i + 1)];
+---
+<a class="sc" href={withBase(href)}>
+  <svg class="sc__art" viewBox="0 0 320 240" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={svg} />
+  <H class="sc__t">{head}<span class="sc__nw">{last}<span class="sc__arr" aria-hidden="true">→</span></span></H>
+  {text && <p class="sc__p">{text}</p>}
+</a>
+
+<style>
+  .sc {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(200px, 8vw + 130px, 250px);
+    padding: 28px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* Hover-Rahmen in Orange: nur opacity animieren */
+  .sc::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--brand);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+  }
+  .sc:hover::after, .sc:focus-visible::after { opacity: 1; }
+  .sc:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sc__art {
+    position: absolute;
+    top: -40px;
+    right: 14px;
+    width: min(46%, 144px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    transition: transform .5s var(--ease-out);
+  }
+  .sc:hover .sc__art { transform: translateY(-6px); }
+
+  .sc__t {
+    font-size: clamp(19px, .4vw + 15px, 22px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .sc__nw { white-space: nowrap; }
+  .sc__arr { display: inline-block; margin-left: .3em; color: var(--accent); transition: transform .3s var(--ease-out); }
+  .sc:hover .sc__arr { transform: translateX(4px); }
+  .sc__p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc__art, .sc__arr, .sc::after { transition: none; }
+  }
+</style>

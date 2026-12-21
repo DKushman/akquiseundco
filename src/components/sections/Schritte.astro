@@ -1,13 +1,16 @@
 ---
-import t from '../../content/startseite/schritte.json';
 import Btn from '../Btn.astro';
-import { steps } from '../../data/site';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['schritte'] }
+const { data: t } = Astro.props;
+const steps = t.steps;
 ---
 <section class="steps-sec cv" aria-labelledby="steps-title">
   <div class="inner">
     <h2 id="steps-title" class="steps-sec__t rv"><span class="rvi">{t.title}</span></h2>
     <p class="steps-sec__p rv"><span class="rvi">{t.text}</span></p>
-    <Btn href="/kontakt/" class="steps-sec__cta">{t.button}</Btn>
+    <Btn href="#kontakt" class="steps-sec__cta">{t.button}</Btn>
 
     <ol class="steps" role="list" data-steps>
       {steps.map((s, i) => (

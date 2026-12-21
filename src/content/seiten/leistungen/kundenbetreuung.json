@@ -1,0 +1,142 @@
+{
+  "seo": {
+    "title": "Kundenbetreuung | Akquise & Co",
+    "description": "Bestandskunden, Support und Beschwerdemanagement."
+  },
+  "parent": "dienstleistungen",
+  "sections": [
+    {
+      "_block": "seitenkopf",
+      "title": "Kundenbetreuung",
+      "lead": "Bestandskunden, Support und Beschwerdemanagement.",
+      "primary": "Angebot anfordern",
+      "primaryHref": "#kontakt",
+      "secondary": "",
+      "secondaryHref": "",
+      "image": "",
+      "mediaLabel": "Bild"
+    },
+    {
+      "_block": "schritte",
+      "title": "In drei Schritten zu Ihrem Akquise und co Spezialisten",
+      "text": "Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden.",
+      "button": "Kostenlose Erstberatung",
+      "steps": [
+        {
+          "title": "Kostenlose Erstberatung",
+          "text": "Der erste Schritt besteht darin, die Anforderungen an Ihre Idee in einer kostenlosen Erstberatung zu besprechen."
+        },
+        {
+          "title": "Ihre Spezialisten kennenlernen",
+          "text": "Wir stellen Ihnen Ihre Optionen inkl. Interview mit unseren entsprechenden Kollegen / Akquise und co Spezialisten vor."
+        },
+        {
+          "title": "Test-Pilotprojekt",
+          "text": "Ihre Spezialisten beginnen dann im Rahmen eines Test-Pilotprojektes für Sie zu wirbeln."
+        }
+      ]
+    },
+    {
+      "_block": "preise",
+      "kicker": "Preise für Telefonakquise",
+      "price": "ab 19,99 €",
+      "sub": "pro Stunde zzgl. MwSt. – kein Abo, keine Vertragsbindung",
+      "colLabel": "Im Preis enthalten",
+      "colUs": "Mit Akquise & Co",
+      "colSelf": "Selbst machen",
+      "rows": [
+        {
+          "label": "Start",
+          "us": "Angebot innerhalb 24 Stunden",
+          "self": "Stellenanzeige, Recruiting, Einarbeitung"
+        },
+        {
+          "label": "Kosten",
+          "us": "Ab 19,99 € pro Stunde, nur gebuchte Stunden",
+          "self": "Fixgehalt plus Nebenkosten"
+        },
+        {
+          "label": "Vertragsbindung",
+          "us": "Keine – Stundenpaket einfach nachbuchen",
+          "self": "Arbeitsvertrag und Kündigungsfristen"
+        },
+        {
+          "label": "Ansprechpartner",
+          "us": "EIN Ansprechpartner für alles",
+          "self": "Eigene Führung und Koordination"
+        },
+        {
+          "label": "Branchenwissen",
+          "us": "Wir sprechen die Sprache Ihrer Kunden",
+          "self": "Muss erst aufgebaut werden"
+        },
+        {
+          "label": "Skalierung",
+          "us": "Bis zu ganzen Remote Teams",
+          "self": "Neue Stellen ausschreiben"
+        },
+        {
+          "label": "Abrechnung",
+          "us": "Transparent, pro Stunde",
+          "self": "Lohnabrechnung und Verwaltung"
+        }
+      ],
+      "link": "15 Garantien ansehen",
+      "text": "Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden. Rüstaufwand abhängig von der Projektgröße.",
+      "button": "Angebot anfordern"
+    },
+    {
+      "_block": "referenzen",
+      "eyebrow": "Referenzen",
+      "title": "Unsere Referenzen: Das sagen unsere Kunden",
+      "text": "Überzeugen Sie sich von unseren Referenzen – Stimmen von Unternehmen, für die wir telefonieren."
+    },
+    {
+      "_block": "faq",
+      "eyebrow": "FAQ",
+      "title": "Häufig gestellte Fragen",
+      "text": "Schneller, persönlicher und kostenfreier Kundensupport – wir beraten Sie gern.",
+      "ask": "Ihre Frage ist nicht dabei?",
+      "askLink": "Rufen Sie uns an",
+      "items": [
+        {
+          "q": "Wie wird der Datenschutz sichergestellt?",
+          "a": "Unsere Mitarbeiter werden gründlich geprüft und unterschreiben eine Datenschutzerklärung zur Vertraulichkeit Ihrer Kundendaten."
+        },
+        {
+          "q": "Habe ich einen festen Spezialisten?",
+          "a": "In der Regel ja – Sie haben einen festen Ansprechpartner. Bei Krankheit oder Urlaub stellen wir eine qualifizierte Vertretung, bei größeren Projekten zusätzlich einen Projektleiter."
+        },
+        {
+          "q": "Wo arbeiten Ihre Spezialisten?",
+          "a": "Zu 100 % remote. Unser Hauptsitz ist in Berlin, unsere Mitarbeiter sitzen an verschiedenen Orten in Deutschland. Arbeitsplatz, Notebook und Telefon stellen wir – die Kosten sind im Paket enthalten."
+        },
+        {
+          "q": "Wie wird abgerechnet?",
+          "a": "Im 15-Minuten-Takt und monatlich. Sie können ein Zeitbudget vorgeben – wird es überschritten, fragen wir vorher nach Ihrer Zustimmung."
+        },
+        {
+          "q": "Wann kann es losgehen?",
+          "a": "Den Start bestimmen Sie – in Abstimmung mit der Verfügbarkeit unserer Spezialisten."
+        },
+        {
+          "q": "Welche Vertragslaufzeiten gibt es?",
+          "a": "Üblich sind 12 Monate, alternativ 9, 6, 3 oder 1 Monat. Es handelt sich um einen Dienstleistungsvertrag."
+        },
+        {
+          "q": "Kann ich mehrere Spezialisten buchen?",
+          "a": "Ja, auch für den Aufbau ganzer Remote-Teams."
+        },
+        {
+          "q": "Was passiert, wenn ich mit meinem Spezialisten nicht zufrieden bin?",
+          "a": "Ein Wechsel ist jederzeit möglich – wir schlagen Ihnen dann andere Kandidaten vor."
+        }
+      ]
+    },
+    {
+      "_block": "kontakt",
+      "title": "Planen Sie jetzt und bringen Sie Ihr Geschäft in Schwung.",
+      "text": "Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot."
+    }
+  ]
+}

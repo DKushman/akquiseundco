@@ -133,6 +133,8 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
+/* Btn ohne href = <button>: Browser-Standard (grauer Hintergrund, Rahmen) zurücksetzen, ohne Varianten zu überschreiben */
+:where(button.btn) { margin: 0; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
 .btn .mbs { position: absolute; inset: 0; z-index: -1; display: flex; align-items: stretch; pointer-events: none; }
 .btn .mb {
   flex: 1 1 0;

@@ -1,15 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/akquise-logo-weiss.png';
-import { footerNav, legalNav, site } from '../data/site';
+import { footerNav, legalNav, site, headerContent as h, footerContent as f } from '../data/site';
 import { withBase } from '../lib/url';
+import { image } from '../lib/images';
 
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="ftr__in">
     <a href={withBase('/')} class="ftr__logo">
-      <Image src={logoWhite} alt="Akquise Spezialisten & Services – zur Startseite" width={280} densities={[1, 1.43]} class="ftr__img" />
+      <Image src={image(h.logo) ?? logoWhite} alt={h.logoAlt} width={280} densities={[1, 1.43]} class="ftr__img" />
     </a>
 
     <div class="ftr__cols">
@@ -22,21 +23,21 @@ const year = new Date().getFullYear();
         </nav>
       ))}
       <div class="ftr__col">
-        <p class="ftr__t">Kontakt</p>
+        <p class="ftr__t">{f.contactTitle}</p>
         <address class="ftr__addr">
           <ul role="list">
             <li><a class="fl" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>{site.phone ? <a class="fl" href={`tel:${site.phone}`}>{site.phoneDisplay}</a> : <span class="fl">{site.phoneDisplay}</span>}</li>
             {site.linkedin && <li><a class="fl" href={site.linkedin} rel="noopener">LinkedIn</a></li>}
-            <li><a class="fl" href={withBase('/kontakt/')}>Kontaktformular</a></li>
+            <li><a class="fl" href={withBase(f.formHref)}>{f.formLabel}</a></li>
           </ul>
-          <p class="ftr__post">{site.legalName}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+          <p class="ftr__post">{site.legalName}<br />{site.address.street}<br /><span>{site.address.zip}</span> <span>{site.address.city}</span></p>
         </address>
       </div>
     </div>
 
     <div class="ftr__legal">
-      <p>© {year} {site.name}. Alle Rechte vorbehalten.</p>
+      <p>© {year} <span>{site.name}</span>. <span>{f.copyright}</span></p>
       <nav aria-label="Rechtliches">
         <ul role="list">
           {legalNav.map((l) => <li><a class="fl" href={withBase(l.href)}>{l.label}</a></li>)}

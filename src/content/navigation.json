@@ -1,4 +1,16 @@
 {
+  "header": {
+    "logo": "src/assets/akquise-logo-weiss.png",
+    "logoAlt": "Akquise Spezialisten & Services – zur Startseite",
+    "megaLabel": "Leistungen",
+    "megaAllLabel": "Alle Leistungen",
+    "megaAllHref": "/dienstleistungen/",
+    "ctaLabel": "Kontakt",
+    "ctaHref": "#kontakt",
+    "branchenLabel": "Branchen",
+    "branchenAllLabel": "Alle Branchen",
+    "branchenAllHref": "/#branchen"
+  },
   "mainNav": [
     {
       "label": "Referenzen",
@@ -37,6 +49,38 @@
       "desc": "Telesekretariat, Einladungen und Nachfassen.",
       "href": "/leistungen/telesekretariat/",
       "icon": "calendar"
+    }
+  ],
+  "branchenNav": [
+    {
+      "title": "Produktion",
+      "desc": "Hersteller im B2B- und B2C-Geschäft.",
+      "href": "/branchen/produktion/",
+      "icon": "factory"
+    },
+    {
+      "title": "Handel",
+      "desc": "Groß- und Einzelhandel.",
+      "href": "/branchen/handel/",
+      "icon": "cart"
+    },
+    {
+      "title": "Logistik",
+      "desc": "Transport, Spedition und Lager.",
+      "href": "/branchen/logistik/",
+      "icon": "truck"
+    },
+    {
+      "title": "Energieanbieter",
+      "desc": "Strom- und Gaslieferanten, Stadtwerke.",
+      "href": "/branchen/energieanbieter/",
+      "icon": "bolt"
+    },
+    {
+      "title": "Banken",
+      "desc": "Banken und Finanzdienstleister.",
+      "href": "/branchen/banken/",
+      "icon": "bank"
     }
   ],
   "footerNav": [
@@ -137,5 +181,11 @@
       "label": "Datenschutz",
       "href": "/datenschutz/"
     }
-  ]
+  ],
+  "footer": {
+    "contactTitle": "Kontakt",
+    "formLabel": "Kontaktformular",
+    "formHref": "#kontakt",
+    "copyright": "Alle Rechte vorbehalten."
+  }
 }

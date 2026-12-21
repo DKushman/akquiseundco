@@ -1,7 +1,10 @@
 ---
-import t from '../../content/startseite/ratgeber.json';
 import Btn from '../Btn.astro';
-import { guides } from '../../data/site';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['ratgeber'] }
+const { data: t } = Astro.props;
+const guides = t.guides;
 ---
 <section class="gsec cv" aria-labelledby="guide-title" data-guides>
   <div class="wrap">

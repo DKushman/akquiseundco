@@ -1,8 +1,11 @@
 ---
-import t from '../../content/startseite/preise.json';
 import Btn from '../Btn.astro';
-import { compareRows } from '../../data/site';
 import { withBase } from '../../lib/url';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['preise'] }
+const { data: t } = Astro.props;
+const compareRows = t.rows;
 ---
 <section class="price-sec cv" id="preise" aria-labelledby="price-title">
   <div class="wrap">
@@ -50,7 +53,7 @@ import { withBase } from '../../lib/url';
 
     <div class="pbot">
       <p class="pbot__p rv"><span class="rvi">{t.text}</span></p>
-      <Btn href="/kontakt/">{t.button}</Btn>
+      <Btn href="#kontakt">{t.button}</Btn>
     </div>
   </div>
 </section>

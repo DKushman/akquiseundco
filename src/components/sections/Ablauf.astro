@@ -1,0 +1,75 @@
+---
+/**
+ * Ablauf in Schritten (Aufbau nach Trawelt): links kurze Schritte, rechts große Nummern,
+ * die beim Scrollen kleben bleiben und sich übereinanderschieben. Nur CSS (position: sticky).
+ */
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['ablauf'] }
+const { data: t } = Astro.props;
+const id = t.anchor || 'ablauf';
+const nr = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="abl cv" id={id} aria-labelledby={`${id}-title`} style={`--n:${t.steps.length}`}>
+  <div class="abl__head">
+    <h2 id={`${id}-title`} class="abl__t rv"><span class="rvi">{t.title}</span></h2>
+    {t.text && <p class="abl__p">{t.text}</p>}
+  </div>
+
+  <div class="abl__body">
+    <ol class="abl__steps" role="list">
+      {t.steps.map((s, i) => (
+        <li class="abl__step">
+          <span class="abl__n" aria-hidden="true">{nr(i)}</span>
+          <h3 class="abl__st"><span class="visually-hidden">Schritt {i + 1}: </span>{s.title}</h3>
+          {s.text && <p class="abl__sp">{s.text}</p>}
+        </li>
+      ))}
+    </ol>
+    <div class="abl__nums" aria-hidden="true">
+      {t.steps.map((_, i) => <span class="abl__num" style={`--i:${i}`}>{nr(i)}</span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .abl {
+    --step-h: clamp(240px, 38vh, 400px);
+    --ofs: clamp(36px, 4vw, 64px);
+    padding: clamp(64px, 9vw, 120px) var(--edge);
+  }
+  .abl__head { display: grid; gap: 16px; max-width: 640px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .abl__t { width: 100%; font-size: var(--h2-size); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .abl__p { font-size: 16px; line-height: 1.65; color: #CDCAC8; }
+
+  .abl__body { display: grid; grid-template-columns: 1fr; }
+  .abl__steps { margin: 0; padding: 0; list-style: none; }
+  .abl__step { padding: 20px 0 40px; border-top: 1px solid var(--line); }
+  .abl__n { display: block; margin-bottom: 14px; font-size: 44px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+  .abl__st { font-size: clamp(20px, .6vw + 16px, 24px); font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .abl__sp { max-width: 38ch; margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .abl__nums { display: none; }
+
+  /* Desktop: Nummern rechts kleben und schieben sich übereinander, Text links scrollt */
+  @media (min-width: 900px) {
+    .abl__body { grid-template-columns: 5fr 7fr; column-gap: clamp(24px, 4vw, 64px); }
+    .abl__step { min-height: var(--step-h); padding: 28px 0 32px; }
+    .abl__n { display: none; }
+    .abl__nums { display: block; }
+    .abl__num {
+      position: sticky;
+      top: calc(var(--header-h) + 24px + var(--i) * var(--ofs));
+      display: block;
+      height: var(--step-h);
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      font-size: clamp(160px, 17vw, 300px);
+      font-weight: 500;
+      line-height: .8;
+      letter-spacing: -0.06em;
+      text-align: right;
+      color: var(--ink);
+    }
+    .abl__num:last-child { color: var(--accent); }
+  }
+</style>

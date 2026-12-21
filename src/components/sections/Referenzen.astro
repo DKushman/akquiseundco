@@ -1,6 +1,9 @@
 ---
-import t from '../../content/startseite/referenzen.json';
 import { quotes } from '../../data/site';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['referenzen'] }
+const { data: t } = Astro.props;
 const base = [12, 18, 10, 16, 14, 20, 11];
 ---
 <section class="ref cv" id="referenzen" aria-labelledby="ref-title">

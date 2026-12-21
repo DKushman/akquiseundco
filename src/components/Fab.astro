@@ -4,7 +4,7 @@ import { withBase } from '../lib/url';
 // Memo-Hover wie bei den Buttons
 const bars = [0.41, 0.44, 0.46, 0.5, 0.44, 0.5, 0.23, 0.36, 0.5, 0.41];
 ---
-<a class="fab" href={withBase('/kontakt/')} aria-label="Kostenlose Erstberatung">
+<a class="fab" href="#kontakt" aria-label="Kostenlose Erstberatung">
   <span class="fab__ring" aria-hidden="true"></span>
   <span class="fab__btn" aria-hidden="true">
     <span class="fab__mbs">{bars.map((t, i) => <span class="fab__mb" style={`--d:${(i * 0.02).toFixed(2)}s;--t:${t}s`} />)}</span>

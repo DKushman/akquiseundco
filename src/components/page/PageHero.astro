@@ -2,40 +2,85 @@
 /**
  * Hero für alle Unterseiten: große, zentrierte H1 in Versalien, kurzer Text, zwei Aktionen
  * und darunter eine breite Medienfläche (vorerst Platzhalter), die über den Fold ragt.
+ * Mit Kurzantwort steht dort statt der Medienfläche die Kurzantwort (AEO) mit Fakten darunter.
  * Hintergrund: violetter Verlauf in einer abgerundeten Bühne wie auf der Startseite.
  */
+import { Picture } from 'astro:assets';
 import Btn from '../Btn.astro';
 import { withBase } from '../../lib/url';
+import { image } from '../../lib/images';
+import type { Blocks } from '../../lib/blocks';
 
-interface Props {
-  title: string;
-  lead: string;
-  primary: { href: string; label: string };
-  secondary?: { href: string; label: string };
-  /** Beschreibung des späteren Videos/Bildes – steht im Platzhalter */
-  media?: string;
-}
-const { title, lead, primary, secondary, media = 'Video' } = Astro.props;
+interface Props { data: Blocks['seitenkopf'] }
+const d = Astro.props.data;
+const { title, lead } = d;
+const primary = { href: d.primaryHref || '#kontakt', label: d.primary };
+const secondary = d.secondary ? { href: d.secondaryHref || '#', label: d.secondary } : undefined;
+/** Bild in der Medienfläche; ohne Bild steht dort ein Platzhalter mit dieser Beschreibung */
+const img = image(d.image);
+const media = d.mediaLabel || 'Video';
+/** Brotkrumen und Seiten-Infos kommen von der Seite (nicht aus dem CMS-Block) */
+const crumbs = d.crumbs?.length && d.crumbs.length > 1 ? d.crumbs : null;
+const upd = d.meta?.updated && !Number.isNaN(Date.parse(d.meta.updated)) ? d.meta.updated : '';
+const updLabel = upd ? new Date(upd).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }) : '';
+const metaLine = upd || d.meta?.reviewer;
 const secHref = secondary ? (secondary.href.startsWith('#') ? secondary.href : withBase(secondary.href)) : '';
 ---
 <section class="phero" aria-labelledby="page-title">
   <div class="phero__card">
     <div class="phero__in">
+      {crumbs && (
+        <nav class="phero__bc ph-up" aria-label="Brotkrümelnavigation">
+          <ol role="list">
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={withBase(c.href)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <h1 id="page-title" class="phero__h1 rv" data-rv-now style="--d:100ms"><span class="rvi">{title}</span></h1>
       <p class="phero__lead rv" data-rv-now style="--d:350ms"><span class="rvi">{lead}</span></p>
       <div class="phero__act ph-up">
         <Btn href={primary.href} variant="white">{primary.label}</Btn>
         {secondary && <a class="phero__link" href={secHref}>{secondary.label}</a>}
       </div>
+      {!d.answer && metaLine && (
+        <p class="phero__meta">
+          {upd && <span>Stand: <time datetime={upd}>{updLabel}</time></span>}
+          {d.meta?.reviewer && <span>Geprüft von {d.meta.reviewer}</span>}
+        </p>
+      )}
     </div>
 
-    <!-- Platzhalter für Video/Bild -->
-    <div class="phero__media ph-up" role="img" aria-label={`Platzhalter: ${media}`}>
-      <span class="phero__ph" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
-        Platzhalter · {media}
-      </span>
-    </div>
+    {/* Kurzantwort mit Fakten – oder Medienfläche: Bild aus dem Inhalt bzw. Platzhalter */}
+    {d.answer ? (
+      <div class="phero__ka ph-up">
+        <h2 class="phero__kat">{d.answerTitle || 'Kurzantwort'}</h2>
+        <p class="phero__kap">{d.answer}</p>
+        {d.stats?.length ? (
+          <dl class="phero__stats">
+            {d.stats.map((s) => <div class="phero__stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+        ) : null}
+        {metaLine && (
+          <p class="phero__meta">
+            {upd && <span>Stand: <time datetime={upd}>{updLabel}</time></span>}
+            {d.meta?.reviewer && <span>Geprüft von {d.meta.reviewer}</span>}
+          </p>
+        )}
+      </div>
+    ) : img ? (
+      <div class="phero__media ph-up">
+        <Picture src={img} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="(max-width: 1440px) 100vw, 1400px" alt={media} loading="eager" class="phero__img" />
+      </div>
+    ) : (
+      <div class="phero__media ph-up" role="img" aria-label={`Platzhalter: ${media}`}>
+        <span class="phero__ph" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          Platzhalter · {media}
+        </span>
+      </div>
+    )}
   </div>
 </section>
 
@@ -82,6 +127,7 @@ const secHref = secondary ? (secondary.href.startsWith('#') ? secondary.href : w
   @keyframes ph-line { from { transform: scaleX(0); transform-origin: 0 50%; } to { transform: scaleX(1); transform-origin: 0 50%; } }
   .phero__link:focus-visible { outline-color: #FFFFFF; }
 
+  .phero__media :global(.phero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .phero__media {
     position: relative;
     margin: clamp(48px, 8vh, 80px) auto 0;
@@ -99,18 +145,61 @@ const secHref = secondary ? (secondary.href.startsWith('#') ? secondary.href : w
   }
   .phero__ph { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .8); }
 
+  /* Kurzantwort statt Medienfläche: bewusst leicht, damit sie nicht mit H1 und Einleitung konkurriert */
+  .phero__ka {
+    position: relative;
+    margin: clamp(48px, 8vh, 80px) auto 0;
+    max-width: 880px;
+    padding: clamp(28px, 3.5vw, 44px) clamp(20px, 4vw, 56px) clamp(24px, 3vw, 36px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .04);
+    text-align: center;
+  }
+  .phero__kat { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #F7B08F; }
+  .phero__kat::before, .phero__kat::after { content: ''; width: 18px; height: 1px; background: currentColor; opacity: .6; }
+  .phero__kap { max-width: 660px; margin: 14px auto 0; font-size: clamp(15px, .2vw + 14px, 17px); line-height: 1.65; color: #E6D8CF; text-wrap: pretty; }
+  .phero__stats { display: grid; grid-template-columns: 1fr; margin: clamp(24px, 3vw, 32px) 0 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+  @media (min-width: 700px) { .phero__stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+  .phero__stat { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 20px 12px 4px; }
+  .phero__stat + .phero__stat { border-top: 1px solid rgba(255, 255, 255, .1); }
+  @media (min-width: 700px) { .phero__stat + .phero__stat { border-top: 0; border-left: 1px solid rgba(255, 255, 255, .1); } }
+  .phero__stat dd { margin: 0; font-size: clamp(26px, 1.2vw + 18px, 36px); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: #FFFFFF; }
+  /* Bezeichnung immer einzeilig unter der Zahl */
+  .phero__stat dt { white-space: nowrap; font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #CDB9AE; }
+
+  /* Brotkrumen: klein und zurückhaltend über der H1 */
+  .phero__bc { margin-bottom: clamp(20px, 3vh, 32px); font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .62); }
+  .phero__bc ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; padding: 0; margin: 0; }
+  .phero__bc li { display: inline-flex; align-items: center; }
+  .phero__bc li + li::before { content: '/'; margin: 0 10px; color: rgba(255, 255, 255, .3); }
+  .phero__bc a { color: inherit; padding: 4px 0; }
+  .phero__bc a:hover { color: #FFFFFF; }
+  .phero__bc [aria-current] { color: rgba(255, 255, 255, .88); }
+  /* schmal: „Startseite“ weglassen, damit die Brotkrumen einzeilig bleiben (das Logo führt ohnehin zur Startseite) */
+  @media (max-width: 479.98px) { .phero__bc li:first-child { display: none; } .phero__bc li + li:nth-child(2)::before { content: none; } }
+  /* Stand und Prüfer: Vertrauen + Aktualität, sichtbar wie in den strukturierten Daten */
+  .phero__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin-top: clamp(16px, 2vw, 22px); font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .55); }
+  .phero__meta span { text-wrap: balance; }
+  @media (max-width: 699.98px) { .phero__meta { flex-direction: column; } }
+  @media (min-width: 700px) { .phero__meta span + span::before { content: '·'; margin: 0 10px; } }
+  .phero__in > .phero__meta { margin-top: 22px; }
+
   /* Intro */
   .ph-up { animation: ph-up 800ms var(--ease-out) both; }
   .phero__act.ph-up { animation-delay: 550ms; }
-  .phero__media.ph-up { animation-delay: 700ms; }
+  .phero__media.ph-up, .phero__ka.ph-up { animation-delay: 700ms; }
   @keyframes ph-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .ph-up { animation: none; } }
 
   @media (max-width: 899.98px) {
     .phero__card { border-radius: 20px; padding-top: calc(var(--header-h) + 40px); }
+    /* lange Wörter nie über den Rand – Trennstelle per weichem Trennstrich (&shy;) im Titel setzen */
+    .phero__h1 { overflow-wrap: break-word; }
     .phero__lead { font-size: 16px; margin-top: 20px; }
     .phero__act { margin-top: 28px; }
     .phero__media { border-radius: 16px; aspect-ratio: 4 / 3; }
+    .phero__ka { border-radius: 16px; }
     .phero__ph { height: 38px; font-size: 13px; }
   }
 </style>

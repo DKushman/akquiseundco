@@ -1,0 +1,32 @@
+---
+/**
+ * Verwandte Leistungen: Karten wie in der Leistungsübersicht, verlinkt auf andere Leistungsseiten
+ * (interne Verlinkung, Hub & Spoke).
+ */
+import ServiceCard from '../parts/ServiceCard.astro';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['verwandte'] }
+const { data: t } = Astro.props;
+const id = t.anchor || 'verwandte';
+---
+<section class="vw cv" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="vw__t rv"><span class="rvi">{t.title}</span></h2>
+  <ul class="vw__grid" role="list">
+    {t.items.map((s) => <li class="vw__item"><ServiceCard href={s.href} title={s.title} text={s.text} art={s.art} /></li>)}
+  </ul>
+</section>
+
+<style>
+  .vw { padding: clamp(64px, 9vw, 120px) var(--edge); }
+  .vw__t { width: 100%; max-width: 760px; margin: 0 auto; font-size: var(--h2-size); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+  .vw__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 56px 8px;
+    margin: clamp(88px, 8vw, 112px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vw__item { display: flex; min-width: 0; }
+</style>

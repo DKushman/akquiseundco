@@ -1,5 +1,8 @@
 ---
-import t from '../../content/startseite/positionierung.json';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['positionierung'] }
+const { data: t } = Astro.props;
 ---
 <section class="pos cv" id="ueber-uns" aria-labelledby="pos-title">
   <div class="inner">

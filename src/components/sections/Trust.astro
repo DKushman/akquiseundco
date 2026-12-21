@@ -1,15 +1,22 @@
 ---
-import t from '../../content/startseite/vertrauen.json';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['vertrauen'] }
+const { data: t } = Astro.props;
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+// Echte Logos aus dem CMS; solange keine hinterlegt sind, Platzhalter
+const real = (t.logos ?? []).map((l) => ({ src: image(l.image), name: l.name })).filter((l) => l.src);
 const logos = Array.from({ length: 7 }, (_, i) => `Kundenlogo ${i + 1}`);
 const stats = t.stats;
 ---
 <section class="logos" aria-labelledby="logos-title">
   <h2 id="logos-title" class="logos__t rv"><span class="rvi">{t.logosTitle}</span></h2>
   <div class="logos__mask">
-    <!-- Platzhalter: hier kommen die echten Kundenlogos als <img> mit alt-Text hinein -->
     <ul class="logos__track" role="list">
-      {logos.map((l) => <li class="logo-ph">{l}</li>)}
-      {logos.map((l) => <li class="logo-ph" aria-hidden="true">{l}</li>)}
+      {real.length > 0 ? [0, 1].map((k) => real.map((l) => (
+        <li class="logo" aria-hidden={k ? 'true' : undefined}><Image src={l.src!} alt={k ? '' : l.name} height={40} densities={[1, 2]} loading="lazy" decoding="async" class="logo__img" /></li>
+      ))) : [0, 1].map((k) => logos.map((l) => <li class="logo-ph" aria-hidden={k ? 'true' : undefined}>{l}</li>))}
     </ul>
   </div>
 </section>
@@ -47,6 +54,8 @@ const stats = t.stats;
   .logos__track { display: flex; width: max-content; padding: 0; list-style: none; animation: marquee 32s linear infinite; }
   .logos:hover .logos__track { animation-play-state: paused; }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .logo { flex: none; display: flex; align-items: center; height: 40px; margin-right: 72px; }
+  .logo__img { display: block; width: auto; height: 40px; max-width: 168px; object-fit: contain; }
   .logo-ph {
     flex: none;
     display: flex;
@@ -88,6 +97,7 @@ const stats = t.stats;
     .stat__value svg { width: 48px; }
     .stat__label { font-size: 15px; }
     .logo-ph { width: 140px; margin-right: 48px; }
+    .logo { margin-right: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { .logos__track { animation: none; } }
 </style>

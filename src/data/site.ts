@@ -1,27 +1,19 @@
-// Inhalte liegen als JSON in src/content/ und werden in Pages CMS gepflegt.
-// Diese Datei reicht sie nur unter den gewohnten Namen an die Komponenten weiter.
+// Gemeinsam genutzte Inhalte (Firma, Navigation, Team, Kundenstimmen) aus src/content/.
+// Die Seiten selbst liegen als Abschnittslisten in src/content/seiten/*.json.
 // Platzhalter sind mit [ ] markiert und vor dem Livegang zu ersetzen.
 
 import einstellungen from '../content/einstellungen.json';
 import navigation from '../content/navigation.json';
 import team from '../content/team.json';
-import leistungen from '../content/startseite/leistungen.json';
-import leitfaden from '../content/startseite/leitfaden.json';
-import schritte from '../content/startseite/schritte.json';
-import preise from '../content/startseite/preise.json';
-import branchen from '../content/startseite/branchen.json';
-import referenzen from '../content/startseite/referenzen.json';
-import faq from '../content/startseite/faq.json';
-import ratgeber from '../content/startseite/ratgeber.json';
+import kundenstimmen from '../content/kundenstimmen.json';
 
 export const site = einstellungen;
 export const { mainNav, megaNav, footerNav, legalNav } = navigation;
-export const phases = leitfaden.phases;
-export const serviceGroups = leistungen.groups;
-export const steps = schritte.steps;
-export const compareRows = preise.rows;
-export const industries = branchen.items;
-export const quotes = referenzen.quotes;
-export const faqs = faq.items;
-export const guides = ratgeber.guides;
+export const branchenNav: { title: string; desc?: string; href: string; icon: string }[] = (navigation as { branchenNav?: { title: string; desc?: string; href: string; icon: string }[] }).branchenNav ?? [];
+/** Kopf- und Fußbereich: Logo, Beschriftungen, Buttons */
+export const headerContent = navigation.header;
+export const footerContent = navigation.footer;
+export const quotes = kundenstimmen;
 export { team };
+/** Direkter Kontakt: Telefon, solange keine Nummer hinterlegt ist die E-Mail */
+export const directContactHref = site.phone ? `tel:${site.phone.replace(/[^+\d]/g, '')}` : `mailto:${site.email}`;

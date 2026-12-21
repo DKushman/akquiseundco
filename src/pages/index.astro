@@ -1,23 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/sections/Hero.astro';
-import Trust from '../components/sections/Trust.astro';
-import Leistungen from '../components/sections/Leistungen.astro';
-import Leitfaden from '../components/sections/Leitfaden.astro';
-import Kalender from '../components/sections/Kalender.astro';
-import Schritte from '../components/sections/Schritte.astro';
-import Preise from '../components/sections/Preise.astro';
-import Branchen from '../components/sections/Branchen.astro';
-import Positionierung from '../components/sections/Positionierung.astro';
-import Referenzen from '../components/sections/Referenzen.astro';
-import Faq from '../components/sections/Faq.astro';
-import Ratgeber from '../components/sections/Ratgeber.astro';
-import Cta from '../components/sections/Cta.astro';
-import { faqs, site } from '../data/site';
+import Sections from '../components/Sections.astro';
+import { site } from '../data/site';
+import page from '../content/seiten/startseite.json';
+import { findBlock, type Page } from '../lib/blocks';
 
-import seo from '../content/startseite/seo.json';
-
-const { title, description } = seo;
+const p = page as Page;
+const { title, description } = p.seo;
+const faqs = findBlock(p, 'faq')?.items ?? [];
 
 const orgId = `${site.url}/#organization`;
 const schema = [
@@ -70,7 +60,8 @@ const schema = [
         isPartOf: { '@id': `${site.url}/#website` },
         about: { '@id': orgId },
       },
-      {
+      // FAQ-Daten nur, wenn die Seite einen FAQ-Abschnitt hat
+      ...(faqs.length ? [{
         '@type': 'FAQPage',
         '@id': `${site.url}/#faq`,
         mainEntity: faqs.map((f) => ({
@@ -78,23 +69,11 @@ const schema = [
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a },
         })),
-      },
+      }] : []),
     ],
   },
 ];
 ---
 <Base title={title} description={description} schema={schema}>
-  <Hero />
-  <Trust />
-  <Leistungen />
-  <Leitfaden />
-  <Kalender />
-  <Schritte />
-  <Preise />
-  <Branchen />
-  <Positionierung />
-  <Referenzen />
-  <Faq />
-  <Ratgeber />
-  <Cta />
+  <Sections sections={p.sections} />
 </Base>

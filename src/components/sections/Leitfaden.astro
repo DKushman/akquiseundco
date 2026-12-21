@@ -1,7 +1,10 @@
 ---
-import t from '../../content/startseite/leitfaden.json';
-import { phases } from '../../data/site';
 import { withBase } from '../../lib/url';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['leitfaden'] }
+const { data: t } = Astro.props;
+const phases = t.phases;
 
 const pad = (k: number) => String(k).padStart(2, '0');
 /** Mini-Player: 44 Balken pro Phase, die ersten 18 in der Phasenfarbe (wie im Design) */

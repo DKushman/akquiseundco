@@ -1,0 +1,98 @@
+---
+/**
+ * Leistungsübersicht: alle Leistungen nach Kategorien, je Kategorie eine Überschrift
+ * und Karten im Tines-Stil (Strichgrafik ragt oben rechts heraus). Pro Kategorie
+ * sind zuerst `visible` Karten zu sehen, „Alle anzeigen“ klappt den Rest auf.
+ * Ohne JavaScript sind alle Karten sichtbar (alles steht im HTML – gut für SEO).
+ */
+import Btn from '../Btn.astro';
+import ServiceCard from '../parts/ServiceCard.astro';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['leistungsuebersicht'] }
+const { data: t } = Astro.props;
+const id = t.anchor || 'uebersicht';
+const visible = Math.max(1, t.visible ?? 4);
+---
+<section class="lsu cv" id={id} aria-labelledby={`${id}-title`}>
+  <header class="lsu__head">
+    <h2 id={`${id}-title`} class="lsu__t rv"><span class="rvi">{t.title}</span></h2>
+    {t.text && <p class="lsu__p rv"><span class="rvi">{t.text}</span></p>}
+  </header>
+
+  {t.groups.map((g, gi) => (
+    <div class="lsu__group">
+      {g.title && <h3 class="lsu__gt" id={`${id}-g${gi}-t`}>{g.title}</h3>}
+      <ul class:list={['lsu__grid', { 'lsu__grid--top': !g.title }]} id={`${id}-g${gi}`} role="list" aria-labelledby={g.title ? `${id}-g${gi}-t` : `${id}-title`}>
+        {g.items.map((x, i) => (
+          <li class="lsu__item" data-more={i >= visible ? '' : undefined}>
+            <ServiceCard href={g.href} title={x} art={g.art} heading={g.title ? 'h4' : 'h3'} />
+          </li>
+        ))}
+      </ul>
+      {g.items.length > visible && (
+        <div class="lsu__ctl">
+          <Btn variant="outline" class="lsu__more" aria-expanded="false" aria-controls={`${id}-g${gi}`} data-more={`Alle ${g.items.length} anzeigen`} data-less="Weniger anzeigen">Alle {g.items.length} anzeigen</Btn>
+        </div>
+      )}
+    </div>
+  ))}
+
+  {t.note && <p class="lsu__note">{t.note}</p>}
+</section>
+
+<script>
+  // „Alle anzeigen“: Kategorie auf- und zuklappen
+  document.querySelectorAll<HTMLButtonElement>('.lsu__more').forEach((b) => {
+    b.addEventListener('click', () => {
+      const g = b.closest('.lsu__group');
+      if (!g) return;
+      const open = g.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', String(open));
+      const l = b.querySelector('.lbl');
+      if (l) l.textContent = (open ? b.dataset.less : b.dataset.more) ?? '';
+    });
+  });
+</script>
+
+<style>
+  .lsu {
+    padding: clamp(64px, 9vw, 120px) var(--edge) clamp(64px, 8vw, 112px);
+  }
+  .lsu__head {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto clamp(56px, 6vw, 88px);
+    text-align: center;
+  }
+  .lsu__t { width: 100%; font-size: var(--h2-size); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .lsu__p { width: 100%; max-width: 560px; font-size: 16px; line-height: 1.65; color: #CDCAC8; text-wrap: pretty; }
+
+  .lsu__group + .lsu__group { margin-top: clamp(72px, 7vw, 104px); }
+  /* unter der Überschrift Platz für die herausragenden Grafiken */
+  .lsu__gt { margin-bottom: 64px; font-size: clamp(24px, 1vw + 16px, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+
+  .lsu__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 620px) { .lsu__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1320px) { .lsu__grid { grid-template-columns: repeat(4, 1fr); } }
+  .lsu__item { display: flex; min-width: 0; }
+  /* ohne Kategorie-Überschrift: Platz für die herausragenden Grafiken */
+  .lsu__grid--top { margin-top: 48px; }
+  /* zugeklappt: nur die ersten Karten (ohne JS ist alles sichtbar) */
+  :global(.js) .lsu__group:not(.is-open) .lsu__item[data-more] { display: none; }
+
+  .lsu__ctl { display: none; justify-content: center; margin-top: 32px; }
+  :global(.js) .lsu__ctl { display: flex; }
+
+  .lsu__note { margin-top: clamp(48px, 5vw, 72px); font-size: 14px; color: var(--muted); text-align: center; }
+
+</style>

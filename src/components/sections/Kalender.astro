@@ -1,6 +1,9 @@
 ---
-import t from '../../content/startseite/termine.json';
 import Btn from '../Btn.astro';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['termine'] }
+const { data: t } = Astro.props;
 
 /**
  * Ablauf in drei Schritten (Aufbau wie Kalstore): links Überschrift, Text und Button,
@@ -14,7 +17,7 @@ const steps = t.cards;
       <p class="eyebrow">{t.eyebrow}</p>
       <h2 id="flow-title" class="flow__t rv"><span class="rvi">{t.title}</span></h2>
       <p class="flow__p rv"><span class="rvi">{t.text}</span></p>
-      <Btn href="/kontakt/">{t.button}</Btn>
+      <Btn href="#kontakt">{t.button}</Btn>
     </div>
 
     <ol class="cards" role="list">

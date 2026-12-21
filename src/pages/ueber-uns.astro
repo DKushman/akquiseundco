@@ -1,17 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/page/PageHero.astro';
-import PageIntro from '../components/page/PageIntro.astro';
-import Team from '../components/page/Team.astro';
-import Referenzen from '../components/sections/Referenzen.astro';
-import Cta from '../components/sections/Cta.astro';
+import Sections from '../components/Sections.astro';
 import { site, team } from '../data/site';
-import c from '../content/seiten/ueber-uns.json';
+import page from '../content/seiten/ueber-uns.json';
+import type { Page } from '../lib/blocks';
 
-const { title, description } = c.seo;
+const p = page as Page;
+const { title, description } = p.seo;
 
 
-const url = (p: string) => new URL(p, Astro.site).href;
+const url = (path: string) => new URL(path, Astro.site).href;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -37,22 +35,5 @@ const schema = [
 ];
 ---
 <Base title={title} description={description} schema={schema}>
-  <PageHero
-    title={c.hero.title}
-    lead={c.hero.lead}
-    primary={{ href: '/kontakt/', label: c.hero.primary }}
-    secondary={{ href: '#team', label: c.hero.secondary }}
-    media="Bild"
-  />
-  <PageIntro
-    id="ueber-uns"
-    eyebrow={c.intro.label}
-    title={c.intro.title}
-    text={c.intro.text}
-    note={c.intro.note}
-    items={c.intro.items}
-  />
-  <Team title={c.teamTitle} />
-  <Referenzen />
-  <Cta />
+  <Sections sections={p.sections} />
 </Base>

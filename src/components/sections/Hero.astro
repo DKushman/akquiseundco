@@ -1,12 +1,17 @@
 ---
-import t from '../../content/startseite/hero.json';
 import Btn from '../Btn.astro';
 import { Image, Picture } from 'astro:assets';
 import { heroWave } from '../../data/wave';
 import nicole from '../../assets/team/nicole-avatar.jpg';
 import heroBild from '../../assets/hero-telefon.jpg';
+import type { Blocks } from '../../lib/blocks';
+import { image } from '../../lib/images';
+
+interface Props { data: Blocks['hero'] }
+const { data: t } = Astro.props;
 
 const pills = t.pills;
+const callName = t.callName || 'Nicole Schäfer';
 
 // Die Welle läuft endlos: zwei identische Durchläufe nebeneinander
 const loops = [0, 1];
@@ -15,13 +20,13 @@ const loops = [0, 1];
   <div class="hero__card">
   <!-- Hintergrund: echtes Foto (Mitarbeiter am Telefon), abgedunkelt -->
   <div class="hero__bg">
-    <Picture src={heroBild} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" alt="Mitarbeiter von Akquise & Co beim Telefonat am Schreibtisch" loading="eager" fetchpriority="high" class="hero__photo" />
+    <Picture src={image(t.image) ?? heroBild} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" alt={t.imageAlt ?? ''} loading="eager" fetchpriority="high" class="hero__photo" />
     <span class="hero__shade" aria-hidden="true"></span>
   </div>
   <div class="hero__in">
     <div class="hero__stage fade-up">
       <figure class="wave" data-wave>
-        <figcaption class="visually-hidden">Sprachmemo eines laufenden Akquise-Gesprächs von Nicole Schäfer, Call-Center Agentin.</figcaption>
+        <figcaption class="visually-hidden">Sprachmemo eines laufenden Akquise-Gesprächs von {callName}{t.callRole ? `, ${t.callRole}` : ''}.</figcaption>
         <div class="wave__mask" aria-hidden="true">
           <div class="wave__track">
             {loops.map(() => (
@@ -53,11 +58,11 @@ const loops = [0, 1];
 
         <div class="call" aria-hidden="true">
           <span class="call__av">
-            <Image src={nicole} alt="" width={40} height={40} densities={[1, 2]} loading="eager" decoding="async" class="call__img" />
+            <Image src={image(t.callPhoto) ?? nicole} alt="" width={40} height={40} densities={[1, 2]} loading="eager" decoding="async" class="call__img" />
             <span class="call__live"></span>
           </span>
           <span class="call__txt">
-            <span class="call__name">Nicole Schäfer</span>
+            <span class="call__name">{callName}</span>
             <span class="call__st">Anruf läuft · <span class="call__time" aria-hidden="true"><span class="dg"><span class="dg__s" style="--n:6;--t:3600s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:600s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span>:<span class="dg"><span class="dg__s" style="--n:6;--t:60s">0<br />1<br />2<br />3<br />4<br />5</span></span><span class="dg"><span class="dg__s" style="--n:10;--t:10s">0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></span></span></span>
           </span>
         </div>
@@ -72,7 +77,7 @@ const loops = [0, 1];
     <h1 id="hero-title" class="hero__h1 rv" data-rv-now style="--d:180ms"><span class="rvi">{t.title}</span></h1>
 
     <p class="hero__lead rv" data-rv-now style="--d:360ms"><span class="rvi"><strong>{t.leadBold}</strong> {t.lead}</span></p>
-    <Btn href="/kontakt/" variant="white" class="hero__cta fade-up">{t.button}</Btn>
+    <Btn href="#kontakt" variant="white" class="hero__cta fade-up">{t.button}</Btn>
     <ul class="hero__pills fade-up" role="list">
       {pills.map((p) => (
         <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>{p}</li>

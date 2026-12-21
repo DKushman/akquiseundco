@@ -1,10 +1,14 @@
 ---
-import t from '../../content/startseite/branchen.json';
 import Btn from '../Btn.astro';
-import { industries } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { liveHref } from '../../lib/pages';
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['branchen'] }
+const { data: t } = Astro.props;
+const industries = t.items;
 ---
-<section class="ind cv" aria-labelledby="ind-title">
+<section class="ind cv" id="branchen" aria-labelledby="ind-title">
   <div class="wrap">
     <div class="head">
       <h2 id="ind-title" class="ind__t rv"><span class="rvi">{t.title}</span></h2>
@@ -13,14 +17,18 @@ import { withBase } from '../../lib/url';
     <ul class="list" role="list">
       {industries.map((b) => (
         <li>
-          <a class="row" href={withBase(b.href)}>
-            <span class="nm">{b.label}</span>
-            <span class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
+          {liveHref(b.href) ? (
+            <a class="row" href={withBase(b.href)}>
+              <span class="nm">{b.label}</span>
+              <span class="ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          ) : (
+            <span class="row"><span class="nm">{b.label}</span></span>
+          )}
         </li>
       ))}
     </ul>
-    <div><Btn href="/kontakt/">{t.button}</Btn></div>
+    <div><Btn href="#kontakt">{t.button}</Btn></div>
   </div>
 </section>
 
@@ -54,8 +62,8 @@ import { withBase } from '../../lib/url';
     transform: translateX(-12px);
     transition: opacity .3s ease, transform .4s var(--ease-out);
   }
-  .row:hover .nm, .row:focus-visible .nm { color: var(--ink); transform: translateX(12px); }
-  .row:hover .ar, .row:focus-visible .ar { opacity: 1; transform: none; }
+  a.row:hover .nm, a.row:focus-visible .nm { color: var(--ink); transform: translateX(12px); }
+  a.row:hover .ar, a.row:focus-visible .ar { opacity: 1; transform: none; }
   .row:focus-visible { outline-offset: -2px; }
 
   @media (max-width: 899.98px) {

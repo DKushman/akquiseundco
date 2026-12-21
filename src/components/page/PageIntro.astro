@@ -4,16 +4,10 @@
  * dann die Punkte als wischbare Karten-Reihe (Scroll-Snap),
  * die an der Inhaltskante beginnt und rechts aus dem Bild läuft.
  */
-interface Props {
-  id?: string;
-  eyebrow?: string;
-  title: string;
-  text?: string[];
-  note?: string;
-  items: string[];
-  more?: string;
-}
-const { id, eyebrow, title, text = [], note, items, more } = Astro.props;
+import type { Blocks } from '../../lib/blocks';
+
+interface Props { data: Blocks['kartenreihe'] }
+const { anchor: id, label: eyebrow, title, text = [], note, items, more } = Astro.props.data;
 const hid = `${id ?? 'intro'}-title`;
 const cards = more ? [...items, more] : items;
 ---

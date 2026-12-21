@@ -1,0 +1,278 @@
+{
+  "seo": {
+    "title": "Neukundengewinnung B2B per Telefon | Akquise & Co",
+    "description": "Telefonische Neukundengewinnung für B2B: Recherche, Erstkontakt und Terminierung ab 19,99 € pro Stunde zzgl. MwSt. – ohne Vertragsbindung, Angebot innerhalb 24 Stunden.",
+    "reviewedBy": "Matthias Ruffert",
+    "price": "19.99",
+    "priceUnit": "Stunde",
+    "updated": "2026-12-21"
+  },
+  "parent": "dienstleistungen",
+  "schemaType": "Service",
+  "sections": [
+    {
+      "_block": "seitenkopf",
+      "title": "Neukunden­gewinnung im B2B – planbar per Telefon",
+      "lead": "Wir übernehmen Recherche, Erstkontakt und Terminierung mit Ihren Wunschkunden. Sie führen die Abschlussgespräche.",
+      "primary": "Angebot anfordern",
+      "primaryHref": "#kontakt",
+      "secondary": "So läuft es ab",
+      "secondaryHref": "#ablauf",
+      "image": "",
+      "mediaLabel": "Bild",
+      "answerTitle": "Kurzantwort",
+      "answer": "Bei der telefonischen Neukundengewinnung übernimmt Akquise & Co Recherche, Erstkontakt und Terminierung mit Geschäftskunden in der DACH-Region – Sie führen die Abschlussgespräche. Sie buchen ein Stundenpaket ohne Vertragsbindung und erhalten Ihr Angebot innerhalb von 24 Stunden.",
+      "stats": [
+        {
+          "value": "19,99 €",
+          "label": "pro Stunde zzgl. MwSt."
+        },
+        {
+          "value": "24 h",
+          "label": "bis zum Angebot"
+        },
+        {
+          "value": "DACH",
+          "label": "Einsatzgebiet"
+        }
+      ]
+    },
+    {
+      "_block": "leistungsuebersicht",
+      "anchor": "leistungen",
+      "title": "Was übernehmen wir für Sie?",
+      "text": "Alles, was zwischen der ersten Recherche und dem vereinbarten Termin passiert.",
+      "visible": 8,
+      "groups": [
+        {
+          "title": "",
+          "href": "#kontakt",
+          "art": "telefon",
+          "items": [
+            "Telefonakquise an Geschäftskunden",
+            "Kontaktieren und terminieren",
+            "Leadgenerierung, Leadqualifizierung und Weiterverfolgung",
+            "Produktvorstellung",
+            "Bedarfsanalyse",
+            "Auftragsabwicklung"
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "ablauf",
+      "title": "Wie läuft die Zusammenarbeit ab?",
+      "text": "In drei Schritten zu Ihrem Akquise-Team.",
+      "steps": [
+        {
+          "title": "Kostenlose Erstberatung",
+          "text": "Wir besprechen Ihre Ziele und Anforderungen."
+        },
+        {
+          "title": "Spezialisten kennenlernen",
+          "text": "Sie lernen Ihr Team im Interview kennen."
+        },
+        {
+          "title": "Test-Pilotprojekt",
+          "text": "Ihr Team startet mit einem Pilotprojekt."
+        }
+      ]
+    },
+    {
+      "_block": "branchen",
+      "title": "In welchen Branchen haben wir Erfahrung?",
+      "text": "Professionelles B2B in der DACH-Region – Expertise auch in Ihrer Branche: Wir sprechen die Sprache unserer Kunden.",
+      "items": [
+        {
+          "label": "Produktion (B2B & B2C)",
+          "href": "/branchen/produktion/"
+        },
+        {
+          "label": "Handel",
+          "href": "/branchen/handel/"
+        },
+        {
+          "label": "Logistik",
+          "href": "/branchen/logistik/"
+        },
+        {
+          "label": "Sparkassen",
+          "href": "/branchen/sparkassen/"
+        },
+        {
+          "label": "Steuerberater",
+          "href": "/branchen/steuerberater/"
+        },
+        {
+          "label": "Call Center",
+          "href": "/branchen/call-center/"
+        },
+        {
+          "label": "Bildungsträger",
+          "href": "/branchen/bildungstraeger/"
+        },
+        {
+          "label": "Krankenkassen",
+          "href": "/branchen/krankenkassen/"
+        },
+        {
+          "label": "Haushersteller",
+          "href": "/branchen/haushersteller/"
+        },
+        {
+          "label": "Marktforschung",
+          "href": "/branchen/marktforschung/"
+        },
+        {
+          "label": "Hausverwaltungen",
+          "href": "/branchen/hausverwaltungen/"
+        },
+        {
+          "label": "Food Delivery Services",
+          "href": "/branchen/food-delivery/"
+        },
+        {
+          "label": "Energieanbieter & Stadtwerke",
+          "href": "/branchen/energieanbieter/"
+        },
+        {
+          "label": "Airlines",
+          "href": "/branchen/airlines/"
+        },
+        {
+          "label": "Banken",
+          "href": "/branchen/banken/"
+        }
+      ],
+      "button": "Angebot anfordern"
+    },
+    {
+      "_block": "ergebnisse",
+      "title": "Was sagen unsere Kunden?",
+      "items": [
+        {
+          "quote": "Sehr angenehme und unkomplizierte Zusammenarbeit. Professionelle Abwicklung, engagiert, zuverlässig und serviceorientiert.",
+          "name": "Jessica Grapatin",
+          "role": "Kundin"
+        },
+        {
+          "quote": "Sympathisches, fleißiges Team mit kundenorientierter Führung.",
+          "name": "Rico Seidel",
+          "role": "Luftschiff GmbH"
+        }
+      ]
+    },
+    {
+      "title": "Was kostet die Zusammenarbeit?",
+      "text": "Ein eigenes Akquise-Team braucht Zeit, Führung und feste Kosten. Bei uns zahlen Sie nur gebuchte Stunden – ohne Abo und ohne Vertragsbindung.",
+      "price": "ab 19,99 €",
+      "priceNote": "pro Stunde zzgl. MwSt.",
+      "_block": "vergleich",
+      "leftTitle": "Selbst machen",
+      "rightTitle": "Mit Akquise & Co",
+      "rows": [
+        {
+          "left": "Stellenanzeige, Recruiting, Einarbeitung",
+          "right": "Angebot innerhalb 24 Stunden"
+        },
+        {
+          "left": "Fixgehalt plus Nebenkosten",
+          "right": "Ab 19,99 € pro Stunde, nur gebuchte Stunden"
+        },
+        {
+          "left": "Arbeitsvertrag und Kündigungsfristen",
+          "right": "Keine – Stundenpaket einfach nachbuchen"
+        },
+        {
+          "left": "Eigene Führung und Koordination",
+          "right": "EIN Ansprechpartner für alles"
+        },
+        {
+          "left": "Muss erst aufgebaut werden",
+          "right": "Wir sprechen die Sprache Ihrer Kunden"
+        },
+        {
+          "left": "Neue Stellen ausschreiben",
+          "right": "Bis zu ganzen Remote Teams"
+        },
+        {
+          "left": "Lohnabrechnung und Verwaltung",
+          "right": "Transparent, pro Stunde"
+        }
+      ]
+    },
+    {
+      "_block": "ansprechpartner",
+      "title": "Ihr Ansprechpartner",
+      "person": "Matthias Ruffert",
+      "text": "Seit über 30 Jahren im Vertrieb und Business Development. Gern bin ich Ihr Ansprechpartner und nehme mir Zeit für Ihre Fragen."
+    },
+    {
+      "_block": "team",
+      "title": "Wer ruft in Ihrem Namen an?"
+    },
+    {
+      "_block": "faq",
+      "eyebrow": "FAQ",
+      "title": "Häufige Fragen zur Neukundengewinnung",
+      "text": "Schneller, persönlicher und kostenfreier Kundensupport – wir beraten Sie gern.",
+      "ask": "Ihre Frage ist nicht dabei?",
+      "askLink": "Rufen Sie uns an",
+      "items": [
+        {
+          "q": "Was ist telefonische Neukundengewinnung?",
+          "a": "Telefonische Neukundengewinnung heißt: Wir sprechen potenzielle Geschäftskunden in Ihrem Namen an, qualifizieren das Interesse und vereinbaren Termine. Recherche, Erstkontakt und Terminierung übernehmen wir – die Abschlussgespräche führen Sie selbst."
+        },
+        {
+          "q": "Führt Akquise & Co auch die Verkaufsgespräche?",
+          "a": "Nein. Wir sind eine Kommunikationsagentur und keine Leadagentur: Wir identifizieren und qualifizieren Interessenten und übergeben Ihnen vereinbarte Termine. Den Abschluss führen Sie, damit die Kundenbeziehung bei Ihnen bleibt."
+        },
+        {
+          "q": "Was kostet Neukundengewinnung per Telefon?",
+          "a": "Sie buchen ein Stundenpaket ab 19,99 € pro Stunde zzgl. MwSt. – ohne Abo und ohne Vertragsbindung. Hinzu kommt ein Rüstaufwand, der von der Projektgröße abhängt. Ihr individuelles Angebot erhalten Sie innerhalb von 24 Stunden."
+        },
+        {
+          "q": "Ist telefonische Neukundengewinnung im B2B erlaubt?",
+          "a": "Ja, unter Voraussetzungen. Nach § 7 Abs. 2 Nr. 1 UWG braucht ein Werbeanruf bei einem Unternehmen zumindest dessen mutmaßliche Einwilligung: Es muss ein konkreter, sachlicher Grund für die Annahme bestehen, dass das Angebot für den Betrieb von Interesse ist. Einzelunternehmer und Freiberufler müssen nach aktueller Rechtsprechung des EuGH – wie Verbraucher – vorher ausdrücklich eingewilligt haben. Privatpersonen (B2C) dürfen ohne ausdrückliche Einwilligung nicht angerufen werden."
+        },
+        {
+          "q": "Welche Aufgaben gehören zur Neukundengewinnung?",
+          "a": "Zur telefonischen Neukundengewinnung gehören bei uns Telefonakquise an Geschäftskunden, Kontaktieren und Terminieren, Leadgenerierung und -qualifizierung sowie Produktvorstellung, Bedarfsanalyse und Auftragsabwicklung."
+        },
+        {
+          "q": "Für welche Unternehmen eignet sich telefonische Neukundengewinnung?",
+          "a": "Für B2B-Unternehmen in der DACH-Region, die planbar neue Geschäftskunden gewinnen wollen, ohne ein eigenes Akquise-Team aufzubauen – zum Beispiel aus Produktion, Handel, Logistik, Finanzen und Energie."
+        }
+      ]
+    },
+    {
+      "_block": "verwandte",
+      "title": "Weitere Leistungen",
+      "items": [
+        {
+          "title": "Kundenbetreuung",
+          "text": "Bestandskunden, Support und Beschwerdemanagement.",
+          "href": "/leistungen/kundenbetreuung/",
+          "art": "headset"
+        },
+        {
+          "title": "Recherche & Daten",
+          "text": "Adressrecherche, Datenpflege und Marktforschung.",
+          "href": "/leistungen/recherche/",
+          "art": "tabelle"
+        },
+        {
+          "title": "Büro & Events",
+          "text": "Telesekretariat, Einladungen und Nachfassen.",
+          "href": "/leistungen/telesekretariat/",
+          "art": "kalender"
+        }
+      ]
+    },
+    {
+      "_block": "kontakt",
+      "title": "Planen Sie jetzt und bringen Sie Ihr Geschäft in Schwung.",
+      "text": "Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot."
+    }
+  ]
+}

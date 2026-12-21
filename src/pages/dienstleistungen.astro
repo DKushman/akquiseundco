@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/page/PageHero.astro';
-import PageIntro from '../components/page/PageIntro.astro';
+import Sections from '../components/Sections.astro';
 import { site } from '../data/site';
-import c from '../content/seiten/dienstleistungen.json';
+import page from '../content/seiten/dienstleistungen.json';
+import { findBlock, type Page } from '../lib/blocks';
 
-const { title, description } = c.seo;
+const p = page as Page;
+const { title, description } = p.seo;
+// Leistungen für die strukturierten Daten = alle Leistungen der Leistungsübersicht (sonst Kartenreihe)
+const services = findBlock(p, 'leistungsuebersicht')?.groups.flatMap((g) => g.items) ?? findBlock(p, 'kartenreihe')?.items ?? [];
 
-const services = c.intro.items;
-
-const url = (p: string) => new URL(p, Astro.site).href;
+const url = (path: string) => new URL(path, Astro.site).href;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -35,20 +36,5 @@ const schema = [
 ];
 ---
 <Base title={title} description={description} schema={schema}>
-  <PageHero
-    title={c.hero.title}
-    lead={c.hero.lead}
-    primary={{ href: '/kontakt/', label: c.hero.primary }}
-    secondary={{ href: '#leistungen', label: c.hero.secondary }}
-    media="Video"
-  />
-  <PageIntro
-    id="leistungen"
-    eyebrow={c.intro.label}
-    title={c.intro.title}
-    text={c.intro.text}
-    note={c.intro.note}
-    items={services}
-    more={c.intro.more}
-  />
+  <Sections sections={p.sections} />
 </Base>

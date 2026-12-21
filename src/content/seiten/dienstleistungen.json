@@ -3,54 +3,125 @@
     "title": "Dienstleistungen: Outbound Calling, Call Center & Telesekretariat | Akquise & Co",
     "description": "Outbound Calling, Terminierung, Call Center, Marktforschung, Telesekretariat und mehr – Premium Service ab 19,99 € pro Stunde zzgl. MwSt., Angebot innerhalb 24 Stunden."
   },
+  "childPath": "leistungen",
   "sections": [
     {
       "_block": "seitenkopf",
       "title": "Dienstleistungen – SalesSupport as a Service",
       "lead": "Premium Service ab 19,99 € pro Stunde zzgl. MwSt. Sie bekommen Ihr maßgeschneidertes Angebot innerhalb 24 Stunden.",
       "primary": "Angebot anfordern",
-      "primaryHref": "/kontakt/",
+      "primaryHref": "#kontakt",
       "secondary": "Alle Leistungen ansehen",
       "secondaryHref": "#leistungen",
       "image": "",
       "mediaLabel": "Video"
     },
     {
-      "_block": "kartenreihe",
+      "_block": "leistungsuebersicht",
       "anchor": "leistungen",
-      "label": "Dienstleistungen",
       "title": "Wir sind eine Kommunikations-Agentur und keine Leadagentur.",
-      "text": [
-        "Sie buchen ein Stundenpaket bei uns. Wir haben verschiedene Stundenpakete im Angebot."
-      ],
+      "text": "Sie buchen ein Stundenpaket bei uns. Wir haben verschiedene Stundenpakete im Angebot.",
       "note": "Rüstaufwand abhängig von der Projektgröße.",
+      "visible": 4,
+      "groups": [
+        {
+          "title": "Neukundengewinnung",
+          "href": "/leistungen/telefonakquise/",
+          "art": "telefon",
+          "items": [
+            "Telefonakquise an Geschäftskunden",
+            "Kontaktieren und terminieren",
+            "Leadgenerierung, Leadqualifizierung und Weiterverfolgung",
+            "Produktvorstellung",
+            "Bedarfsanalyse",
+            "Auftragsabwicklung"
+          ]
+        },
+        {
+          "title": "Kundenbetreuung",
+          "href": "/leistungen/kundenbetreuung/",
+          "art": "headset",
+          "items": [
+            "Bestandskundenbetreuung inkl. Pflege in Ihrem CRM",
+            "Beschwerdemanagement",
+            "E-Mail Kundensupport",
+            "Chat-Moderation"
+          ]
+        },
+        {
+          "title": "Recherche & Daten",
+          "href": "/leistungen/recherche/",
+          "art": "tabelle",
+          "items": [
+            "Adressenrecherchen und Datenerfassung z. B. in Ihrem System",
+            "Bearbeitung der Kundendatenbank",
+            "Markt- und Meinungsforschung (CATI)"
+          ]
+        },
+        {
+          "title": "Büro & Events",
+          "href": "/leistungen/telesekretariat/",
+          "art": "kalender",
+          "items": [
+            "Klassisches Telesekretariat",
+            "Büroadministration",
+            "Kalenderführung",
+            "Einladung zu von Ihnen organisierten Events, Messeauftritten",
+            "Telefonisches Nachfassen und Begleitung von Newsletter-Aktionen und Webinaren"
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "team",
+      "title": "Hier ein kleiner Auszug aus unserem Team"
+    },
+    {
+      "_block": "faq",
+      "eyebrow": "FAQ",
+      "title": "Häufig gestellte Fragen",
+      "text": "Schneller, persönlicher und kostenfreier Kundensupport – wir beraten Sie gern.",
+      "ask": "Ihre Frage ist nicht dabei?",
+      "askLink": "Rufen Sie uns an",
       "items": [
-        "Outbound Calling",
-        "Kontaktieren und terminieren",
-        "Call Center",
-        "Markt- und Meinungsforschung",
-        "Adressenrecherchen und Datenerfassung z. B. in Ihrem System",
-        "Unterstützung bei Bestandskundenbetreuung und Neukundengewinnung; incl. Pflege in Ihrem CRM",
-        "E-Mail Kundensupport",
-        "Chat-Moderation",
-        "Kundenbetreuung",
-        "Klassisches Telesekretariat",
-        "Beschwerdemanagement",
-        "Büroadministration",
-        "Computer Assisted Telephone Interviews",
-        "Bearbeitung der Kundendatenbank",
-        "Kalenderführung",
-        "Einladung zu von Ihnen organisierten Events, Messeauftritten",
-        "Telefonisches Nachfassen und Begleitung von Newsletter-Aktionen und Webinaren",
-        "Telefonakquise an Geschäftskunden",
-        "Leadgenerierung, Leadqualifizierung und Weiterverfolgung",
-        "Aufbau und Ausbau von Kundenbeziehungen",
-        "Produktvorstellung",
-        "Bedarfsanalyse",
-        "Datenabgleich",
-        "Auftragsabwicklung"
-      ],
-      "more": "Uvm."
+        {
+          "q": "Wie wird der Datenschutz sichergestellt?",
+          "a": "Unsere Mitarbeiter werden gründlich geprüft und unterschreiben eine Datenschutzerklärung zur Vertraulichkeit Ihrer Kundendaten."
+        },
+        {
+          "q": "Habe ich einen festen Spezialisten?",
+          "a": "In der Regel ja – Sie haben einen festen Ansprechpartner. Bei Krankheit oder Urlaub stellen wir eine qualifizierte Vertretung, bei größeren Projekten zusätzlich einen Projektleiter."
+        },
+        {
+          "q": "Wo arbeiten Ihre Spezialisten?",
+          "a": "Zu 100 % remote. Unser Hauptsitz ist in Berlin, unsere Mitarbeiter sitzen an verschiedenen Orten in Deutschland. Arbeitsplatz, Notebook und Telefon stellen wir – die Kosten sind im Paket enthalten."
+        },
+        {
+          "q": "Wie wird abgerechnet?",
+          "a": "Im 15-Minuten-Takt und monatlich. Sie können ein Zeitbudget vorgeben – wird es überschritten, fragen wir vorher nach Ihrer Zustimmung."
+        },
+        {
+          "q": "Wann kann es losgehen?",
+          "a": "Den Start bestimmen Sie – in Abstimmung mit der Verfügbarkeit unserer Spezialisten."
+        },
+        {
+          "q": "Welche Vertragslaufzeiten gibt es?",
+          "a": "Üblich sind 12 Monate, alternativ 9, 6, 3 oder 1 Monat. Es handelt sich um einen Dienstleistungsvertrag."
+        },
+        {
+          "q": "Kann ich mehrere Spezialisten buchen?",
+          "a": "Ja, auch für den Aufbau ganzer Remote-Teams."
+        },
+        {
+          "q": "Was passiert, wenn ich mit meinem Spezialisten nicht zufrieden bin?",
+          "a": "Ein Wechsel ist jederzeit möglich – wir schlagen Ihnen dann andere Kandidaten vor."
+        }
+      ]
+    },
+    {
+      "_block": "kontakt",
+      "title": "Planen Sie jetzt und bringen Sie Ihr Geschäft in Schwung.",
+      "text": "Bitte fragen Sie uns an – innerhalb von 24 Stunden bekommen Sie ein maßgeschneidertes Angebot."
     }
   ]
 }
